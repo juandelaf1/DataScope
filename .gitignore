@@ -8,3 +8,7 @@ Thumbs.db
 data/espana/_debug_*.html
 *.px
 *.pyc
+
+raspal_cache.sqlite
+*_rendered.html
+*.sqlite
