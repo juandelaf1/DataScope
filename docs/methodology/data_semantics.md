@@ -13,10 +13,12 @@
 - Manfred range-sampled Spain values: `synthetic` (derived from published ranges, not observed individual salaries).
 - Glassdoor random range values in Spain loader: `synthetic` / `unknown` until rights/provenance confirmed.
 - Eurostat population/GDP/PPP-rate fields in current pipeline: `derived`/`proxy` (GDP-per-capita ratio proxy; not official PPP factor).
-- Kaggle release analytics CSVs: `derived` aggregate outputs (safe to publish when inputs are permitted).
+- Kaggle release analytics CSVs: `derived` aggregate outputs; publication status is `review_required` until source rights are documented.
 
 ## Publication rule
 Only `official_statistic`, `derived` aggregates from approved sources, or clearly labeled `synthetic` demo data may be published. `unknown`/restricted/quarantined raw records are never published.
+
+Aggregation does **not** by itself grant redistribution permission. An output may be called "approved for public release" only when source rights and applicable conditions have been reviewed and recorded.
 
 ## Duplicates
 - Row equality in an aggregated output does **not** by itself prove duplication of origin.

@@ -17,11 +17,14 @@ def test_verified_claims_generator_check_passes():
 
 def test_verified_claims_outputs_have_rules_and_inputs():
     data = json.loads((ROOT / 'docs/generated/verified_claims.json').read_text(encoding='utf-8'))
-    assert data['calculation_version'] == 'p0.1.3-v2'
+    assert data['calculation_version'] == 'p0.1.4-v1'
     assert any('synthetic' in r.lower() for r in data['rules'])
+    assert any('redistribution permission' in r.lower() for r in data['rules'])
     pub = data['facts']['public_aggregate_outputs']
     assert 'eurostat_purchasing_power_proxy_rows' in pub
+    assert pub.get('publication_status') == 'review_required'
     assert 'official ppp' in pub['note'].lower()
+    assert 'redistribution permission' in pub['note'].lower()
     paths = [i['path'] for i in data['public_inputs']]
     assert 'kaggle_release/analytics/01_median_salary_by_role.csv' in paths
 
@@ -30,6 +33,8 @@ def test_verified_claims_markdown_uses_proxy_terminology():
     md = (ROOT / 'docs/generated/verified_claims.md').read_text(encoding='utf-8')
     assert 'not official PPP' in md
     assert 'purchasing-power proxy context' in md
+    assert 'review required' in md.lower()
+    assert 'safe release' not in md.lower()
 
 
 def test_generator_fails_on_missing_input():
