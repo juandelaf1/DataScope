@@ -1,0 +1,15 @@
+country,source,source_type,legal_status,robots_status,tos_review,fields,refresh_rate,priority,owner,notes
+ES,Eurostat,open_data,approved_for_aggregated,n/a,approved,"ppp,gdp,population",annual,P1,DataScope,PPP/GDP for salary normalization
+ES,EURES,open_data,review_needed,checked_runtime,pending,"job_title,company,location,salary_text,date,skills",weekly,P1,DataScope,EU open job offers; salary often missing
+US,BLS OEWS,open_data,review_needed,n/a,pending,"role,wage,location,year",annual,P1,DataScope,Official wage benchmarks
+US,Greenhouse ATS boards,ats_public_api,quarantine,checked_runtime,pending,"job_title,company,location,date,url",weekly,P2,DataScope,Demand signal only; no raw republication
+UK,ONS/Adzuna-style official sources,open_data,review_needed,n/a,pending,"wage,role,location,year",annual,P1,DataScope,Use official ONS; third-party APIs need terms review
+DE,Eurostat/BA,open_data,review_needed,n/a,pending,"wage,ppp,offers",monthly,P1,DataScope,Mix official stats + open market signals
+FR,France Travail/INSEE,open_data,review_needed,n/a,pending,"wage,offers,role,location",monthly,P1,DataScope,Official sources preferred
+NL,CBS/Eurostat,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,Benchmark normalization
+IT,ISTAT/Eurostat,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,Benchmark normalization
+BR,IBGE/ILO,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,FX/PPP normalization critical
+MX,INEGI/ILO,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,FX/PPP normalization critical
+IN,ILO/official stats,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,Large market; salary variance high
+GLOBAL,RemoteOK/WWR/Jobicy/Himalayas,public_feed,quarantine,checked_runtime,pending,"job_title,company,location,salary,skills,date,url",weekly,P3,DataScope,Demand/salary signal only; ToS review before use
+GLOBAL,LinkedIn/Glassdoor/InfoJobs raw scrape,scrape,restricted,mixed,pending,job posts/salary,ad-hoc,P4,DataScope,Do not redistribute raw; aggregated only if legally cleared
