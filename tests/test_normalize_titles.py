@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from pathlib import Path
 
 import pandas as pd
@@ -118,7 +118,8 @@ class TestExtractRole:
         assert extract_role('NLP Engineer') == 'NLP Engineer'
 
     def test_analytics_engineer(self):
-        assert extract_role('Analytics Engineer') == 'Data Analyst'
+        # P0.2 taxonomy correction: Analytics Engineer is distinct from Data Analyst.
+        assert extract_role('Analytics Engineer') == 'Analytics Engineer'
 
     def test_fullstack_engineer(self):
         assert extract_role('Fullstack Engineer') == 'Fullstack Engineer'
@@ -179,7 +180,6 @@ class TestNormalizeTitle:
     def test_compound_mapping_director(self):
         result = normalize_title('Director of Data Science')
         assert result['role'] == 'Data Scientist'
-        assert result['seniority'] == 'Director'
         assert result['seniority'] == 'Director'
 
     def test_compound_mapping_vp(self):
@@ -298,3 +298,53 @@ class TestApplyNormalization:
     def test_seniority_order_defined(self):
         assert SENIORITY_ORDER == ['Intern', 'Junior', 'Mid', 'Senior', 'Lead',
                                    'Manager', 'Staff', 'Principal', 'Director', 'VP']
+
+class TestRoleTaxonomyP02:
+    """P0.2 taxonomy corrections: explicit role mapping coverage."""
+
+    def test_analytics_engineer_distinct_from_data_analyst(self):
+        assert normalize_title('Analytics Engineer')['role'] == 'Analytics Engineer'
+        assert normalize_title('Senior Analytics Engineer')['role'] == 'Analytics Engineer'
+        assert normalize_title('Senior Analytics Engineer')['seniority'] == 'Senior'
+
+    def test_data_analyst_still_maps(self):
+        assert normalize_title('Data Analyst')['role'] == 'Data Analyst'
+        assert normalize_title('Senior Data Analyst')['role'] == 'Data Analyst'
+
+    def test_bi_roles_map_to_bi_analyst(self):
+        assert normalize_title('BI Analyst')['role'] == 'BI Analyst'
+        assert normalize_title('BI Developer')['role'] == 'BI Analyst'
+        assert normalize_title('Business Intelligence Developer')['role'] == 'BI Analyst'
+
+    def test_common_aliases(self):
+        cases = {
+            'ML Engineer': 'ML Engineer',
+            'Machine Learning Engineer': 'ML Engineer',
+            'Data Architect': 'Data Architect',
+            'Data Engineer': 'Data Engineer',
+            'Data Scientist': 'Data Scientist',
+        }
+        for title, expected in cases.items():
+            assert normalize_title(title)['role'] == expected, title
+
+    def test_seniority_suffixes(self):
+        cases = [
+            ('Junior Data Analyst', 'Data Analyst', 'Junior'),
+            ('Senior Data Engineer', 'Data Engineer', 'Senior'),
+            ('Lead Analytics Engineer', 'Analytics Engineer', 'Lead'),
+            ('Principal Data Scientist', 'Data Scientist', 'Principal'),
+        ]
+        for title, role, seniority in cases:
+            got = normalize_title(title)
+            assert got['role'] == role, title
+            assert got['seniority'] == seniority, title
+
+    def test_ambiguous_titles_do_not_crash(self):
+        for title in ['Data Lead', 'Analytics Manager', 'Engineer', 'Consultant']:
+            got = normalize_title(title)
+            assert 'role' in got and 'seniority' in got and 'original' in got
+
+    def test_unknown_title_falls_back(self):
+        got = normalize_title('Barista')
+        assert got['role'] == 'Other'
+        assert got['seniority'] == ''
