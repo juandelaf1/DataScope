@@ -10,7 +10,7 @@ This folder is a **safe-to-publish** Kaggle package: it contains **aggregated/de
 - README.md — this file.
 
 ## Methodology (summary)
-- Source project: DataScope (multi-source salary analytics). Full code/methodology: https://github.com/juandelaf1/Pearsons_Four
+- Source project: DataScope (multi-source salary analytics). Full code/methodology: https://github.com/juandelaf1/DataScope
 - Pipeline regeneration: **2026-11-13** (includes currency/midpoint corrections; see repo CHANGELOG.md).
 - Aggregations are produced by DuckDB SQL queries over the project's unified dataset (roles normalized to a standard taxonomy; seniority normalized).
 - Salaries are annualized and expressed as USD/year in analytics tables; PPP-adjusted columns use Eurostat-derived PPP rates where mapping is available.
@@ -21,8 +21,11 @@ The full project combines sources with mixed terms/licensing (e.g. LinkedIn/Glas
 
 ## Provenance / attribution
 - Eurostat: PPP/GDP data derived from Eurostat datasets (reuse with attribution per Eurostat policy; dataset license set to CC-BY-SA-4.0).
-- Project & methodology: https://github.com/juandelaf1/Pearsons_Four
+- Project & methodology: https://github.com/juandelaf1/DataScope
 - Aggregations produced by the DataScope pipeline (DuckDB analytics).
+
+## Official notebook
+- Official starter notebook (author): https://www.kaggle.com/code/juandelaf/datascope-official-starter-notebook
 
 ## Data quality / trust notes
 - No raw job descriptions, URLs, employer identifiers, or personal data.
