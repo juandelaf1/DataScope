@@ -5,7 +5,7 @@
 <style>
 :root{--bg:#0f1117;--card:#171a24;--muted:#a9b3c7;--text:#f5f7fb;--accent:#4cc9f0;--accent2:#80ed99;--line:#2a2f3d}
 *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#0f1117,#121626);color:var(--text)}
-.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
 .hero{padding:28px;border:1px solid var(--line);background:radial-gradient(1200px 400px at 10% -10%,#1f2a44,transparent),var(--card);border-radius:18px}
 .badge{display:inline-block;padding:6px 10px;border:1px solid #2f4768;border-radius:999px;color:#cfe9ff;font-size:12px;margin-bottom:10px}
 h1{margin:0 0 8px;font-size:34px} .sub{color:var(--muted);max-width:980px;line-height:1.6}
@@ -26,7 +26,7 @@ iframe{width:100%;height:430px;border:1px solid var(--line);border-radius:12px;b
 <div class='hero'>
   <div class='badge'>Portfolio Project · Analytics Engineering + Data Analytics</div>
   <h1>DataScope — Salary Intelligence</h1>
-  <div class='sub'>End-to-end project: ingestion/ETL → normalization & feature engineering → DuckDB/dbt marts → dashboard & API-ready module. Static demo (no install). Data shown = safe aggregated release (no raw scraped job postings).</div>
+  <div class='sub'>End-to-end project: ETL → feature engineering → DuckDB/dbt marts → dashboard & API-ready module. Static demo (no install). Safe aggregated data only.</div>
   <div class='links'>
     <a class='primary' href='https://github.com/juandelaf1/DataScope' target='_blank'>GitHub Repo</a>
     <a class='ghost' href='https://www.kaggle.com/datasets/juandelaf/datascope-salary-analytics' target='_blank'>Kaggle Dataset</a>
@@ -38,53 +38,70 @@ iframe{width:100%;height:430px;border:1px solid var(--line);border-radius:12px;b
   <div class='kpi'><div class='label'>Curated records</div><div class='value'>5,479</div><div class='note'>Global unified dataset</div></div>
   <div class='kpi'><div class='label'>Spain records</div><div class='value'>3,041</div><div class='note'>Multi-source, 2026</div></div>
   <div class='kpi'><div class='label'>Roles normalized</div><div class='value'>28</div><div class='note'>Feature extraction from raw titles</div></div>
-  <div class='kpi'><div class='label'>Marts / tests</div><div class='value'>5 / 96</div><div class='note'>dbt marts + pytest passing</div></div>
+  <div class='kpi'><div class='label'>Marts / tests</div><div class='value'>6 / 96</div><div class='note'>DuckDB/dbt marts + pytest</div></div>
 </div>
 
 <div class='section two'>
-  <div class='card'><h2>Median salary by role (USD)</h2><p>Aggregated mart output (top roles). Interactive Plotly chart.</p><div id='roleChart' style='height:430px'></div></div>
-  <div class='card'><h2>Analytics / FE demonstrated</h2><p>Features and techniques used in the project.</p>
-    <div>
-      <span class='pill'>title normalization (1,037→roles)</span><span class='pill'>seniority extraction</span><span class='pill'>currency/annualization</span>
-      <span class='pill'>PPP adjustment</span><span class='pill'>salary bands (p25/p75)</span><span class='pill'>seniority premium %</span>
-      <span class='pill'>PPP uplift % (engineered)</span><span class='pill'>outlier/range rules</span><span class='pill'>n/confidence by group</span>
-      <span class='pill'>DuckDB SQL marts</span><span class='pill'>dbt models + tests</span><span class='pill'>data contracts/governance</span>
-    </div>
+  <div class='card'><h2>Salary range by role (P25–Median–P75)</h2><p>Range chart showing spread, not just a single number (better for decision-making).</p><div id='roleChart' style='height:460px'></div></div>
+  <div class='card'><h2>Analytics / FE demonstrated</h2><p>Techniques used in the project.</p>
+    <div><span class='pill'>title normalization</span><span class='pill'>seniority extraction</span><span class='pill'>currency/annualization</span><span class='pill'>PPP adjustment</span><span class='pill'>PPP uplift %</span><span class='pill'>salary index</span><span class='pill'>IQR outlier rate</span><span class='pill'>confidence by n</span><span class='pill'>DuckDB SQL</span><span class='pill'>dbt models/tests</span><span class='pill'>API contract v1</span></div>
     <table style='margin-top:14px'><tr><th>Layer</th><th>Artifact</th></tr>
       <tr><td>ETL</td><td>Python loaders + normalization</td></tr>
       <tr><td>Warehouse</td><td>DuckDB / dbt staging+marts</td></tr>
-      <tr><td>Serving</td><td>Streamlit + FastAPI v1 + contracts</td></tr>
-      <tr><td>Quality</td><td>96 pytest + dbt schema tests + CI</td></tr>
+      <tr><td>Serving</td><td>Streamlit + FastAPI v1</td></tr>
+      <tr><td>Quality</td><td>pytest + dbt schema tests + CI</td></tr>
     </table>
   </div>
 </div>
 
 <div class='section twoe'>
-  <div class='card'><h2>Country comparison (USD vs PPP)</h2><p>PPP-adjusted median where available (0/N-A = unavailable).</p><div id='countryChart' style='height:400px'></div></div>
-  <div class='card'><h2>PPP uplift % (engineered feature)</h2><p>How much purchasing power changes vs nominal USD median. Positive = local PPP makes salary go further.</p><div id='upliftChart' style='height:400px'></div></div>
+  <div class='card'><h2>Country comparison (USD vs PPP)</h2><p>Nominal vs purchasing-power-adjusted median salary.</p><div id='countryChart' style='height:420px'></div></div>
+  <div class='card'><h2>PPP uplift % (engineered feature)</h2><p>Derived feature: how much PPP changes purchasing power vs nominal USD.</p><div id='upliftChart' style='height:420px'></div></div>
 </div>
 
 <div class='section twoe'>
-  <div class='card'><h2>Seniority progression</h2><p>Median salary by seniority for key roles (aggregated).</p><div id='seniorityChart' style='height:400px'></div></div>
-  <div class='card'><h2>Geo view (Folium map)</h2><p>Interactive map with country median salary markers. <a href='map.html' target='_blank' style='color:#4cc9f0'>Open full map</a>.</p><iframe src='map.html' title='Folium map'></iframe></div>
+  <div class='card'><h2>Seniority progression (slope)</h2><p>Progression by seniority for key roles — shows growth curve, not just bars.</p><div id='seniorityChart' style='height:420px'></div></div>
+  <div class='card'><h2>Salary distribution (min–p25–median–p75–max)</h2><p>Box-style view by role for range/risk insight.</p><div id='distChart' style='height:420px'></div></div>
 </div>
 
-<div class='section card'><h2>Market sizing sample (aggregated mart)</h2><p>Top groups by record count.</p>
-<div style='overflow:auto'><table id='msTable'><thead><tr><th>Role</th><th>Seniority</th><th>Country</th><th>n</th><th>Median USD</th><th>Min</th><th>Max</th></tr></thead><tbody></tbody></table></div></div>
+<div class='section twoe'>
+  <div class='card'><h2>Heatmap: median salary by role & country</h2><p>Quick market comparison matrix (USD median; 0 = no data in slice).</p><div id='heatChart' style='height:440px'></div></div>
+  <div class='card'><h2>Geo view (Folium)</h2><p>Interactive map. <a href='map.html' target='_blank' style='color:#4cc9f0'>Open full map</a>.</p><iframe src='map.html' title='Folium map'></iframe></div>
+</div>
 
-
-<div class='section card'><h2>Feature-engineered mart (utility for consumers)</h2><p>Example output with engineered features: PPP uplift %, salary index vs role/country median, outlier rate (IQR), and confidence by sample size. Ready for read-only consumption (Skillmatch-compatible pattern).</p>
+<div class='section card'><h2>Feature-engineered mart (utility for consumers)</h2><p>Engineered features: PPP uplift %, salary index vs role/country median, IQR outlier rate, confidence by sample size.</p>
 <div style='overflow:auto'><table><thead><tr><th>Country</th><th>Role</th><th>Seniority</th><th>n</th><th>Median USD</th><th>PPP uplift %</th><th>Salary index</th><th>Outlier rate</th><th>Confidence</th></tr></thead><tbody><tr><td>Spain</td><td>Data Scientist</td><td>Senior</td><td>114</td><td>61506</td><td>36.9%</td><td>1.19</td><td>0.0%</td><td>high</td></tr><tr><td>United States</td><td>Data Analyst</td><td>nan</td><td>112</td><td>97240</td><td></td><td>0.98</td><td>1.8%</td><td>high</td></tr><tr><td>United States</td><td>Data Engineer</td><td>Senior</td><td>102</td><td>150000</td><td></td><td>1.05</td><td>1.0%</td><td>high</td></tr><tr><td>Spain</td><td>Data Engineer</td><td>Mid</td><td>94</td><td>44226</td><td>36.3%</td><td>1.07</td><td>0.0%</td><td>medium</td></tr><tr><td>United States</td><td>Data Scientist</td><td>Senior</td><td>90</td><td>163171</td><td></td><td>1.12</td><td>3.3%</td><td>medium</td></tr><tr><td>Spain</td><td>Data Scientist</td><td>Mid</td><td>90</td><td>46809</td><td>35.2%</td><td>0.99</td><td>0.0%</td><td>medium</td></tr><tr><td>United States</td><td>Data Analyst</td><td>Senior</td><td>86</td><td>116075</td><td></td><td>1.14</td><td>1.2%</td><td>medium</td></tr><tr><td>Spain</td><td>Data Analyst</td><td>Mid</td><td>85</td><td>32940</td><td>36.5%</td><td>0.97</td><td>0.0%</td><td>medium</td></tr><tr><td>Spain</td><td>ML Engineer</td><td>Mid</td><td>82</td><td>47282</td><td>37.3%</td><td>1.01</td><td>0.0%</td><td>medium</td></tr><tr><td>Spain</td><td>DevOps Engineer</td><td>Mid</td><td>82</td><td>44280</td><td></td><td>0.99</td><td>0.0%</td><td>medium</td></tr><tr><td>Spain</td><td>Backend Engineer</td><td>Mid</td><td>80</td><td>38934</td><td></td><td>1.01</td><td>0.0%</td><td>medium</td></tr><tr><td>Spain</td><td>Data Analyst</td><td>Senior</td><td>79</td><td>42012</td><td>36.4%</td><td>1.21</td><td>0.0%</td><td>medium</td></tr></tbody></table></div></div>
-<div class='footer'>Generated: 2026-12-13 17:25 UTC · Juan de la Fuente · DataScope · Static portfolio artifact (no backend). Interactive local: <code>uv run streamlit run dashboard/app.py</code></div>
+<div class='footer'>Generated: 2026-12-13 17:35 UTC · Juan de la Fuente · DataScope · Static portfolio artifact (no backend).</div>
 </div>
 <script>
-const roleLabels=["Marketing Analyst", "Cloud Engineer", "Data Engineer", "Healthcare Data Specialist", "Data Scientist", "Data General", "Other Data", "Data Manager", "Data Architect", "ML Engineer", "AI Engineer", "Product Manager"]; const roleVals=[122500.0, 137177.0, 140200.0, 154850.0, 162200.0, 165000.0, 167425.0, 167938.0, 175000.0, 179400.0, 192459.0, 200000.0]; const roleN=[6, 5, 538, 4, 555, 68, 3, 25, 190, 341, 221, 168];
-Plotly.newPlot('roleChart',[{type:'bar',orientation:'h',x:roleVals,y:roleLabels,text:roleN.map(n=>'n='+n),textposition:'auto',marker:{color:'#4cc9f0'}}],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:170,r:20,t:10,b:40},xaxis:{title:'Median salary (USD/year)',gridcolor:'#2a2f3d'}},{responsive:true,displayModeBar:false});
+const roleLabels=["Marketing Analyst", "Cloud Engineer", "Data Engineer", "Healthcare Data Specialist", "Data Scientist", "Data General", "Other Data", "Data Manager", "Data Architect", "ML Engineer", "AI Engineer", "Product Manager"];
+const med=[122500.0, 137177.0, 140200.0, 154850.0, 162200.0, 165000.0, 167425.0, 167938.0, 175000.0, 179400.0, 192459.0, 200000.0];
+const p25=[120000.0, 33615.0, 39555.0, 87275.0, 38868.0, 39420.0, 27000.0, 98871.0, 51192.0, 41688.0, 15027.0, 41040.0];
+const p75=[144125.0, 137177.0, 172688.0, 222875.0, 186250.0, 180713.0, 201213.0, 218000.0, 196617.0, 218125.0, 196250.0, 205975.0];
+const n=[6, 5, 538, 4, 555, 68, 3, 25, 190, 341, 221, 168];
+Plotly.newPlot('roleChart',[
+  {type:'scatter',name:'P25-P75 range',x:p25,y:roleLabels,mode:'markers',marker:{color:'#80ed99',size:10,symbol:'line-ew'},error_x:{type:'data',array:p75.map((v,i)=>v-p25[i]),arrayminus:p25.map(()=>0),visible:true,color:'#2f6f5e',thickness:10,width:0} ,hovertemplate:'%{y}<br>P25: %{x:,.0f}<extra></extra>'},
+  {type:'scatter',name:'Median',x:med,y:roleLabels,mode:'markers+text',text:n.map(v=>'n='+v),textposition:'middle right',textfont:{color:'#c9d5ea',size:10},marker:{color:'#4cc9f0',size:12,symbol:'diamond'},hovertemplate:'%{y}<br>Median: %{x:,.0f}<extra></extra>'},
+  {type:'scatter',name:'P75',x:p75,y:roleLabels,mode:'markers',marker:{color:'#ffd166',size:9},hovertemplate:'%{y}<br>P75: %{x:,.0f}<extra></extra>'}
+],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:170,r:40,t:10,b:40},xaxis:{title:'USD/year',gridcolor:'#2a2f3d'},legend:{orientation:'h',y:1.1}},{responsive:true,displayModeBar:false});
+
 const cLabels=["United States", "Canada", "United Kingdom", "Germany", "Japan", "France", "Greece", "Spain", "India"];
-Plotly.newPlot('countryChart',[{type:'bar',name:'Median USD',x:cLabels,y:[135794.0, 81896.0, 78526.0, 78015.0, 75682.0, 56738.0, 49461.0, 42768.0, 22124.0],marker:{color:'#4cc9f0'}},{type:'bar',name:'Median PPP USD (0=N/A)',x:cLabels,y:[0.0, 0.0, 0.0, 61251.0, 0.0, 54088.0, 0.0, 64213.0, 0.0],marker:{color:'#80ed99'}}],{barmode:'group',paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:50,r:20,t:10,b:70},yaxis:{title:'USD/year',gridcolor:'#2a2f3d'},xaxis:{tickangle:-25},legend:{orientation:'h',y:1.12}},{responsive:true,displayModeBar:false});
-const u={"country_name": ["Spain", "France", "Germany"], "ppp_uplift_pct": [50.14263000374112, -4.670591138214248, -21.48817535089406]};
-Plotly.newPlot('upliftChart',[{type:'bar',x:u.country_name,y:u.ppp_uplift_pct,marker:{color:'#ffd166'}}],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:50,r:20,t:10,b:70},yaxis:{title:'PPP uplift (%)',gridcolor:'#2a2f3d'},xaxis:{tickangle:-25}},{responsive:true,displayModeBar:false});
-const pivIndex=["Data Scientist", "Data Engineer", "Data Analyst"]; const series=[{"name": "Junior", "y": [32724.0, 32292.0, 24408.0]}, {"name": "Mid", "y": [48060.0, 46062.0, 34452.0]}, {"name": "Senior", "y": [69606.0, 103160.0, 79197.0]}, {"name": "Lead", "y": [95688.0, 79002.0, 50760.0]}]; const colors={'Junior':'#ffd166','Mid':'#4cc9f0','Senior':'#80ed99','Lead':'#c77dff'};
-Plotly.newPlot('seniorityChart',series.map(s=>({type:'bar',name:s.name,x:pivIndex,y:s.y,marker:{color:colors[s.name]||'#999'}})),{barmode:'group',paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:50,r:20,t:10,b:60},yaxis:{title:'Median salary (USD/year)',gridcolor:'#2a2f3d'},legend:{orientation:'h',y:1.12}},{responsive:true,displayModeBar:false});
-const msRows=[{"role_normalized": "Data Scientist", "seniority": "Senior", "country_name": "Spain", "n_records": 114, "median_salary": 61506.0, "min_salary": 37824.0, "max_salary": 86374.0}, {"role_normalized": "Data Analyst", "seniority": "", "country_name": "United States", "n_records": 112, "median_salary": 97240.0, "min_salary": 47840.0, "max_salary": 445000.0}, {"role_normalized": "Data Engineer", "seniority": "Senior", "country_name": "United States", "n_records": 102, "median_salary": 150000.0, "min_salary": 75.0, "max_salary": 276000.0}, {"role_normalized": "Data Engineer", "seniority": "Mid", "country_name": "Spain", "n_records": 94, "median_salary": 44226.0, "min_salary": 39528.0, "max_salary": 87932.0}, {"role_normalized": "Data Scientist", "seniority": "Senior", "country_name": "United States", "n_records": 90, "median_salary": 163171.0, "min_salary": 54094.0, "max_salary": 412000.0}, {"role_normalized": "Data Scientist", "seniority": "Mid", "country_name": "Spain", "n_records": 90, "median_salary": 46809.0, "min_salary": 37825.0, "max_salary": 68500.0}, {"role_normalized": "Data Analyst", "seniority": "Senior", "country_name": "United States", "n_records": 86, "median_salary": 116075.0, "min_salary": 60000.0, "max_salary": 405000.0}, {"role_normalized": "Data Analyst", "seniority": "Mid", "country_name": "Spain", "n_records": 85, "median_salary": 32940.0, "min_salary": 29160.0, "max_salary": 47900.0}, {"role_normalized": "ML Engineer", "seniority": "Mid", "country_name": "Spain", "n_records": 82, "median_salary": 47282.0, "min_salary": 38868.0, "max_salary": 139777.0}, {"role_normalized": "DevOps Engineer", "seniority": "Mid", "country_name": "Spain", "n_records": 82, "median_salary": 44280.0, "min_salary": 39636.0, "max_salary": 68800.0}, {"role_normalized": "Backend Engineer", "seniority": "Mid", "country_name": "Spain", "n_records": 80, "median_salary": 38934.0, "min_salary": 34020.0, "max_salary": 64600.0}, {"role_normalized": "Data Analyst", "seniority": "Senior", "country_name": "Spain", "n_records": 79, "median_salary": 42012.0, "min_salary": 31200.0, "max_salary": 56143.0}, {"role_normalized": "Product Manager", "seniority": "Mid", "country_name": "Spain", "n_records": 78, "median_salary": 40986.0, "min_salary": 34668.0, "max_salary": 58800.0}, {"role_normalized": "Data Engineer", "seniority": "Senior", "country_name": "Spain", "n_records": 77, "median_salary": 57888.0, "min_salary": 36773.0, "max_salary": 91773.0}, {"role_normalized": "AI Engineer", "seniority": "Mid", "country_name": "Spain", "n_records": 72, "median_salary": 45738.0, "min_salary": 32811.0, "max_salary": 52920.0}]; const tbody=document.querySelector('#msTable tbody'); msRows.forEach(r=>{const tr=document.createElement('tr'); const fmt=v=>(typeof v==='number'?Math.round(v).toLocaleString():(v??'')); [r.role_normalized,r.seniority,r.country_name,r.n_records,fmt(r.median_salary),fmt(r.min_salary),fmt(r.max_salary)].forEach(v=>{const td=document.createElement('td'); td.textContent=v; tr.appendChild(td);}); tbody.appendChild(tr);});
+Plotly.newPlot('countryChart',[
+  {type:'bar',name:'Median USD',x:cLabels,y:[135794.0, 81896.0, 78526.0, 78015.0, 75682.0, 56738.0, 49461.0, 42768.0, 22124.0],marker:{color:'#4cc9f0'}},
+  {type:'bar',name:'Median PPP USD',x:cLabels,y:[0.0, 0.0, 0.0, 61251.0, 0.0, 54088.0, 0.0, 64213.0, 0.0],marker:{color:'#80ed99'}}
+],{barmode:'group',paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:50,r:20,t:10,b:80},yaxis:{title:'USD/year',gridcolor:'#2a2f3d'},xaxis:{tickangle:-25},legend:{orientation:'h',y:1.12}},{responsive:true,displayModeBar:false});
+
+const uLabels=["Germany", "France", "Spain"]; const uVals=[-21.5, -4.7, 50.1];
+Plotly.newPlot('upliftChart',[{type:'bar',orientation:'h',x:uVals,y:uLabels,marker:{color:uVals.map(v=>v>=0?'#80ed99':'#ff7b7b')},text:uVals.map(v=>(v>0?'+':'')+v.toFixed(1)+'%'),textposition:'auto'}],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:100,r:30,t:10,b:40},xaxis:{title:'PPP uplift %',gridcolor:'#2a2f3d',zerolinecolor:'#888'}},{responsive:true,displayModeBar:false});
+
+const lines=[{"name": "Data Scientist", "x": ["Junior", "Mid", "Senior", "Lead", "Staff", "Principal", "Executive"], "y": [32724.0, 48060.0, 69606.0, 95688.0, 187383.0, 193500.0, 242871.0]}, {"name": "Data Engineer", "x": ["Junior", "Mid", "Senior", "Lead", "Staff", "Principal", "Manager", "Executive"], "y": [32292.0, 46062.0, 103160.0, 79002.0, 201178.0, 230175.0, 186250.0, 216000.0]}, {"name": "Data Analyst", "x": ["Junior", "Mid", "Senior", "Lead", "Staff", "Principal", "Manager", "Executive"], "y": [24408.0, 34452.0, 79197.0, 50760.0, 167500.0, 300000.0, 125000.0, 135000.0]}]; const colors=['#4cc9f0','#80ed99','#ffd166','#c77dff','#ff7b7b'];
+Plotly.newPlot('seniorityChart', lines.map((l,i)=>({type:'scatter',mode:'lines+markers',name:l.name,x:l.x,y:l.y,line:{width:3,color:colors[i%colors.length]},marker:{size:8}})),{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:55,r:20,t:10,b:50},yaxis:{title:'Median USD/year',gridcolor:'#2a2f3d'},legend:{orientation:'h',y:1.15}},{responsive:true,displayModeBar:false});
+
+const dist={"role_normalized": ["AI Engineer", "Data Analyst", "Data Engineer", "Data Scientist", "Data Architect"], "min_salary": [28080.0, 6072.0, 75.0, 5679.0, 73.0], "p25": [46453.5, 35233.5, 57961.5, 62668.5, 83376.0], "med": [57105.0, 61893.0, 80527.0, 90000.0, 99703.0], "p75": [82174.5, 96805.0, 153000.0, 156362.0, 163100.0], "max_salary": [195000.0, 450000.0, 6900400.0, 412000.0, 266400.0], "n": [212, 521, 509, 520, 188]};
+Plotly.newPlot('distChart',[
+  {type:'box',name:'Salary distribution',x:dist.role_normalized,lowerfence:dist.min_salary,q1:dist.p25,median:dist.med,q3:dist.p75,upperfence:dist.max_salary,marker:{color:'#4cc9f0'},fillcolor:'rgba(76,201,240,0.25)',line:{color:'#4cc9f0'}}
+],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:50,r:20,t:10,b:90},yaxis:{title:'USD/year',gridcolor:'#2a2f3d'},xaxis:{tickangle:-25}},{responsive:true,displayModeBar:false});
+
+const heatZ=[[73393.0, 0.0, 0.0, 32974.0, 18442.0, 32940.0, 51519.0, 106658.0], [0.0, 0.0, 58035.0, 71445.0, 21637.0, 44226.0, 88404.0, 156000.0], [86514.0, 61232.0, 88654.0, 0.0, 27518.0, 54158.0, 71982.0, 163171.0]]; const heatX=["Canada", "France", "Germany", "Greece", "India", "Spain", "United Kingdom", "United States"]; const heatY=["Data Analyst", "Data Engineer", "Data Scientist"];
+Plotly.newPlot('heatChart',[{type:'heatmap',z:heatZ,x:heatX,y:heatY,colorscale:[[0,'#0b132b'],[0.5,'#1c6dd0'],[1,'#80ed99']],hovertemplate:'Role: %{y}<br>Country: %{x}<br>Median: $%{z:,.0f}<extra></extra>'}],{paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#eef3fb'},margin:{l:180,r:20,t:10,b:80},xaxis:{tickangle:-25}},{responsive:true,displayModeBar:false});
 </script></body></html>
