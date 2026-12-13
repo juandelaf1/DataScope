@@ -1,4 +1,5 @@
-"""Carga datos de LinkedIn desde CSV local."""
+﻿"""Carga datos de LinkedIn desde CSV local."""
+import os
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -132,7 +133,7 @@ def _extract_country(location: str) -> str:
     loc_lower = location.lower()
     if 'united states' in loc_lower or 'usa' in loc_lower or 'us' == loc_lower.strip():
         return 'US'
-    if 'spain' in loc_lower or 'espana' in loc_lower or 'españa' in loc_lower:
+    if 'spain' in loc_lower or 'espana' in loc_lower or 'espaÃ±a' in loc_lower:
         return 'ES'
     if 'united kingdom' in loc_lower or 'uk' in loc_lower or 'england' in loc_lower:
         return 'GB'
