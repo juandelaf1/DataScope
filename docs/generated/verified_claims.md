@@ -1,6 +1,6 @@
 # Verified Claims (generated)
 
-- Generated (UTC): 2026-12-13T21:41:15+00:00
+- Generated (UTC): 2026-12-13T21:56:08+00:00
 - Generator: `scripts/reporting/build_verified_claims.py`
 - Calculation version: `p0.1.3-v2`
 

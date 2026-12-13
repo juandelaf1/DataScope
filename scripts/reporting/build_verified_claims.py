@@ -202,10 +202,15 @@ def main():
         if not OUT_JSON.exists() or not OUT_MD.exists() or not OUT_SNIPPET.exists():
             raise SystemExit('Generated files missing. Run generator.')
         old = json.loads(OUT_JSON.read_text(encoding='utf-8'))
-        stable = lambda d: {k:v for k,v in d.items() if k != 'generated_at_utc'}
+
+        def stable(d):
+            return {k: v for k, v in d.items() if k != 'generated_at_utc'}
+
         if stable(old) != stable(data):
             raise SystemExit('Verified claims are stale. Regenerate.')
-        def norm(s): return '\n'.join([l for l in s.splitlines() if not l.startswith('- Generated (UTC):')])
+
+        def norm(s):
+            return '\n'.join([l for l in s.splitlines() if not l.startswith('- Generated (UTC):')])
         if norm(OUT_MD.read_text(encoding='utf-8')) != norm(md_text):
             raise SystemExit('Verified claims markdown is stale. Regenerate.')
         if norm(OUT_SNIPPET.read_text(encoding='utf-8')) != norm(snippet_text):
