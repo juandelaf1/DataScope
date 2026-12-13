@@ -1,4 +1,6 @@
-﻿import pandas as pd, numpy as np, pathlib
+﻿import pandas as pd
+import numpy as np
+import pathlib
 base=pathlib.Path('.')
 df=pd.read_csv('data/global/global_salaries_unified.csv')
 # basic cleaning

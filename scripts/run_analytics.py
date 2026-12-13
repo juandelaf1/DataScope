@@ -10,7 +10,9 @@ Usage:
 """
 import duckdb
 import pandas as pd
-import argparse, sys, time
+import argparse
+import sys
+import time
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
