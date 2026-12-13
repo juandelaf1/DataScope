@@ -27,12 +27,13 @@ jobs:
         run: uv sync
 
       - name: Lint with ruff
-        run: |
-          uv pip install ruff
-          ruff check scripts/ dashboard/ tests/
+        run: uv run --with ruff ruff check scripts/ dashboard/ tests/
+
+      - name: Verify claims
+        run: uv run python scripts/reporting/build_verified_claims.py --check
 
       - name: Run tests
-        run: uv run pytest tests/ -v --tb=short --cov=scripts
+        run: uv run python -m pytest tests/ -v --tb=short --cov=scripts
 
       - name: Verify notebooks (check parseable)
         run: |
