@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -9,19 +9,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
+        uses: astral-sh/setup-uv@v4
 
-      - name: Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
         run: uv sync
@@ -37,8 +38,8 @@ jobs:
 
       - name: Verify notebooks (check parseable)
         run: |
-          uv run python -m nbformat --version
+          uv run --with nbformat python -c "import nbformat; print(nbformat.__version__)"
           for f in notebooks/*.ipynb; do
-            uv run python -c "import nbformat; nbformat.read('$f', as_version=4)"
+            uv run --with nbformat python -c "import nbformat; nbformat.read('$f', as_version=4)"
             echo "OK: $f"
           done
