@@ -1,20 +1,21 @@
 # Verified Claims (generated)
 
-- Generated (UTC): 2026-12-13T21:56:08+00:00
+- Generated (UTC): 2026-12-13T22:26:59+00:00
 - Generator: `scripts/reporting/build_verified_claims.py`
-- Calculation version: `p0.1.3-v2`
+- Calculation version: `p0.1.4-v1`
 
-## Public aggregate outputs (safe release)
+## Public aggregate outputs (publication status: review required)
 - Role median aggregate rows: **50**
 - Country aggregate rows: **9**
 - Market sizing aggregate rows: **137**
 - Eurostat purchasing-power proxy context rows (GDP-per-capita ratio; not official PPP): **1268**
-- Note: Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP.
+- Publication status: **review_required**
+- Note: Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP. Aggregation does not by itself grant redistribution permission; source rights review is required before public release claims.
 
 ## Internal working datasets (NOT public benchmark claims)
 - Global unified rows: **5370**
 - Spain unified rows: **2932**
-- Note: Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components.
+- Note: Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components. Not approved public salary-benchmark coverage.
 
 ## Inputs (with SHA-256)
 
@@ -36,3 +37,4 @@
 - Do not label GDP-per-capita ratio proxy as official PPP.
 - Test/dbt pass counts are CI/run evidence, not static product KPIs.
 - Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.
+- Aggregation does not equal redistribution permission; only mark outputs as approved for public release after source-rights review.

@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-13T21:56:08+00:00",
+  "generated_at_utc": "2026-12-13T22:26:59+00:00",
   "generator": "scripts/reporting/build_verified_claims.py",
-  "calculation_version": "p0.1.3-v2",
+  "calculation_version": "p0.1.4-v1",
   "public_inputs": [
     {
       "path": "kaggle_release/analytics/01_median_salary_by_role.csv",
@@ -153,12 +153,13 @@
       "market_sizing_rows": 137,
       "eurostat_purchasing_power_proxy_rows": 1268,
       "eurostat_ppp_rows": 1268,
-      "note": "Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP."
+      "publication_status": "review_required",
+      "note": "Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP. Aggregation does not by itself grant redistribution permission; source rights review is required before public release claims."
     },
     "internal_working_datasets": {
       "global_unified_rows": 5370,
       "spain_unified_rows": 2932,
-      "note": "Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components."
+      "note": "Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components. Not approved public salary-benchmark coverage."
     }
   },
   "rules": [
@@ -166,6 +167,7 @@
     "Do not present synthetic/derived rows as observed salaries.",
     "Do not label GDP-per-capita ratio proxy as official PPP.",
     "Test/dbt pass counts are CI/run evidence, not static product KPIs.",
-    "Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping."
+    "Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.",
+    "Aggregation does not equal redistribution permission; only mark outputs as approved for public release after source-rights review."
   ]
 }

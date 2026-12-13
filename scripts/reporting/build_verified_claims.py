@@ -109,18 +109,19 @@ def build() -> dict:
             'eurostat_purchasing_power_proxy_rows': ppp.get('row_count'),
             # backward-compatible alias (do not treat as official PPP)
             'eurostat_ppp_rows': ppp.get('row_count'),
-            'note': 'Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP.'
+            'publication_status': 'review_required',
+            'note': 'Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP. Aggregation does not by itself grant redistribution permission; source rights review is required before public release claims.'
         },
         'internal_working_datasets': {
             'global_unified_rows': next((x.get('row_count') for x in internal if x.get('path','').endswith('global_salaries_unified.csv')), None),
             'spain_unified_rows': next((x.get('row_count') for x in internal if x.get('path','').endswith('spain_salaries_2026_unified.csv')), None),
-            'note': 'Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components.'
+            'note': 'Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components. Not approved public salary-benchmark coverage.'
         }
     }
     return {
         'generated_at_utc': datetime.now(UTC).replace(microsecond=0).isoformat(),
         'generator': 'scripts/reporting/build_verified_claims.py',
-        'calculation_version': 'p0.1.3-v2',
+        'calculation_version': 'p0.1.4-v1',
         'public_inputs': public,
         'internal_inputs': internal,
         'facts': facts,
@@ -129,7 +130,8 @@ def build() -> dict:
             'Do not present synthetic/derived rows as observed salaries.',
             'Do not label GDP-per-capita ratio proxy as official PPP.',
             'Test/dbt pass counts are CI/run evidence, not static product KPIs.',
-            'Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.'
+            'Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.',
+            'Aggregation does not equal redistribution permission; only mark outputs as approved for public release after source-rights review.'
         ]
     }
 
@@ -142,12 +144,13 @@ def render_md(data: dict) -> str:
     lines.append(f"- Generator: `{data['generator']}`")
     lines.append(f"- Calculation version: `{data['calculation_version']}`")
     lines.append('')
-    lines.append('## Public aggregate outputs (safe release)')
+    lines.append('## Public aggregate outputs (publication status: review required)')
     pub = data['facts']['public_aggregate_outputs']
     lines.append(f"- Role median aggregate rows: **{pub['role_median_rows']}**")
     lines.append(f"- Country aggregate rows: **{pub['country_rows']}**")
     lines.append(f"- Market sizing aggregate rows: **{pub['market_sizing_rows']}**")
     lines.append(f"- Eurostat purchasing-power proxy context rows (GDP-per-capita ratio; not official PPP): **{pub.get('eurostat_purchasing_power_proxy_rows', pub.get('eurostat_ppp_rows'))}**")
+    lines.append(f"- Publication status: **{pub.get('publication_status', 'review_required')}**")
     lines.append(f"- Note: {pub['note']}")
     lines.append('')
     lines.append('## Internal working datasets (NOT public benchmark claims)')
@@ -181,8 +184,8 @@ def render_snippet(data: dict) -> str:
         "## Verified repository facts",
         "",
         f"<!-- generated:{data['calculation_version']} -->",
-        f"- Public aggregate outputs (safe release): role={pub['role_median_rows']}, country={pub['country_rows']}, market-sizing={pub['market_sizing_rows']}, Eurostat purchasing-power proxy rows={pub.get('eurostat_purchasing_power_proxy_rows', pub.get('eurostat_ppp_rows'))} (GDP-per-capita ratio proxy; not official PPP).",
-        f"- Internal working datasets (not public benchmark claims): global={intr['global_unified_rows']} rows, Spain={intr['spain_unified_rows']} rows.",
+        f"- Public aggregate outputs (publication status: review required): role={pub['role_median_rows']}, country={pub['country_rows']}, market-sizing={pub['market_sizing_rows']}, Eurostat purchasing-power proxy rows={pub.get('eurostat_purchasing_power_proxy_rows', pub.get('eurostat_ppp_rows'))} (GDP-per-capita ratio proxy; not official PPP).",
+        f"- Internal working datasets (not public benchmark claims): global={intr['global_unified_rows']} rows, Spain={intr['spain_unified_rows']} rows. Rights/provenance review required.",
         "- Test/dbt pass counts are CI/run evidence, not static product KPIs.",
         "- Source: `docs/generated/verified_claims.md` (SHA-256 hashes included).",
         "",
