@@ -1,6 +1,6 @@
 # Verified Claims (generated)
 
-- Generated (UTC): 2026-12-13T19:25:37+00:00
+- Generated (UTC): 2026-12-13T19:48:31+00:00
 - Generator: `scripts/reporting/build_verified_claims.py`
 - Calculation version: `p0.1-v1`
 
@@ -8,8 +8,8 @@
 - Role median aggregate rows: **50**
 - Country aggregate rows: **9**
 - Market sizing aggregate rows: **137**
-- Eurostat PPP context rows: **1268**
-- Note: Row counts are aggregate-output rows, not raw observed salary records.
+- Eurostat purchasing-power proxy context rows (GDP-per-capita ratio; not official PPP): **1268**
+- Note: Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP.
 
 ## Internal working datasets (NOT public benchmark claims)
 - Global unified rows: **5479**
@@ -35,3 +35,4 @@
 - Do not present synthetic/derived rows as observed salaries.
 - Do not label GDP-per-capita ratio proxy as official PPP.
 - Test/dbt pass counts are CI/run evidence, not static product KPIs.
+- Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.
