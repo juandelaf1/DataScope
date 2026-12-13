@@ -1,13 +1,14 @@
-"""
+﻿"""
 normalize_titles.py — Job title normalization and role categorization.
 
-Normalizes 1,000+ unique job titles into ~15 standard role categories
-with seniority levels. Roles below threshold grouped as 'Other Data'.
+Normalizes job titles into standard role categories with seniority levels.
+Roles below threshold are grouped as 'Other Data'.
 """
 import re
-import pandas as pd
 from pathlib import Path
 from collections import Counter
+
+import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -41,10 +42,12 @@ SENIORITY_KEYWORDS = {
 SENIORITY_ORDER = ['Intern', 'Junior', 'Mid', 'Senior', 'Lead', 'Manager',
                    'Staff', 'Principal', 'Director', 'VP']
 
+# Order matters: more specific roles must come before generic ones.
 ROLE_KEYWORDS = [
+    (['analytics engineer', 'analytic engineer'], 'Analytics Engineer'),
     (['data scientist', 'data science', 'decision science'], 'Data Scientist'),
     (['data engineer', 'data engineering', 'big data engineer', 'bi data engineer'], 'Data Engineer'),
-    (['data analyst', 'data analytics', 'analytics engineer', 'data analyst intern'], 'Data Analyst'),
+    (['data analyst', 'data analytics', 'data analyst intern'], 'Data Analyst'),
     (['machine learning', 'ml engineer', 'ml ops', 'mlops', 'deep learning'], 'ML Engineer'),
     (['ai engineer', 'ai scientist', 'ai research', 'generative ai', 'gen ai', 'llm'], 'AI Engineer'),
     (['business intelligence', 'bi developer', 'bi engineer', 'bi analyst'], 'BI Analyst'),
@@ -86,15 +89,22 @@ SENIORITY_ROLE_OVERLAP = {
     'principal data scientist': ('Data Scientist', 'Principal'),
     'principal data engineer': ('Data Engineer', 'Principal'),
     'principal data analyst': ('Data Analyst', 'Principal'),
+    'principal analytics engineer': ('Analytics Engineer', 'Principal'),
     'staff data scientist': ('Data Scientist', 'Staff'),
     'staff data engineer': ('Data Engineer', 'Staff'),
+    'staff analytics engineer': ('Analytics Engineer', 'Staff'),
     'lead data scientist': ('Data Scientist', 'Lead'),
     'lead data engineer': ('Data Engineer', 'Lead'),
     'lead data analyst': ('Data Analyst', 'Lead'),
+    'lead analytics engineer': ('Analytics Engineer', 'Lead'),
     'senior data scientist': ('Data Scientist', 'Senior'),
     'senior data engineer': ('Data Engineer', 'Senior'),
     'senior data analyst': ('Data Analyst', 'Senior'),
+    'senior analytics engineer': ('Analytics Engineer', 'Senior'),
+    'junior analytics engineer': ('Analytics Engineer', 'Junior'),
 }
+
+SENIORITY_ROLE_OVERLAP = dict(sorted(SENIORITY_ROLE_OVERLAP.items(), key=lambda x: -len(x[0])))
 
 
 def extract_seniority(title: str) -> str:
@@ -110,21 +120,6 @@ def extract_role(title: str) -> str:
     """Extract standardized role category from title."""
     t = title.lower().strip()
 
-    # Check compound (role+seniority) mappings first
-    exact_variants = [
-        'data science manager', 'data engineering manager', 'analytics manager',
-        'head of data', 'head of data science', 'vp data', 'vp of data',
-        'director of analytics', 'director of data science', 'director of data engineering',
-        'principal data scientist', 'principal data engineer', 'principal data analyst',
-        'staff data scientist', 'staff data engineer',
-        'lead data scientist', 'lead data engineer', 'lead data analyst',
-        'senior data scientist', 'senior data engineer', 'senior data analyst',
-        'junior data scientist', 'junior data engineer', 'junior data analyst',
-        'machine learning engineer', 'ml engineer', 'data engineer ii',
-        'business intelligence', 'data architect', 'analytics engineer',
-        'research scientist', 'computer vision', 'nlp engineer',
-    ]
-    keywords = '|'.join(exact_variants)
     # Remove seniority prefixes to get core role
     for prefix in ['senior ', 'sr. ', 'sr ', 'lead ', 'principal ', 'staff ',
                    'junior ', 'jr. ', 'jr ', 'vp ', 'vice president ',
@@ -156,43 +151,30 @@ def extract_role(title: str) -> str:
 
 
 def normalize_title(title: str) -> dict:
-    """
-    Normalize a raw job title into standardized role + seniority.
-    
-    Returns:
-        dict with 'role', 'seniority', 'original'
-    """
+    """Normalize a raw job title into standardized role + seniority."""
     t = str(title).lower().strip()
-    
+
     # Check compound mappings first (longest key first to avoid substring collisions)
-    for key, (role, seniority) in sorted(
-        SENIORITY_ROLE_OVERLAP.items(), key=lambda x: -len(x[0])
-    ):
+    for key, (role, seniority) in SENIORITY_ROLE_OVERLAP.items():
         if key in t:
             return {'role': role, 'seniority': seniority, 'original': title}
-    
+
     role = extract_role(title)
     seniority = extract_seniority(title)
-    
+
     return {'role': role, 'seniority': seniority, 'original': title}
 
 
 def build_role_threshold_map(titles: pd.Series, min_count: int = 5) -> dict:
-    """
-    Build a mapping of original titles -> normalized role.
-    Roles with fewer than min_count occurrences are grouped as 'Other'.
-    
-    Returns dict: {original_title: normalized_role}
-    """
+    """Build mapping of original titles -> normalized role. Rare roles become Other Data."""
     normalized = titles.apply(lambda t: normalize_title(t)['role'])
     counts = normalized.value_counts()
-    
     threshold_roles = set(counts[counts >= min_count].index)
-    
+
     def map_title(t):
         role = normalize_title(t)['role']
         return role if role in threshold_roles else 'Other Data'
-    
+
     return {t: map_title(t) for t in titles.unique()}
 
 
@@ -201,13 +183,13 @@ def apply_normalization(df: pd.DataFrame, title_col: str = 'title',
     """Apply title normalization to a dataframe. Adds role_normalized and seniority columns."""
     df = df.copy()
     mapping = build_role_threshold_map(df[title_col].str.lower().str.strip(), min_count)
-    
+
     t_lower = df[title_col].str.lower().str.strip()
     df['role_normalized'] = t_lower.map(mapping)
-    
+
     seniority_map = {t: normalize_title(t)['seniority'] for t in t_lower.unique()}
     df['seniority'] = t_lower.map(seniority_map)
-    
+
     return df
 
 
@@ -216,28 +198,25 @@ def main():
     if not path.exists():
         print("File not found")
         return
-    
+
     df = pd.read_csv(path)
     print(f"Loaded: {len(df)} records, {df['title'].nunique()} unique titles")
-    
-    # Apply normalization with min_count=5
+
     df_norm = apply_normalization(df, min_count=5)
-    
+
     print("\n=== ROLE DISTRIBUTION (threshold >= 5) ===")
     role_counts = df_norm['role_normalized'].value_counts()
     for role, count in role_counts.items():
         pct = count / len(df_norm) * 100
         print(f"  {role:25s} | {count:4d} ({pct:4.1f}%)")
-    
+
     print(f"\nCaptured: {role_counts[role_counts.index != 'Other Data'].sum()} / {len(df_norm)} "
           f"({(role_counts[role_counts.index != 'Other Data'].sum()/len(df_norm))*100:.0f}%)")
-    
-    # Save normalized dataset
+
     out_path = BASE_DIR / 'data' / 'linkedin_data_normalized.csv'
     df_norm.to_csv(out_path, index=False, encoding='utf-8-sig')
     print(f"\nSaved normalized dataset: {out_path}")
-    
-    # Print sample of "Other Data" for quality check
+
     other = df_norm[df_norm['role_normalized'] == 'Other Data']
     print(f"\n=== SAMPLE OF 'Other Data' ({len(other)} records) ===")
     for t in other['title'].value_counts().head(20).index:

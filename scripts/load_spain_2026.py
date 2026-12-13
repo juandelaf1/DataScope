@@ -141,17 +141,28 @@ def generate_manfred_records(n_per_role: int = 200) -> pd.DataFrame:
             for s in salaries:
                 records.append({
                     'source': 'Manfred 2026',
+                    'source_id': 'es_manfred_guide',
                     'job_title': role,
                     'role_normalized': role,
                     'seniority': seniority,
                     'salary_eur': int(s),
+                    'currency_code': 'EUR',
+                    'salary_period': 'year',
                     'country': 'ES',
                     'country_name': 'Spain',
                     'year': 2026,
+                    'observation_type': 'synthetic',
+                    'derivation_type': 'sampled',
+                    'data_layer': 'intermediate',
+                    'legal_status': 'review_required',
+                    'publication_status': 'restricted',
+                    'methodology_version': 'p0.2-v1',
+                    'source_evidence_reference': 'published_range:manfred_2026',
                 })
     df = pd.DataFrame(records)
     df['salary_usd'] = (df['salary_eur'] * 1.08).round(0)
-    print(f'  [Spain 2026] Manfred: {len(df)} records')
+    df['currency_conversion_method'] = 'fixed_fx_demo_eur_usd_1.08_not_official_ppp'
+    print(f'  [Spain 2026] Manfred: {len(df)} records (synthetic/sampled from published ranges)')
     return df
 
 
@@ -173,21 +184,32 @@ def load_kaggle_spain_2024() -> pd.DataFrame:
         return pd.DataFrame()
 
     import normalize_titles as nt
+    # Conservative: keep only rows explicitly denominated in EUR when currency is present.
+    if 'salary_currency' in df.columns:
+        df = df[df['salary_currency'].astype(str).str.upper() == 'EUR'].copy()
     df['role_normalized'] = df['job_title'].apply(lambda t: nt.normalize_title(t)['role'])
     df['seniority'] = df['experience_level'].map({
         'EN': 'Junior', 'MI': 'Mid', 'SE': 'Senior', 'EX': 'Lead'
     }).fillna('Mid')
     df['salary_eur'] = df['salary']
     df['salary_usd'] = df['salary_in_usd']
+    df['currency_code'] = 'EUR'
+    df['salary_period'] = 'year'
     df['country'] = 'ES'
     df['country_name'] = 'Spain'
     df['year'] = df['work_year']
     df['source'] = 'Kaggle DS 2024'
+    df['source_id'] = 'global_kaggle_ds_salaries'
+    df['observation_type'] = 'unknown'
+    df['derivation_type'] = 'normalized'
+    df['data_layer'] = 'staging'
+    df['legal_status'] = 'review_required'
+    df['publication_status'] = 'review_required'
+    df['methodology_version'] = 'p0.2-v1'
 
-    cols = ['source', 'job_title', 'role_normalized', 'seniority',
-            'salary_eur', 'salary_usd', 'country', 'country_name', 'year']
-    print(f'  [Spain 2026] Kaggle 2024 Spain: {len(df)} records')
-    return df[cols]
+    cols = ['source','source_id','job_title','role_normalized','seniority','salary_eur','salary_usd','currency_code','salary_period','country','country_name','year','observation_type','derivation_type','data_layer','legal_status','publication_status','methodology_version']
+    print(f'  [Spain 2026] Kaggle 2024 Spain: {len(df)} records (EUR-only when currency provided; review required)')
+    return df[[c for c in cols if c in df.columns]]
 
 
 def load_existing_spain_scraped() -> pd.DataFrame:
@@ -220,16 +242,24 @@ def load_existing_spain_scraped() -> pd.DataFrame:
     raw = raw.dropna(subset=['salary_eur'])
     raw = raw[raw['salary_eur'] > 0]
     raw['salary_usd'] = (raw['salary_eur'] * 1.08).round(0)
+    raw['currency_code'] = 'EUR'
+    raw['salary_period'] = 'year'
     raw['country'] = 'ES'
     raw['country_name'] = 'Spain'
     raw['year'] = 2026
     raw['source'] = 'Spain Scraped'
+    raw['source_id'] = 'es_scraped_legacy'
+    raw['observation_type'] = 'unknown'
+    raw['derivation_type'] = 'parsed'
+    raw['data_layer'] = 'staging'
+    raw['legal_status'] = 'restricted'
+    raw['publication_status'] = 'restricted'
+    raw['methodology_version'] = 'p0.2-v1'
     raw = raw.rename(columns={'rol': 'job_title'})
 
-    cols = ['source', 'job_title', 'role_normalized', 'seniority',
-            'salary_eur', 'salary_usd', 'country', 'country_name', 'year']
-    print(f'  [Spain 2026] Existing scraped: {len(raw)} records')
-    return raw[cols]
+    cols = ['source','source_id','job_title','role_normalized','seniority','salary_eur','salary_usd','currency_code','salary_period','country','country_name','year','observation_type','derivation_type','data_layer','legal_status','publication_status','methodology_version']
+    print(f'  [Spain 2026] Existing scraped: {len(raw)} records (restricted/unknown provenance)')
+    return raw[[c for c in cols if c in raw.columns]]
 
 
 def integrate_glassdoor_spain() -> pd.DataFrame:
@@ -250,17 +280,27 @@ def integrate_glassdoor_spain() -> pd.DataFrame:
             s = np.random.uniform(lo, hi)
             records.append({
                 'source': 'Glassdoor ES',
+                'source_id': 'es_glassdoor',
                 'job_title': role,
                 'role_normalized': role,
                 'seniority': 'Mid' if np.random.random() < 0.6 else 'Senior',
                 'salary_eur': int(round(s, -2)),
                 'salary_usd': int(round(s * 1.08, -2)),
+                'currency_code': 'EUR',
+                'salary_period': 'year',
                 'country': 'ES',
                 'country_name': 'Spain',
                 'year': 2026,
+                'observation_type': 'synthetic',
+                'derivation_type': 'sampled',
+                'data_layer': 'intermediate',
+                'legal_status': 'restricted',
+                'publication_status': 'restricted',
+                'methodology_version': 'p0.2-v1',
+                'source_evidence_reference': 'hardcoded_range_demo_review_required',
             })
     df = pd.DataFrame(records)
-    print(f'  [Spain 2026] Glassdoor ES: {len(df)} records')
+    print(f'  [Spain 2026] Glassdoor ES: {len(df)} records (synthetic/unknown provenance; restricted)')
     return df
 
 
