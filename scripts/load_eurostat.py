@@ -12,7 +12,11 @@ Downloads via TSV bulk download (more reliable than JSON-stat).
 """
 import pandas as pd
 import numpy as np
-import requests, io, gzip, os, sys
+import requests
+import io
+import gzip
+import os
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent

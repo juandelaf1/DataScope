@@ -60,7 +60,7 @@ with tab1:
 
         with col_right:
             st.markdown("### Key Findings")
-            st.markdown(f"""
+            st.markdown("""
             <div class="insight-box">
             <h4>Salary MNAR</h4>
             <p>

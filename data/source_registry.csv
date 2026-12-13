@@ -1,5 +1,5 @@
-country,source,source_type,legal_status,robots_status,tos_review,fields,refresh_rate,priority,owner,notes
-ES,Eurostat,open_data,approved_for_aggregated,n/a,approved,"ppp,gdp,population",annual,P1,DataScope,PPP/GDP for salary normalization
+﻿country,source,source_type,legal_status,robots_status,tos_review,fields,refresh_rate,priority,owner,notes
+ES,Eurostat,open_data,approved_for_aggregated,n/a,approved,"ppp,gdp,population",annual,P1,DataScope,Purchasing-power proxy context (GDP-per-capita ratio; not official PPP); aggregated use documented
 ES,EURES,open_data,review_needed,checked_runtime,pending,"job_title,company,location,salary_text,date,skills",weekly,P1,DataScope,EU open job offers; salary often missing
 US,BLS OEWS,open_data,review_needed,n/a,pending,"role,wage,location,year",annual,P1,DataScope,Official wage benchmarks
 US,Greenhouse ATS boards,ats_public_api,quarantine,checked_runtime,pending,"job_title,company,location,date,url",weekly,P2,DataScope,Demand signal only; no raw republication
@@ -13,3 +13,8 @@ MX,INEGI/ILO,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2
 IN,ILO/official stats,open_data,review_needed,n/a,pending,"wage,ppp,employment",annual,P2,DataScope,Large market; salary variance high
 GLOBAL,RemoteOK/WWR/Jobicy/Himalayas,public_feed,quarantine,checked_runtime,pending,"job_title,company,location,salary,skills,date,url",weekly,P3,DataScope,Demand/salary signal only; ToS review before use
 GLOBAL,LinkedIn/Glassdoor/InfoJobs raw scrape,scrape,restricted,mixed,pending,job posts/salary,ad-hoc,P4,DataScope,Do not redistribute raw; aggregated only if legally cleared
+ES,Manfred Salary Guide (published ranges),published_report,review_required,n/a,pending,"role,seniority,salary_range",annual,P2,DataScope,Published ranges; sampled/synthetic derivations must not be presented as observed salaries
+ES,InfoJobs (scraped),scrape,restricted,mixed,pending,"job_title,company,location,salary_text,date",ad-hoc,P4,DataScope,Raw redistribution restricted; internal normalized use pending rights review
+ES,Glassdoor ES (scraped/derived),scrape,restricted,mixed,pending,"role,salary_range",ad-hoc,P4,DataScope,Rights/provenance review required; treat as non-approved for public benchmark claims
+GLOBAL,Kaggle DS Salaries dataset,third_party_dataset,review_required,n/a,pending,"role,salary,country,year",ad-hoc,P3,DataScope,Third-party terms review required before public benchmark claims
+GLOBAL,LinkedIn Job Postings (Kaggle),third_party_dataset,restricted,n/a,pending,"job_title,salary,location,date",ad-hoc,P4,DataScope,Third-party terms/restrictions apply; no raw republication

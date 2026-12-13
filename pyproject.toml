@@ -1,7 +1,7 @@
 [project]
 name = "datascope"
 version = "3.0.0"
-description = "DataScope — Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted"
+description = "DataScope ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -24,12 +24,33 @@ dependencies = [
     "tabulate>=0.9",
 ]
 
+[project.optional-dependencies]
+# Optional: only needed to (re)run the InfoJobs scraper.
+# Keeps the Docker image and the CI test job free of Playwright/patchright.
+scraping = ["raspal>=0.6.1"]
+
 [build-system]
 requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
+# DataScope is an application, not a library: nothing imports `datascope` as a
+# package. Declaring `py-modules = []` and `packages = []` stops setuptools
+# flat-layout auto-discovery from tripping over top-level directories
+# (data/, dbt/, scripts/, dashboard/, notebooks/, ...), which broke `uv sync`.
+[tool.setuptools]
+py-modules = []
+packages = []
+
 [project.urls]
-Repository = "https://github.com/juandelaf1/Pearsons_Four"
+Repository = "https://github.com/juandelaf1/DataScope"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501","E701","E702","E741","F401","F841","E402","I001","E722"]
