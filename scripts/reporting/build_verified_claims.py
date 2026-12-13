@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[2]
 OUT_JSON = ROOT / "docs/generated/verified_claims.json"
 OUT_MD = ROOT / "docs/generated/verified_claims.md"
+OUT_SNIPPET = ROOT / "docs/generated/verified_facts_snippet.md"
 
 PUBLIC_INPUTS = [
     "kaggle_release/analytics/01_median_salary_by_role.csv",
@@ -161,6 +162,21 @@ def render_md(data: dict) -> str:
     return '\n'.join(lines)
 
 
+def render_snippet(data: dict) -> str:
+    pub = data['facts']['public_aggregate_outputs']
+    intr = data['facts']['internal_working_datasets']
+    return "\n".join([
+        "## Verified repository facts",
+        "",
+        f"<!-- generated:{data['calculation_version']} -->",
+        f"- Public aggregate outputs (safe release): role={pub['role_median_rows']}, country={pub['country_rows']}, market-sizing={pub['market_sizing_rows']}, Eurostat purchasing-power proxy rows={pub.get('eurostat_purchasing_power_proxy_rows', pub.get('eurostat_ppp_rows'))} (GDP-per-capita ratio proxy; not official PPP).",
+        f"- Internal working datasets (not public benchmark claims): global={intr['global_unified_rows']} rows, Spain={intr['spain_unified_rows']} rows.",
+        "- Test/dbt pass counts are CI/run evidence, not static product KPIs.",
+        "- Source: `docs/generated/verified_claims.md` (SHA-256 hashes included).",
+        "",
+    ])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='Fail if generated outputs are stale')
@@ -169,25 +185,28 @@ def main():
     # stable for check? generated_at_utc changes; for --check compare facts+inputs+rules
     json_text = json.dumps(data, indent=2, ensure_ascii=False) + '\n'
     md_text = render_md(data)
+    snippet_text = render_snippet(data)
     if args.check:
-        if not OUT_JSON.exists() or not OUT_MD.exists():
+        if not OUT_JSON.exists() or not OUT_MD.exists() or not OUT_SNIPPET.exists():
             raise SystemExit('Generated files missing. Run generator.')
         old = json.loads(OUT_JSON.read_text(encoding='utf-8'))
-        # compare stable fields
         stable = lambda d: {k:v for k,v in d.items() if k != 'generated_at_utc'}
         if stable(old) != stable(data):
             raise SystemExit('Verified claims are stale. Regenerate.')
-        # md may contain timestamp; compare without timestamp line
         def norm(s): return '\n'.join([l for l in s.splitlines() if not l.startswith('- Generated (UTC):')])
         if norm(OUT_MD.read_text(encoding='utf-8')) != norm(md_text):
             raise SystemExit('Verified claims markdown is stale. Regenerate.')
+        if norm(OUT_SNIPPET.read_text(encoding='utf-8')) != norm(snippet_text):
+            raise SystemExit('Verified facts snippet is stale. Regenerate.')
         print('verified claims up to date')
         return
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json_text, encoding='utf-8')
     OUT_MD.write_text(md_text, encoding='utf-8')
+    OUT_SNIPPET.write_text(snippet_text, encoding='utf-8')
     print('wrote', OUT_JSON)
     print('wrote', OUT_MD)
+    print('wrote', OUT_SNIPPET)
 
 if __name__ == '__main__':
     main()
