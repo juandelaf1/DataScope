@@ -1,0 +1,169 @@
+{
+  "generated_at_utc": "2026-12-13T19:25:37+00:00",
+  "generator": "scripts/reporting/build_verified_claims.py",
+  "calculation_version": "p0.1-v1",
+  "public_inputs": [
+    {
+      "path": "kaggle_release/analytics/01_median_salary_by_role.csv",
+      "sha256": "0a18a49a3f852d69f0679f03d31b007e95c8bfc22abafaf1f12d46656a596161",
+      "row_count": 50,
+      "columns": [
+        "dataset",
+        "role_normalized",
+        "n_records",
+        "median_salary_usd",
+        "mean_salary_usd",
+        "p25",
+        "p75"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/analytics/02_median_salary_by_country.csv",
+      "sha256": "557bfba254ca7711585518cbe7681d328d5c02e286c9d047fe946d4ce0fad0c0",
+      "row_count": 9,
+      "columns": [
+        "country_name",
+        "n_records",
+        "median_salary_usd",
+        "mean_salary_usd",
+        "median_ppp_usd",
+        "mean_ppp_usd"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/analytics/03_seniority_premium.csv",
+      "sha256": "da800af30bceb63d0341236ed1e0585931105499c6888993ea0335c8c6c9377c",
+      "row_count": 145,
+      "columns": [
+        "role_normalized",
+        "seniority",
+        "median_salary",
+        "premium_usd",
+        "premium_pct"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/analytics/04_top_roles_by_country.csv",
+      "sha256": "82ae3f80d58a3f86c616316ed676a465f4846a81649b536e3d9893022dda3dcc",
+      "row_count": 17,
+      "columns": [
+        "country_name",
+        "role_normalized",
+        "n_records",
+        "median_salary"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/analytics/05_market_sizing.csv",
+      "sha256": "dd3dc0a13bf1df3e659d8d5fdbf2308711e1f4f45742ce683c1bfdc7c9d8531b",
+      "row_count": 137,
+      "columns": [
+        "role_normalized",
+        "seniority",
+        "country_name",
+        "n_records",
+        "median_salary",
+        "min_salary",
+        "max_salary",
+        "std_salary"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/eurostat/ppp_rates.csv",
+      "sha256": "b7b363363a65e5c86cd5a80883e02466f0e2f21d918ce2443a9fd84fdd2410f5",
+      "row_count": 1268,
+      "columns": [
+        "country_code",
+        "year",
+        "gdp_meur",
+        "population",
+        "country_name",
+        "gdp_per_capita_eur",
+        "gdp_per_capita_usd",
+        "ppp_rate"
+      ],
+      "duplicate_rows": 0
+    },
+    {
+      "path": "kaggle_release/dataset-metadata.json",
+      "sha256": "84a475121177e9c87e9bbe87b6fc62ff7a92bb21d969aa9d32ea65676165fdac",
+      "keys": [
+        "description",
+        "id",
+        "licenses",
+        "resources",
+        "subtitle",
+        "title"
+      ]
+    }
+  ],
+  "internal_inputs": [
+    {
+      "path": "data/global/global_salaries_unified.csv",
+      "sha256": "de490380bbd1cf2aedd3414ef576ff54b374c09de138d0023bb39d76d3b33ca2",
+      "row_count": 5479,
+      "columns": [
+        "dataset",
+        "job_title",
+        "role_normalized",
+        "seniority",
+        "salary_usd",
+        "country",
+        "country_name",
+        "year_x",
+        "source",
+        "country_eurostat",
+        "year_int",
+        "country_code",
+        "year_y",
+        "gdp_per_capita_usd",
+        "ppp_rate",
+        "salary_ppp_usd"
+      ],
+      "duplicate_rows": 1461
+    },
+    {
+      "path": "data/espana/spain_salaries_2026_unified.csv",
+      "sha256": "c194fcd9619e4cf20d7e2c466cfc6dad7af097b5aba9c2ade9f13891f87eb695",
+      "row_count": 3041,
+      "columns": [
+        "source",
+        "job_title",
+        "role_normalized",
+        "seniority",
+        "salary_eur",
+        "country",
+        "country_name",
+        "year",
+        "salary_usd",
+        "dataset"
+      ],
+      "duplicate_rows": 828
+    }
+  ],
+  "facts": {
+    "public_aggregate_outputs": {
+      "role_median_rows": 50,
+      "country_rows": 9,
+      "market_sizing_rows": 137,
+      "eurostat_ppp_rows": 1268,
+      "note": "Row counts are aggregate-output rows, not raw observed salary records."
+    },
+    "internal_working_datasets": {
+      "global_unified_rows": 5479,
+      "spain_unified_rows": 3041,
+      "note": "Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components."
+    }
+  },
+  "rules": [
+    "Do not publish raw third-party scraped records.",
+    "Do not present synthetic/derived rows as observed salaries.",
+    "Do not label GDP-per-capita ratio proxy as official PPP.",
+    "Test/dbt pass counts are CI/run evidence, not static product KPIs."
+  ]
+}
