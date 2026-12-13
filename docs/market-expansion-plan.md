@@ -10,7 +10,11 @@ Scale DataScope as a **market salary intelligence module** (not a raw job scrape
 - Governance: `DATA_NOTICE.md`, quarantine flow, `scripts/guard_skillmatch_import.py`, `scripts/robots_check.py`.
 - Source registry starter: `data/source_registry.csv`.
 
-## Expansion strategy (by market)
+## Expansion strategy (Spain first, then expand)
+
+**Current decision (2026-12-13):** Spain is the initial market. International expansion is postponed until data quality, methodology, and coverage are validated in Spain.
+
+## By market (future phases)
 ### Tier A — Global normalization base (low risk)
 Eurostat/OECD/ILO/World Bank for PPP, wages, inflation, employment. Purpose: comparable salaries across countries.
 

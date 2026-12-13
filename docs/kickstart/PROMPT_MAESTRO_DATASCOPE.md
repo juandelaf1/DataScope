@@ -1,5 +1,8 @@
 # Prompt maestro — DataScope
 
+> **Nota de decision (2026-12-13):** Evolucion in-place en juandelaf1/DataScope (no crear repo nuevo). Espana primero. Ver docs/decisions/ADR-0003-in-place-product-evolution.md.
+
+
 Copia este prompt al inicio de una sesión con tu agente de desarrollo (Cursor, Claude Code, Codex u otro). Mantén el documento como contexto rector del proyecto y actualízalo cuando cambien decisiones importantes.
 
 ---
