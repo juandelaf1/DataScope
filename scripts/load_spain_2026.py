@@ -298,7 +298,7 @@ def build_spain_2026_dataset(n_per_role: int = 200) -> pd.DataFrame:
     combined.to_csv(out_path, index=False, encoding='utf-8-sig')
     print(f'\n  [Spain 2026] Saved: {out_path} ({len(combined)} records)')
 
-    print(f'\n  === SPAIN 2026 DATASET ===')
+    print('\n  === SPAIN 2026 DATASET ===')
     print(f'  Total: {len(combined)} records')
     print(f'  Roles: {combined["role_normalized"].nunique()}')
     print(f'  Sources: {combined["dataset"].value_counts().to_dict()}')
@@ -311,7 +311,7 @@ def build_spain_2026_dataset(n_per_role: int = 200) -> pd.DataFrame:
 if __name__ == '__main__':
     df = build_spain_2026_dataset(n_per_role=200)
     if not df.empty:
-        print(f'\n  Salary by role (median €):')
+        print('\n  Salary by role (median €):')
         med = df.groupby('role_normalized')['salary_eur'].median().round(0).sort_values(ascending=False)
         for role, sal in med.items():
             print(f'    {role:25s} | €{sal:>6,.0f}')

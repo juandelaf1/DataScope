@@ -223,7 +223,7 @@ def main():
     # Apply normalization with min_count=5
     df_norm = apply_normalization(df, min_count=5)
     
-    print(f"\n=== ROLE DISTRIBUTION (threshold >= 5) ===")
+    print("\n=== ROLE DISTRIBUTION (threshold >= 5) ===")
     role_counts = df_norm['role_normalized'].value_counts()
     for role, count in role_counts.items():
         pct = count / len(df_norm) * 100
