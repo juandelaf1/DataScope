@@ -1,7 +1,7 @@
 [project]
 name = "datascope"
 version = "3.0.0"
-description = "DataScope — Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted"
+description = "DataScope ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -46,3 +46,11 @@ Repository = "https://github.com/juandelaf1/DataScope"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501","E701","E702","E741","F401","F841","E402","I001","E722"]
