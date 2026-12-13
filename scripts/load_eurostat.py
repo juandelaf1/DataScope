@@ -1,8 +1,8 @@
 """
 load_eurostat.py — Download and process Eurostat demographic & economic data.
 
-Provides population (demo_pjan) and GDP (nama_10_gdp) for PPP-adjusted salary
-comparisons across EU countries.
+Provides population (demo_pjan) and GDP (nama_10_gdp) for purchasing-power
+proxy context (GDP-per-capita ratio; NOT official PPP) across EU countries.
 
 Sources:
   - demo_pjan: Population by age, sex, and NUTS region
@@ -195,7 +195,11 @@ def load_gdp() -> pd.DataFrame:
 
 
 def compute_ppp_rates(pop_df: pd.DataFrame, gdp_df: pd.DataFrame) -> pd.DataFrame:
-    """Compute GDP per capita as PPP proxy for salary adjustments."""
+    """Compute GDP-per-capita ratio as purchasing-power proxy (NOT official PPP).
+
+    Backward-compatible alias column ppp_rate is retained; prefer
+    purchasing_power_proxy_rate.
+    """
     # Use the country_name from population (more comprehensive mapping)
     country_map = pop_df[['country_code', 'country_name']].drop_duplicates()
 
@@ -208,17 +212,19 @@ def compute_ppp_rates(pop_df: pd.DataFrame, gdp_df: pd.DataFrame) -> pd.DataFram
     merged['gdp_per_capita_eur'] = (merged['gdp_meur'] * 1e6) / merged['population']
     merged['gdp_per_capita_usd'] = merged['gdp_per_capita_eur'] * 1.08
 
-    # Compute PPP rate relative to US (or EU average if US not in dataset)
+    # Compute purchasing-power proxy rate relative to US (or EU average if US not in dataset).
     us = merged[merged['country_code'] == 'US'][['year', 'gdp_per_capita_usd']].rename(
         columns={'gdp_per_capita_usd': 'us_gdp_pc'})
     merged = merged.merge(us, on='year', how='left')
 
     if us.empty:
-        print('  [Eurostat] US not in EU data — using EU-average-based PPP proxy')
+        print('  [Eurostat] US not in EU data - using EU-average-based purchasing-power proxy (not official PPP)')
         eu_avg = merged.groupby('year')['gdp_per_capita_usd'].transform('mean')
-        merged['ppp_rate'] = (merged['gdp_per_capita_usd'] / eu_avg).round(4)
+        merged['purchasing_power_proxy_rate'] = (merged['gdp_per_capita_usd'] / eu_avg).round(4)
     else:
-        merged['ppp_rate'] = (merged['gdp_per_capita_usd'] / merged['us_gdp_pc']).round(4)
+        merged['purchasing_power_proxy_rate'] = (merged['gdp_per_capita_usd'] / merged['us_gdp_pc']).round(4)
+    # Backward-compatible alias; do not treat as official PPP.
+    merged['ppp_rate'] = merged['purchasing_power_proxy_rate']
 
     return merged
 
@@ -241,17 +247,18 @@ def main():
         print(f'  Countries: {gdp["country_code"].nunique()}')
 
     if not pop.empty and not gdp.empty:
-        print('\n--- PPP Rates ---')
+        print('\n--- Purchasing-power proxy rates (NOT official PPP) ---')
         ppp = compute_ppp_rates(pop, gdp)
         ppp_path = DATA_DIR / 'ppp_rates.csv'
         ppp.to_csv(ppp_path, index=False, encoding='utf-8-sig')
 
-        print(f'  PPP rates computed: {len(ppp)} rows')
+        print(f'  Proxy rates computed: {len(ppp)} rows')
         print(f'  Latest year: {ppp["year"].max()}')
         latest = ppp[ppp['year'] == ppp['year'].max()].sort_values('gdp_per_capita_eur', ascending=False)
         print(f'\n  Top 5 by GDP/capita ({int(ppp["year"].max())}):')
         for _, r in latest.head(5).iterrows():
-            print(f'    {r["country_name"]:15s} | {r["gdp_per_capita_eur"]:>8,.0f} EUR | PPP: {r["ppp_rate"]:.3f}')
+            rate = r.get('purchasing_power_proxy_rate', r.get('ppp_rate'))
+            print(f"    {r['country_name']:15s} | {r['gdp_per_capita_eur']:>8,.0f} EUR | proxy: {rate:.3f}")
 
     print(f'\n{"="*60}')
     print(f'Data saved to: {DATA_DIR}')
