@@ -12,3 +12,7 @@ data/espana/_debug_*.html
 raspal_cache.sqlite
 *_rendered.html
 *.sqlite
+
+# Local/restricted migration outputs (P0.2.1)
+.local/
+
