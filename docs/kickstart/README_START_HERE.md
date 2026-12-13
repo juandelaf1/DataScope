@@ -15,11 +15,11 @@ Este paquete establece la dirección del producto y el primer plan de trabajo. N
 9. `docs/ROADMAP.md` — fases de desarrollo.
 10. `data/source_registry_template.csv` y `contracts/salary-benchmark.example.json` — plantillas de datos.
 
-## Estado de aplicación
+## Estado de aplicacion (actualizado 2026-12-13)
 
-El repositorio remoto `juandelaf1/DataScope` fue inspeccionado. Se confirmó que GitHub lo marca como fork del repositorio académico anterior y que hay referencias heredadas en README y metadatos. También se confirmó que hay un directorio `dbt/` con un modelo aislado que requiere auditoría.
+El paquete **si fue incorporado** en juandelaf1/DataScope (docs/kickstart/, docs/market-expansion-plan.md, data/source_registry.csv).
 
-Se intentó crear una rama de trabajo a través de la integración de GitHub, pero la operación fue rechazada por permisos (`403 Resource not accessible by integration`). Por ello, **este paquete aún no está incorporado ni comprometido en GitHub**. Debe aplicarse en una rama local o en el nuevo repositorio cuando esté creado.
+**Decision estrategica actual:** continuar en el repo existente juandelaf1/DataScope (in-place evolution). No crear DataScope-Platform ni migrar a otro repo por ahora, para no romper enlaces publicos (GitHub Pages, Kaggle, portfolio). Ver docs/decisions/ADR-0003-in-place-product-evolution.md y docs/audits/SPRINT_0_REPOSITORY_AUDIT.md.
 
 ## Regla principal
 

@@ -1,3 +1,5 @@
+> **Decision actualizada (2026-12-13, ADR-0003):** Se mantiene la evolucion *in-place* en juandelaf1/DataScope. No se crea DataScope-Platform por ahora para preservar enlaces publicos (Pages/Kaggle/portfolio). La independencia se logra por identidad, arquitectura, gobernanza y calidad; no por mover repo ahora.
+
 # Estrategia para independizar DataScope
 
 ## Situación comprobada
