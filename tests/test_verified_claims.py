@@ -1,17 +1,23 @@
-﻿from pathlib import Path
-import json, subprocess, sys
+﻿import json
+import subprocess
+import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def run(*args):
+    return subprocess.run([sys.executable, *args], check=False, cwd=ROOT, capture_output=True, text=True)
+
+
 def test_verified_claims_generator_check_passes():
-    r = subprocess.run([sys.executable, 'scripts/reporting/build_verified_claims.py', '--check'], cwd=ROOT, capture_output=True, text=True)
+    r = run('scripts/reporting/build_verified_claims.py', '--check')
     assert r.returncode == 0, r.stdout + r.stderr
 
 
 def test_verified_claims_outputs_have_rules_and_inputs():
     data = json.loads((ROOT / 'docs/generated/verified_claims.json').read_text(encoding='utf-8'))
-    assert data['calculation_version'] == 'p0.1-v1'
+    assert data['calculation_version'] == 'p0.1.3-v2'
     assert any('synthetic' in r.lower() for r in data['rules'])
     pub = data['facts']['public_aggregate_outputs']
     assert 'eurostat_purchasing_power_proxy_rows' in pub
@@ -26,12 +32,9 @@ def test_verified_claims_markdown_uses_proxy_terminology():
     assert 'purchasing-power proxy context' in md
 
 
-def test_generator_fails_on_missing_input(tmp_path):
-    # run in temp copy with one missing file by using a wrapper script? simpler: call build after moving file path logic
-    # We'll simulate by invoking a small python snippet.
+def test_generator_fails_on_missing_input():
     code = r"""
-import sys, pathlib
-# import module
+import sys
 sys.path.insert(0, 'scripts/reporting')
 import build_verified_claims as b
 b.PUBLIC_INPUTS = ['kaggle_release/analytics/DOES_NOT_EXIST.csv']
@@ -41,5 +44,27 @@ try:
 except FileNotFoundError as e:
     print('MISSING_OK')
 """
-    r = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True)
+    r = run('-c', code)
     assert 'MISSING_OK' in r.stdout, r.stdout + r.stderr
+
+
+def test_sha256_stable_across_crlf_lf(tmp_path):
+    sys.path.insert(0, str(ROOT / 'scripts/reporting'))
+    import build_verified_claims as b
+    p = tmp_path / 'sample.csv'
+    p.write_bytes(b'a,b\r\n1,2\r\n')
+    h_crlf = b.sha256(p)
+    p.write_bytes(b'a,b\n1,2\n')
+    h_lf = b.sha256(p)
+    assert h_crlf == h_lf
+
+
+def test_sha256_stable_with_bom(tmp_path):
+    sys.path.insert(0, str(ROOT / 'scripts/reporting'))
+    import build_verified_claims as b
+    p = tmp_path / 'sample.json'
+    p.write_bytes(b'\xef\xbb\xbf{"a":1}\r\n')
+    h_bom = b.sha256(p)
+    p.write_bytes(b'{"a":1}\n')
+    h_plain = b.sha256(p)
+    assert h_bom == h_plain

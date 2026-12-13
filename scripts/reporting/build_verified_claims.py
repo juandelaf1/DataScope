@@ -1,14 +1,17 @@
-﻿#!/usr/bin/env python
-"""Build verified, reproducible claims from approved repository artifacts.
+﻿"""Build verified, reproducible claims from approved repository artifacts.
 
 Usage:
   uv run python scripts/reporting/build_verified_claims.py
   uv run python scripts/reporting/build_verified_claims.py --check
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json
+
+import argparse
+import csv
+import hashlib
+import json
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_JSON = ROOT / "docs/generated/verified_claims.json"
@@ -30,12 +33,21 @@ INTERNAL_INPUTS = [
 ]
 
 
+TEXT_EXTS = {'.csv', '.json', '.md', '.txt', '.yml', '.yaml'}
+
+
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
+    """Hash file content reproducibly across OS.
+
+    For text files: read as UTF-8 with BOM support, normalize CRLF/CR to LF,
+    encode as UTF-8, then hash canonical bytes.
+    """
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_EXTS:
+        text = data.decode('utf-8-sig')
+        text = text.replace('\r\n', '\n').replace('\r', '\n')
+        data = text.encode('utf-8')
+    return hashlib.sha256(data).hexdigest()
 
 
 def read_csv_info(path: Path) -> dict:
@@ -106,9 +118,9 @@ def build() -> dict:
         }
     }
     return {
-        'generated_at_utc': datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        'generated_at_utc': datetime.now(UTC).replace(microsecond=0).isoformat(),
         'generator': 'scripts/reporting/build_verified_claims.py',
-        'calculation_version': 'p0.1-v1',
+        'calculation_version': 'p0.1.3-v2',
         'public_inputs': public,
         'internal_inputs': internal,
         'facts': facts,
