@@ -1,0 +1,46 @@
+{
+  "contract_version": "1.0.0",
+  "data_product": "salary_benchmark",
+  "role_id": "analytics_engineer",
+  "role_taxonomy_version": "2026-01",
+  "seniority_id": "mid",
+  "geography": {
+    "country_code": "ES",
+    "region_code": null,
+    "city_id": null
+  },
+  "reference_period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31"
+  },
+  "compensation": {
+    "currency": "EUR",
+    "period": "annual",
+    "basis": "gross",
+    "salary_p25": null,
+    "salary_median": null,
+    "salary_p75": null
+  },
+  "evidence": {
+    "observation_type": "observed",
+    "sample_size": null,
+    "source_count": null,
+    "source_coverage": [],
+    "synthetic_records_included": false
+  },
+  "quality": {
+    "freshness_date": null,
+    "methodology_version": "1.0.0",
+    "quality_dimensions": {
+      "coverage": null,
+      "freshness_days": null,
+      "source_diversity": null,
+      "dispersion": null
+    },
+    "confidence_label": "not_assessed",
+    "limitations": [
+      "Example contract only; no real salary values are supplied.",
+      "A confidence label requires a documented methodology."
+    ]
+  }
+}

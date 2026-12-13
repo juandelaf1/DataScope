@@ -1,0 +1,23 @@
+flowchart TB
+  subgraph Skillmatch[Skillmatch — Talent, Recruitment & Career]
+    C[Candidate profiles & evidence]
+    M[Matching & vacancy workflow]
+    L[Individual career & learning plans]
+    T[Employer accounts & recruitment]
+  end
+  subgraph DataScope[DataScope — Labour Market & Employer Intelligence]
+    S[Salary benchmarks]
+    R[Role & seniority taxonomy]
+    K[Skills demand & relationships]
+    J[Aggregated job market trends]
+    E[Employer intelligence]
+    Q[Quality, coverage & provenance]
+  end
+  F[Authorised public, official and licensed sources] --> DataScope
+  DataScope -->|versioned API / data contracts| Skillmatch
+  R --> M
+  K --> M
+  S --> C
+  S --> T
+  J --> L
+  E --> T
