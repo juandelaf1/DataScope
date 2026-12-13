@@ -198,7 +198,7 @@ def build_global_dataset() -> pd.DataFrame:
     global_df = pd.concat(parts, ignore_index=True)
     global_df['salary_usd'] = pd.to_numeric(global_df['salary_usd'], errors='coerce')
 
-    print(f'\n=== GLOBAL DATASET ===')
+    print('\n=== GLOBAL DATASET ===')
     print(f'Total records: {len(global_df)}')
     print(f'Sources: {global_df["dataset"].value_counts().to_dict()}')
     print(f'Countries: {global_df["country"].nunique()}')
@@ -254,6 +254,6 @@ if __name__ == '__main__':
     import sys
     df = build_global_dataset()
     if not df.empty:
-        print(f'\nGlobal salaries by region:')
+        print('\nGlobal salaries by region:')
         region_sal = df.groupby('dataset')['salary_usd'].agg(['count', 'median', 'mean']).round(0)
         print(region_sal.to_string())
