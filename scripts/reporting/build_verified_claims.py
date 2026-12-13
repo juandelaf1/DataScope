@@ -64,15 +64,19 @@ def read_json_info(path: Path) -> dict:
 
 def collect(paths):
     items = []
+    missing = []
     for rel in paths:
         p = ROOT / rel
         if not p.exists():
             items.append({'path': rel.replace('\\','/'), 'missing': True})
+            missing.append(rel.replace('\\','/'))
             continue
         if p.suffix.lower() == '.csv':
             items.append(read_csv_info(p))
         else:
             items.append(read_json_info(p))
+    if missing:
+        raise FileNotFoundError('Missing required input files: ' + ', '.join(missing))
     return items
 
 
@@ -89,8 +93,10 @@ def build() -> dict:
             'role_median_rows': by_role.get('row_count'),
             'country_rows': by_country.get('row_count'),
             'market_sizing_rows': market.get('row_count'),
+            'eurostat_purchasing_power_proxy_rows': ppp.get('row_count'),
+            # backward-compatible alias (do not treat as official PPP)
             'eurostat_ppp_rows': ppp.get('row_count'),
-            'note': 'Row counts are aggregate-output rows, not raw observed salary records.'
+            'note': 'Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP.'
         },
         'internal_working_datasets': {
             'global_unified_rows': next((x.get('row_count') for x in internal if x.get('path','').endswith('global_salaries_unified.csv')), None),
@@ -109,7 +115,8 @@ def build() -> dict:
             'Do not publish raw third-party scraped records.',
             'Do not present synthetic/derived rows as observed salaries.',
             'Do not label GDP-per-capita ratio proxy as official PPP.',
-            'Test/dbt pass counts are CI/run evidence, not static product KPIs.'
+            'Test/dbt pass counts are CI/run evidence, not static product KPIs.',
+            'Row equality in aggregates does not by itself prove source duplication; investigate by source/nature before deduping.'
         ]
     }
 
@@ -127,7 +134,7 @@ def render_md(data: dict) -> str:
     lines.append(f"- Role median aggregate rows: **{pub['role_median_rows']}**")
     lines.append(f"- Country aggregate rows: **{pub['country_rows']}**")
     lines.append(f"- Market sizing aggregate rows: **{pub['market_sizing_rows']}**")
-    lines.append(f"- Eurostat PPP context rows: **{pub['eurostat_ppp_rows']}**")
+    lines.append(f"- Eurostat purchasing-power proxy context rows (GDP-per-capita ratio; not official PPP): **{pub.get('eurostat_purchasing_power_proxy_rows', pub.get('eurostat_ppp_rows'))}**")
     lines.append(f"- Note: {pub['note']}")
     lines.append('')
     lines.append('## Internal working datasets (NOT public benchmark claims)')

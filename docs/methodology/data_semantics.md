@@ -17,3 +17,8 @@
 
 ## Publication rule
 Only `official_statistic`, `derived` aggregates from approved sources, or clearly labeled `synthetic` demo data may be published. `unknown`/restricted/quarantined raw records are never published.
+
+## Duplicates
+- Row equality in an aggregated output does **not** by itself prove duplication of origin.
+- Do not delete rows automatically.
+- Later task: investigate duplicates by source, observation type, and aggregation grain before any dedupe action.
