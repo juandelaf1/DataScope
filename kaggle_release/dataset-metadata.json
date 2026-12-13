@@ -1,0 +1,20 @@
+{
+  "title": "DataScope - Multi-Source Salary Analytics (Aggregated)",
+  "subtitle": "Aggregated salary analytics (Spain + global) with Eurostat PPP context",
+  "id": "juandelaf/datascope-salary-analytics",
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0"
+    }
+  ],
+  "keywords": [
+    "salary",
+    "data-science",
+    "analytics",
+    "eurostat",
+    "ppp",
+    "spain",
+    "aggregated"
+  ],
+  "resources": []
+}

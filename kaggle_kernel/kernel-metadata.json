@@ -1,0 +1,17 @@
+{
+  "id": "juandelaf/datascope-official-starter-notebook",
+  "title": "DataScope - Official Starter Notebook",
+  "code_file": "datascope-official-starter.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "false",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "juandelaf/datascope-salary-analytics"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
