@@ -119,8 +119,9 @@ cd DataScope
 # Install with uv
 uv sync
 
-# Optional: only needed to (re)run the InfoJobs scraper (pulls Playwright/patchright)
-uv sync --extra scraping
+# Scraping dependencies are intentionally not declared while the RASPAL/raspal
+# audit (#18) and the source permission gate (#15) are pending. Do not add an
+# optional scraping extra without a reviewed dependency update.
 
 # Run pipeline / analytics (optional — data artifacts may be pre-computed)
 uv run python scripts/load_global_salaries.py
@@ -167,7 +168,7 @@ This is local packaging, not continuous delivery. No image is published by CI.
 | **Data** | pandas, numpy, DuckDB |
 | **Analytics** | DuckDB SQL, scipy |
 | **Visualization** | Plotly, Streamlit, Folium (static demo) |
-| **Scraping** | Optional scraping extras; no active restricted-source connection. Requires documented per-source authorization. |
+| **Scraping** | No scraping dependency or active restricted-source connection is bundled. Requires documented per-source authorization and the P0.3 permission gate. |
 | **Context data** | Eurostat downloader (`load_eurostat.py`) for purchasing-power proxy context (not official PPP) |
 | **Pipeline** | uv, modular Python scripts |
 | **Quality / CI** | pytest + GitHub Actions (see CI for current status) |
