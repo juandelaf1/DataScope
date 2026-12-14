@@ -6,23 +6,30 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
+    name: test (3.11)
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11"]
+    timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Install uv
         uses: astral-sh/setup-uv@v4
 
-      - name: Set up Python ${{ matrix.python-version }}
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.11"
 
       - name: Install dependencies
         run: uv sync
@@ -33,8 +40,22 @@ jobs:
       - name: Verify claims
         run: uv run python scripts/reporting/build_verified_claims.py --check
 
-      - name: Run tests
-        run: uv run python -m pytest tests/ -v --tb=short --cov=scripts
+      - name: Run tests (JUnit + coverage)
+        run: |
+          mkdir -p reports
+          uv run python -m pytest tests/ -v --tb=short \
+            --junitxml=reports/junit.xml \
+            --cov=scripts \
+            --cov-report=xml:reports/coverage.xml \
+            --cov-report=term
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: reports/
+          if-no-files-found: warn
 
       - name: Verify notebooks (check parseable)
         run: |
@@ -43,3 +64,14 @@ jobs:
             uv run --with nbformat python -c "import nbformat; nbformat.read('$f', as_version=4)"
             echo "OK: $f"
           done
+
+  docker-build:
+    name: docker-build-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Docker build smoke test (no publish)
+        run: docker build --tag datascope:ci-smoke .

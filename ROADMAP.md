@@ -1,110 +1,110 @@
-# 🗺️ ROADMAP — DataScope
+# ROADMAP - DataScope
 
-> **Project:** Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted
+> **Product:** DataScope - Tech Salary & Labour Market Intelligence (Spain-first, multi-market by design)
 > **Owner:** Juan de la Fuente ([@juandelaf1](https://github.com/juandelaf1))
-> **Status:** Active development — Phase 2.4 (Data Sources) in progress
+> **Status source of truth:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)
 
----
+This roadmap defines the agreed phase sequence and planned work. For the verified
+current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 
-## Legend
+## Agreed phase sequence
 
-| Icon | Meaning |
-|------|---------|
-| ✅ | Completed |
-| 🔄 | In progress |
-| 📅 | Planned |
-| 💡 | Future idea |
+| Phase | Name | Objective | Current state |
+|---|---|---|---|
+| P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
+| P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
+| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | PR #4 open; security settings and branch protection verified; hosting decision open |
+| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Planned; blocked until PR #4 is merged |
+| P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
+| P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
 
----
+P0.3.0 is a cross-cutting engineering phase, not a functional data or product phase.
+It must not be presented as P0.3, P0.4 or P0.5.
 
-## Phase 1 — Team Project ✅
+## Milestone detail
 
-*Original team deliverable — May 2026*
+### P0.1 - Verified Claims & Release Integrity (completed)
+- Reproducible verified-claims artifacts and CI check.
+- Public claims reconciled with evidence and provenance rules.
+- No raw restricted-data republication introduced by the claims process.
 
-- [x] **P1.1** LinkedIn Job Postings EDA (full notebook)
-- [x] **P1.2** Stack Overflow Bias Analysis (Vanessa)
-- [x] **P1.3** Cross-dataset comparison (LinkedIn vs SO)
-- [x] **P1.4** Executive presentation (10 min slides)
-- [x] **P1.5** README + GUIDE.md with results
+### P0.2 - Spain Data Foundation (completed)
+- Canonical evidence semantics and salary observation contract.
+- Source registry and conservative publication statuses.
+- Role taxonomy correction (Analytics Engineer distinct from Data Analyst).
+- Eurostat GDP-per-capita ratio documented as a purchasing-power proxy, not official PPP.
+- Salary contract validator, reproducible Spain profiling and conservative historical
+  evidence migration (local outputs only).
 
----
+### P0.3.0 - Engineering Operations (in review / settings verified)
+Goal: traceable, auditable and reproducible delivery workflow.
+- Agent startup and completion protocol.
+- Authoritative project status document.
+- CI reports (JUnit XML, coverage XML) and Docker build smoke validation without publishing.
+- Dependabot version updates, alerts and security updates verified.
+- Main branch protection with required checks verified.
+- Hosting and deployment decision still open.
 
-## Phase 2 — Personal Extension 🔄
+### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
+Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
+- Audit existing connectors, loaders and source registry.
+- Per-operation permission gate before any network request or persistence.
+- Connector interface for official APIs and authorized downloads.
+- Separate audit of the local `RASPAL_SCRAPER` project and the `raspal` Python package.
+- Field minimization, PII sanitization and aggregate anonymization controls.
+- Ingestion lineage, sanitized logging, contract validation and quarantine rules.
+- Manual, permission-gated ingestion automation only.
 
-*Post-delivery improvements — June 2026*
+### P0.4 - Salary Analytics (planned)
+Goal: defensible salary analytics from eligible evidence only.
+- Salary metrics and analytical methodology.
+- Canonical analytical salary dataset/model.
+- Role and seniority salary analysis.
+- Geographic comparison only when evidence is sufficient.
+- Sample quality and benchmark eligibility reporting.
 
-### 2.1 — Foundation ✅
+### P0.5 - DataScope Platform (planned)
+Goal: interactive platform on validated analytics.
+- Market Overview dashboard.
+- Salary Explorer.
+- Role Comparison.
+- Geographic Intelligence when data permits.
+- Data & Methodology interface.
+- Interactive filters, drill-down and visualization.
 
-- [x] **2.1.1** Spain tech salary market study (5 sources)
-- [x] **2.1.2** Modular data pipeline (`scripts/pipeline/`)
-- [x] **2.1.3** Metric corrections (Data Roles vs All Professions)
-- [x] **2.1.4** `pyproject.toml` + `uv` dependency management
+## Backlog
 
-### 2.2 — Professionalization ✅
+GitHub Issues is enabled. Milestones and the initial backlog were created on
+2026-12-14. Each issue contains objective, context, scope, exclusions, acceptance criteria,
+dependencies, priority and milestone.
 
-- [x] **2.2.1** Interactive Plotly visualizations (5 HTML charts)
-- [x] **2.2.2** Streamlit dashboard (`dashboard/app.py`)
-- [x] **2.2.3** Unit tests (9 tests: config, cleaning, enrichment)
-- [x] **2.2.4** GitHub Actions CI workflow
-- [x] **2.2.5** Tableau Public data export (`data/tableau/`)
+| Issue | Milestone | Title | Priority |
+|---|---|---|---|
+| [#9](https://github.com/juandelaf1/DataScope/issues/9) (closed) | P0.3.0 Engineering Operations | Verify Dependabot alerts and security updates | P1 |
+| [#11](https://github.com/juandelaf1/DataScope/issues/11) (closed) | P0.3.0 Engineering Operations | Configure main branch protection and required checks | P1 |
+| [#12](https://github.com/juandelaf1/DataScope/issues/12) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
+| [#14](https://github.com/juandelaf1/DataScope/issues/14) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
+| [#15](https://github.com/juandelaf1/DataScope/issues/15) | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
+| [#16](https://github.com/juandelaf1/DataScope/issues/16) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
+| [#17](https://github.com/juandelaf1/DataScope/issues/17) | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
+| [#18](https://github.com/juandelaf1/DataScope/issues/18) | P0.3 Ingestion, Source Governance & Privacy | Audit the optional `raspal` Python package | P0 |
+| [#19](https://github.com/juandelaf1/DataScope/issues/19) | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
+| [#20](https://github.com/juandelaf1/DataScope/issues/20) | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
+| [#21](https://github.com/juandelaf1/DataScope/issues/21) | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
+| [#22](https://github.com/juandelaf1/DataScope/issues/22) | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
+| [#23](https://github.com/juandelaf1/DataScope/issues/23) | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
+| [#24](https://github.com/juandelaf1/DataScope/issues/24) | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
+| [#25](https://github.com/juandelaf1/DataScope/issues/25) | P0.4 Salary Analytics | Geographic salary comparison when evidence permits | P2 |
+| [#26](https://github.com/juandelaf1/DataScope/issues/26) | P0.4 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
+| [#27](https://github.com/juandelaf1/DataScope/issues/27) | P0.5 DataScope Platform | Market Overview dashboard | P1 |
+| [#28](https://github.com/juandelaf1/DataScope/issues/28) | P0.5 DataScope Platform | Salary Explorer | P1 |
+| [#29](https://github.com/juandelaf1/DataScope/issues/29) | P0.5 DataScope Platform | Role Comparison | P2 |
+| [#30](https://github.com/juandelaf1/DataScope/issues/30) | P0.5 DataScope Platform | Geographic Intelligence when data permits | P2 |
+| [#31](https://github.com/juandelaf1/DataScope/issues/31) | P0.5 DataScope Platform | Data & Methodology interface | P1 |
 
-### 2.3 — Data Quality ✅
-
-- [x] **2.3.1** Title normalization (1,037 → 15 roles, 99.8% capture)
-- [x] **2.3.2** Seniority level extraction + standardization
-- [ ] **2.3.3** Salary outlier policy (documented + filter options)
-- [x] **2.3.4** Cross-source schema alignment (LinkedIn + Kaggle DS + Spain)
-
-### 2.4 — New Data Sources 🔄
-
-- [x] **2.4.1** **Eurostat** — Population (`demo_pjan`) + GDP (`nama_10_gdp`) for PPP-adjusted salary comparisons across EU
-- [ ] **2.4.2** **Levels.fyi** — Verified tech salaries by company (Google, Meta, etc.) for Spain offices
-- [ ] **2.4.3** **Glassdoor UK/DE/FR** — Extended European scraper for cross-country comparison
-- [ ] **2.4.4** **InfoJobs API** — Live Spanish job market data (60%+ market share in ES)
-- [x] **2.4.5** **Kaggle DS Salaries** — Multi-year global dataset (607 records, 2020–2024)
-- [x] **2.4.6** **DuckDB analytics engine** — 5 SQL queries for median, country ranking, seniority premium, top roles, market sizing
-
-### 2.5 — Advanced Analysis 📅
-
-- [ ] **2.5.1** PPP-adjusted salary comparison (Spain vs EU vs US) — *Eurostat data loaded, needs dashboard integration*
-- [ ] **2.5.2** Experience × Role interaction model (ANOVA + effect size)
-- [ ] **2.5.3** Salary prediction baseline (linear regression, feature importance)
-- [ ] **2.5.4** Time-series analysis if multi-year data available
-
-### 2.6 — Documentation & Portfolio 🔄
-
-- [x] **2.6.1** README restructured as executive summary + KPIs
-- [x] **2.6.2** Bilingual conclusions template (ES/EN)
-- [x] **2.6.3** CHANGELOG.md
-- [x] **2.6.4** GitHub Issues + PR templates for task tracking
-- [ ] **2.6.5** LinkedIn article / Medium post about the project
-- [ ] **2.6.6** Slide deck v2 (incorporating Spain study + corrected metrics)
-
----
-
-## Phase 3 — Future Vision 💡
-
-*Ideas for after core completion*
-
-- [ ] **3.1** Real-time dashboard (Streamlit Cloud or Render)
-- [ ] **3.2** Monthly data refresh pipeline (GitHub Actions cron)
-- [ ] **3.3** Interactive salary simulator web app
-- [ ] **3.4** Integration with LinkedIn Jobs API for live Spanish postings
-- [ ] **3.5** ML model: predict salary band from title, experience, location, skills
-- [ ] **3.6** Tableau Public dashboard published and embedded in README
-
----
-
-## Progress Summary
-
-```
-Phase 1 (Team)    ████████████████████ 100%
-Phase 2.1 (Found) ████████████████████ 100%
-Phase 2.2 (Prof)  ████████████████████ 100%
-Phase 2.3 (Qual)  ████████████████████ 100%  ← completed
-Phase 2.4 (Data)  ████████████░░░░░░░░  60%
-Phase 2.5 (Anal)  ░░░░░░░░░░░░░░░░░░░░  10%
-Phase 2.6 (Docs)  █████████████░░░░░░░  67%
----
-**Overall:** ████████████░░░░░░░░░░  48%
-```
+## Rules
+- No task is complete by documentation alone; verify implementation and tests.
+- Never present open-PR or branch-only work as merged in `main`.
+- No manual test-count or dataset-size KPIs.
+- No public salary benchmark from ineligible evidence.
+- No restricted-data publication or Docker image publication in this phase.
