@@ -1,110 +1,68 @@
-# 🗺️ ROADMAP — DataScope
+# ROADMAP — DataScope
 
-> **Project:** Multi-Source Salary Analytics: LinkedIn, Kaggle, Spain (Manfred 2026, Glassdoor), DuckDB, PPP-adjusted
+> **Product:** DataScope — Tech Salary & Labour Market Intelligence (Spain-first, multi-market by design)
 > **Owner:** Juan de la Fuente ([@juandelaf1](https://github.com/juandelaf1))
-> **Status:** Active development — Phase 2.4 (Data Sources) in progress
+> **Status source of truth:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)
 
----
+This roadmap shows milestones and planned work. For current verified implementation/CI/blockers, use `docs/PROJECT_STATUS.md`.
 
-## Legend
+## Milestones
 
-| Icon | Meaning |
-|------|---------|
-| ✅ | Completed |
-| 🔄 | In progress |
-| 📅 | Planned |
-| 💡 | Future idea |
+### ✅ P0.1 — Verified claims & release integrity (completed, merged to main)
+- Reproducible verified-claims artifacts and CI checks.
+- Public claims reconciled with evidence/provenance rules (no raw restricted-data republication).
 
----
+### ✅ P0.2 — Spain data foundation (completed, merged to main)
+- Canonical evidence semantics/contract and source governance.
+- Role taxonomy correction (Analytics Engineer distinct) + Eurostat proxy semantics (not official PPP).
+- Salary contract validator, reproducible Spain profiling, conservative historical evidence migration (local outputs only).
 
-## Phase 1 — Team Project ✅
+### 🟡 P0.3 — Salary Analytics (next)
+Goal: produce defensible, explainable salary analytics from eligible evidence only.
+- Define salary metrics and analytical methodology.
+- Build canonical analytical salary dataset/model.
+- Role and seniority salary analysis.
+- Geographic salary comparison (only when data permits).
+- Sample quality / benchmark eligibility reporting.
 
-*Original team deliverable — May 2026*
+### 🟡 P0.4 — DataScope Platform
+Goal: interactive dashboard/platform for exploring validated salary intelligence.
+- Market Overview dashboard.
+- Salary Explorer.
+- Role Comparison.
+- Data & Methodology interface.
 
-- [x] **P1.1** LinkedIn Job Postings EDA (full notebook)
-- [x] **P1.2** Stack Overflow Bias Analysis (Vanessa)
-- [x] **P1.3** Cross-dataset comparison (LinkedIn vs SO)
-- [x] **P1.4** Executive presentation (10 min slides)
-- [x] **P1.5** README + GUIDE.md with results
+### 🟡 Engineering Operations
+Goal: traceable, auditable delivery workflow.
+- GitHub Issues/labels/milestones backlog (blocked until Issues enabled).
+- CI test/coverage reporting and Docker smoke validation.
+- Dependabot + security settings verification.
+- Main branch protection / required checks.
+- CD/deployment target decision (no restricted-data publishing).
 
----
+## Backlog (create as GitHub Issues when enabled)
 
-## Phase 2 — Personal Extension 🔄
+> GitHub Issues are currently disabled in the repo settings; create these issues after enablement and replace `TBD` with issue IDs.
 
-*Post-delivery improvements — June 2026*
+| ID | Milestone | Title | Priority |
+|---|---|---|---|
+| TBD | Engineering Operations | GitHub project workflow and agent auditability | P0 |
+| TBD | Engineering Operations | CI test and coverage reporting | P1 |
+| TBD | Engineering Operations | Docker build validation (safe, no publish) | P1 |
+| TBD | Engineering Operations | Dependabot and dependency security settings | P1 |
+| TBD | Engineering Operations | Main branch protection and required checks | P1 |
+| TBD | Engineering Operations | Define DataScope platform hosting and deployment strategy | P2 |
+| TBD | P0.3 Salary Analytics | Define salary metrics and analytical methodology | P0 |
+| TBD | P0.3 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
+| TBD | P0.3 Salary Analytics | Role and seniority salary analysis | P1 |
+| TBD | P0.3 Salary Analytics | Geographic salary comparison (when data permits) | P2 |
+| TBD | P0.3 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
+| TBD | P0.4 DataScope Platform | Market Overview dashboard | P1 |
+| TBD | P0.4 DataScope Platform | Salary Explorer | P1 |
+| TBD | P0.4 DataScope Platform | Role Comparison | P2 |
+| TBD | P0.4 DataScope Platform | Data & Methodology interface | P1 |
 
-### 2.1 — Foundation ✅
-
-- [x] **2.1.1** Spain tech salary market study (5 sources)
-- [x] **2.1.2** Modular data pipeline (`scripts/pipeline/`)
-- [x] **2.1.3** Metric corrections (Data Roles vs All Professions)
-- [x] **2.1.4** `pyproject.toml` + `uv` dependency management
-
-### 2.2 — Professionalization ✅
-
-- [x] **2.2.1** Interactive Plotly visualizations (5 HTML charts)
-- [x] **2.2.2** Streamlit dashboard (`dashboard/app.py`)
-- [x] **2.2.3** Unit tests (9 tests: config, cleaning, enrichment)
-- [x] **2.2.4** GitHub Actions CI workflow
-- [x] **2.2.5** Tableau Public data export (`data/tableau/`)
-
-### 2.3 — Data Quality ✅
-
-- [x] **2.3.1** Title normalization (1,037 → 15 roles, 99.8% capture)
-- [x] **2.3.2** Seniority level extraction + standardization
-- [ ] **2.3.3** Salary outlier policy (documented + filter options)
-- [x] **2.3.4** Cross-source schema alignment (LinkedIn + Kaggle DS + Spain)
-
-### 2.4 — New Data Sources 🔄
-
-- [x] **2.4.1** **Eurostat** — Population (`demo_pjan`) + GDP (`nama_10_gdp`) for PPP-adjusted salary comparisons across EU
-- [ ] **2.4.2** **Levels.fyi** — Verified tech salaries by company (Google, Meta, etc.) for Spain offices
-- [ ] **2.4.3** **Glassdoor UK/DE/FR** — Extended European scraper for cross-country comparison
-- [ ] **2.4.4** **InfoJobs API** — Live Spanish job market data (60%+ market share in ES)
-- [x] **2.4.5** **Kaggle DS Salaries** — Multi-year global dataset (607 records, 2020–2024)
-- [x] **2.4.6** **DuckDB analytics engine** — 5 SQL queries for median, country ranking, seniority premium, top roles, market sizing
-
-### 2.5 — Advanced Analysis 📅
-
-- [ ] **2.5.1** PPP-adjusted salary comparison (Spain vs EU vs US) — *Eurostat data loaded, needs dashboard integration*
-- [ ] **2.5.2** Experience × Role interaction model (ANOVA + effect size)
-- [ ] **2.5.3** Salary prediction baseline (linear regression, feature importance)
-- [ ] **2.5.4** Time-series analysis if multi-year data available
-
-### 2.6 — Documentation & Portfolio 🔄
-
-- [x] **2.6.1** README restructured as executive summary + KPIs
-- [x] **2.6.2** Bilingual conclusions template (ES/EN)
-- [x] **2.6.3** CHANGELOG.md
-- [x] **2.6.4** GitHub Issues + PR templates for task tracking
-- [ ] **2.6.5** LinkedIn article / Medium post about the project
-- [ ] **2.6.6** Slide deck v2 (incorporating Spain study + corrected metrics)
-
----
-
-## Phase 3 — Future Vision 💡
-
-*Ideas for after core completion*
-
-- [ ] **3.1** Real-time dashboard (Streamlit Cloud or Render)
-- [ ] **3.2** Monthly data refresh pipeline (GitHub Actions cron)
-- [ ] **3.3** Interactive salary simulator web app
-- [ ] **3.4** Integration with LinkedIn Jobs API for live Spanish postings
-- [ ] **3.5** ML model: predict salary band from title, experience, location, skills
-- [ ] **3.6** Tableau Public dashboard published and embedded in README
-
----
-
-## Progress Summary
-
-```
-Phase 1 (Team)    ████████████████████ 100%
-Phase 2.1 (Found) ████████████████████ 100%
-Phase 2.2 (Prof)  ████████████████████ 100%
-Phase 2.3 (Qual)  ████████████████████ 100%  ← completed
-Phase 2.4 (Data)  ████████████░░░░░░░░  60%
-Phase 2.5 (Anal)  ░░░░░░░░░░░░░░░░░░░░  10%
-Phase 2.6 (Docs)  █████████████░░░░░░░  67%
----
-**Overall:** ████████████░░░░░░░░░░  48%
-```
+## Rules
+- No task is complete by documentation alone; verify implementation/tests.
+- No manual test-count or dataset-size KPIs.
+- No public salary benchmark from ineligible evidence.
