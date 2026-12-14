@@ -45,6 +45,11 @@ Goal: traceable, auditable and reproducible delivery workflow.
 - Main branch protection with required checks verified.
 - Merged as PR #4 (merge commit `982a92f`).
 - Hosting and deployment decision still open (`#12`).
+- Post-merge hardening (PR #32, PR #34): `uv.lock` refreshed with the unaudited scraping
+  extra removed; Dependabot switched to monthly (limit 3/ecosystem, minor/patch grouped,
+  majors separate, no auto-merge); Docker data inclusion restricted to an approved-data
+  allowlist. Open Dependabot PRs are recreated with minimal target-only locks and merged
+  individually after required checks pass.
 
 ### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.

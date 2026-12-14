@@ -26,8 +26,10 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `982a92fa7f93b6f9f17f2d6a005445211bd96a17`
-  (merge of PR #4: P0.3.0 Engineering Operations).
+- Verified `origin/main` HEAD at this update: `ed520ad770432b8942704326cd0ac36622d7749c`
+  (merge of PR #34: `p0-3-0-lockfile-refresh` - refresh `uv.lock`, remove the unaudited
+  scraping extra). PR #32 (`p0-3-0-post-merge-status`) merged before it
+  (`1221bb5`, merge of PR #4 is `982a92f`).
 - `main` includes all PR #4 commits. The PR was merged on 2026-12-14T00:38:53Z.
 
 ## 3) Completed phases (merged in `main`)
@@ -43,8 +45,9 @@ dashboard/platform is a core part of the final product.
 - **P0.3.0** - Engineering Operations:
   agent protocol, project status, corrected roadmap, CI reports, Docker build smoke,
   Dependabot configuration, verified security settings, branch protection, labels,
-  milestones and backlog (PR #4, merge `982a92f`). The hosting/deployment decision remains
-  open as issue `#12`.
+  milestones and backlog (PR #4, merge `982a92f`). Post-merge status recorded in PR #32;
+  `uv.lock` refreshed and the unaudited scraping extra removed in PR #34 (merge
+  `ed520ad`). The hosting/deployment decision remains open as issue `#12`.
 
 ## 4) Recently merged PR: #4 (P0.3.0 Engineering Operations)
 
@@ -85,14 +88,14 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | Eurostat purchasing-power proxy context | Implemented (proxy) | GDP-per-capita ratio; **not** official PPP. |
 | Spain profiling + conservative migration scripts | Implemented / Tested | Migration outputs stay local (`.local/`, gitignored). |
 | CI: ruff, verified claims, pytest, coverage, JUnit, notebooks | Implemented / Validated | Reports uploaded on success and failure. |
-| Docker build smoke test | Implemented / Validated | Merged in `main` via PR #4; builds only, never publishes an image. |
+| Docker build smoke test | Implemented / Validated | Merged in `main` via PR #4; builds only, never publishes an image. Data inclusion is now an allowlist (Eurostat + source registry); restricted/unapproved CSVs are excluded. |
 | Agent auditability / project status | Implemented / Validated | `AGENTS.md`, `docs/PROJECT_STATUS.md` and `docs/ENGINEERING_OPERATIONS.md` are in `main`. |
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
 | P0.3 Ingestion, Source Governance & Privacy | **Planned / unblocked** | Next functional phase; start with `#14` and `#15`. |
 | P0.4 Salary Analytics | Planned | Not started. |
 | P0.5 DataScope Platform | Planned | Not started. |
-| CD / production deployment | **Blocked (decision required)** | No approved hosting target; the Docker image contains `data/` and must not be published. |
+| CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
 
 ## 6) GitHub Issues, labels and milestones
 
@@ -119,17 +122,24 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   not confirmed duplicates and were not deleted.
 - Gross/net, original currency/period and source record IDs are not fully recoverable for
   some historical rows.
-- **Restricted-data risk:** the public repository tracks raw/derived LinkedIn CSV files
-  under `data/` and the Dockerfile copies `data/` into the image. Do not publish the image.
-  Legal/rights review is required before any further redistribution or image publication.
-- The Docker build context includes data needed by the dashboard; it is not a public
-  artifact and no image is published.
+- **Restricted-data risk:** the public repository still tracks raw/derived LinkedIn CSV
+  files under `data/`, but the Dockerfile now uses an explicit allowlist (Eurostat +
+  source registry only) and `.dockerignore` excludes the restricted CSVs, so they are no
+  longer copied into the image. Do not publish the image until the hosting/rights review
+  (#12) is complete. Legal/rights review is required before any further redistribution.
+- The Docker build context includes only approved data; no image is published. Dashboard
+  pages that depend on excluded restricted/unapproved data show no data in the image.
 - Branch protection, Dependabot alerts and security updates are verified for the current
   state; any future settings change must be re-verified, not assumed.
-- Dependabot PRs `#5`, `#6`, `#7`, `#8`, `#10` and `#13` were opened before PR #4 merged.
-  They currently show only `test (3.11)` and `verify-claims` because they target the old
-  `main` workflow; they need a rebase/update to receive `docker-build-smoke`. They are open
-  and must not be merged until they satisfy the current required checks.
+- Dependabot PRs `#5` (Pillow 13.0.0), `#6` (starlette 1.3.1), `#7` (urllib3 2.8.0), `#8`
+  (certifi 2026.10.18), `#10` (GitPython 3.2.1) and `#13` (anyio 4.14.2) were recreated on
+  current `main` (`ed520ad`) with minimal, target-only `uv.lock` changes after audit
+  found non-minimal generated locks (header revision/resolution-marker churn on all of
+  them; PR #5 additionally hid an unrelated Streamlit 1.58.0 -> 1.68.0 bump and dropped
+  Streamlit dependencies). Each recreated lock passes `uv lock --check`. They must not be
+  merged until the required checks pass on the recreated heads; PR #5 (Pillow major) and
+  #6 (starlette, a Streamlit dependency) require extra review of parent-dependency
+  compatibility.
 
 ## 8) Data and legal restrictions
 
@@ -139,7 +149,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 - Synthetic/sampled values are not observed salaries and must remain labelled as such.
 - Eurostat context is a purchasing-power proxy (GDP-per-capita ratio), not official PPP.
 - Public salary benchmarks are not approved.
-- The Docker image contains restricted data and must not be published.
+- The Docker image excludes restricted data by allowlist and must not be published until
+  the hosting/rights review (#12) is complete.
 - RASPAL or any scraper does not determine the legality of a source; a documented
   per-operation authorization is required before any connection.
 
@@ -161,12 +172,18 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   - Dependabot security updates enabled.
   - Dependency graph available (required for alerts); the SBOM endpoint returned 404 at
     check time, so this is recorded as an API limitation, not as a security failure.
-  - Dependabot version updates configured in `.github/dependabot.yml`; no auto-merge.
+  - Dependabot version updates configured in `.github/dependabot.yml`: **monthly**, limit 3
+  open PRs per ecosystem, minor/patch grouped (uv, GitHub Actions), majors separate, no
+  auto-merge. Security updates are independent of this schedule.
+- Secret scanning and push protection enabled; CodeQL default setup configured for Python
+  only. Dependency Review is not configured (not effective for this `uv.lock`-based
+  repository); any other setting must be re-verified before being claimed.
 - Open Dependabot alerts on `main` at this update: **97** (8 critical, 61 high, 27 moderate,
   1 low). Most are `uv.lock` alerts for Pillow (56) and GitPython (33), with urllib3 (3),
-  anyio (2), starlette (2) and certifi (1). The open Dependabot PRs target these packages;
-  triage, rebase and validation are pending. This is pre-existing security debt, not
-  introduced by PR #4.
+  anyio (2), starlette (2) and certifi (1). The open Dependabot PRs `#5`-`#13` target these
+  packages and were recreated with minimal target-only locks on current `main`; merge only
+  after required checks pass on the recreated heads. This is pre-existing security debt,
+  not introduced by PR #4.
 - Actions: https://github.com/juandelaf1/DataScope/actions
 
 ## 10) Upcoming milestones
@@ -187,10 +204,12 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 2. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
 3. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
    the ingestion foundation is authorized and tested.
-4. Update Dependabot PRs `#5`-`#13` (rebase) so they run the current required checks before
-   any of them is merged.
+4. Merge the recreated Dependabot PRs `#5`-`#13` **individually**, only after the required
+   checks (`test (3.11)`, `verify-claims`, `docker-build-smoke`) pass on each recreated
+   head and its target-only `uv.lock` diff is re-reviewed. PR #33 (P0.3 audit) stays open
+   and must not be merged as part of this operations work.
 5. Triage the 97 open Dependabot alerts on `main` (8 critical, 61 high). Prioritize the
-   Pillow and GitPython upgrade PRs after rebasing and validating them.
+   Pillow and GitPython upgrade PRs after validating them.
 
 ## 12) Reporting rules
 
