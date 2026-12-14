@@ -1,4 +1,4 @@
-﻿# DataScope — Labour Market & Employer Intelligence (Spain-first)
+﻿# DataScope - Tech Salary & Labour Market Intelligence (Spain-first)
 
 <p align="center">
   <img src="data_scope_banner.png" alt="DataScope Banner" width="800">
@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="https://github.com/juandelaf1/DataScope/actions"><img src="https://img.shields.io/github/actions/workflow/status/juandelaf1/DataScope/ci.yml?branch=main&label=CI&logo=github" alt="CI"></a>
-  <a href="https://hub.docker.com/r/juandelaf/datascope"><img src="https://img.shields.io/docker/v/juandelaf/datascope?label=Docker&logo=docker" alt="Docker"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11-blue?logo=python" alt="Python 3.11"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
   <a href="https://www.kaggle.com/datasets/juandelaf/datascope-salary-analytics"><img src="https://img.shields.io/badge/kaggle-dataset-20BEFF?logo=kaggle" alt="Kaggle"></a>
@@ -17,10 +16,12 @@
 
 ## What this project is
 
-DataScope is a **Labour Market & Employer Intelligence** project (multi-market by design, **Spain first** in delivery). It demonstrates an end-to-end analytics workflow: ingestion/normalization → feature engineering → SQL marts (DuckDB/dbt local) → dashboard/API-ready outputs, with evidence/provenance rules.
+DataScope is a **Tech Salary & Labour Market Intelligence** project (multi-market by design, **Spain first** in delivery). It demonstrates an end-to-end analytics workflow: ingestion/normalization, feature engineering, SQL marts (DuckDB/dbt local), and dashboard/API-ready outputs, with evidence and provenance rules.
 
-**Current implementation (validated in this repo):** Spain-focused salary/labor-market exploration, title normalization, DuckDB analytics, Streamlit dashboard, reproducible verified-claims artifacts, and CI checks.
-**Planned (not yet implemented as product capabilities):** multi-market connectors at scale, employer intelligence scoring, production API/serving, and fully rights-reviewed public benchmark releases.
+**Current implementation (validated in this repo):** Spain-focused salary and labour-market exploration, title normalization, DuckDB analytics, Streamlit dashboard, reproducible verified-claims artifacts, and CI checks.
+**Planned (not yet implemented as product capabilities):** authorized multi-market connectors, governed ingestion, defensible salary analytics, production API/serving, and fully rights-reviewed public benchmark releases.
+
+**Current status and agent guide:** see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) and [`AGENTS.md`](AGENTS.md). Employer intelligence, ATS, job-portal and candidate/CV features are not current product scope.
 
 ## Verified repository facts
 
@@ -73,14 +74,14 @@ Eurostat ─────> load_eurostat.py ─> purchasing-power proxy context (
 
 | Script | Purpose |
 |--------|---------|
-| `scripts/load_global_salaries.py` | Builds global unified working dataset (LinkedIn + Kaggle + Spain inputs) |
-| `scripts/load_spain_2026.py` | Builds Spain working dataset (multi-source; mixed evidence types) |
-| `scripts/scrape_infojobs.py` | InfoJobs scraper (RASPAL); requires `uv sync --extra scraping` |
-| `scripts/salary_utils.py` | Salary parsing/annualization/midpoint helpers |
-| `scripts/load_eurostat.py` | Eurostat TSV downloader + purchasing-power proxy context computation |
-| `scripts/normalize_titles.py` | Title normalization / role & seniority extraction |
-| `scripts/integrate_infojobs.py` | InfoJobs normalization + proxy-context adjustment (review required) |
-| `scripts/reporting/build_verified_claims.py` | Generates verified claims artifacts from committed repo inputs |
+| `scripts/load_global_salaries.py` | Builds the global unified working dataset (mixed evidence; review required) |
+| `scripts/load_spain_2026.py` | Builds the Spain working dataset (multi-source; mixed evidence types) |
+| `scripts/load_eurostat.py` | Eurostat context and purchasing-power proxy computation (not official PPP) |
+| `scripts/normalize_titles.py` | Title normalization / role and seniority extraction |
+| `scripts/pipeline/` | Modular loading, cleaning, normalization and enrichment steps |
+| `scripts/quality/` | Salary contract validation, Spain profiling and publication gates |
+| `scripts/migrations/` | Conservative historical evidence migration (local outputs only) |
+| `scripts/reporting/build_verified_claims.py` | Generates verified-claims artifacts from committed repository inputs |
 
 ---
 
@@ -137,18 +138,24 @@ uv run python -m pytest tests/ -q
 
 ---
 
-## Docker Deployment
+## Docker (local build only)
+
+The Docker image contains internal working data under `data/`, including restricted or
+derived third-party records. **Do not publish or redistribute the image** until data rights,
+image contents and a hosting target are reviewed and approved.
 
 ```bash
-# Build and run
+# Build and run locally
 docker compose up
 
-# Or pull from DockerHub
-docker pull juandelaf/datascope
-docker run -p 8501:8501 juandelaf/datascope
+# Or build the image directly (no registry push)
+docker build -t datascope:local .
+docker run -p 8501:8501 datascope:local
 ```
 
 Then open [http://localhost:8501](http://localhost:8501).
+
+This is local packaging, not continuous delivery. No image is published by CI.
 
 ---
 
@@ -160,11 +167,11 @@ Then open [http://localhost:8501](http://localhost:8501).
 | **Data** | pandas, numpy, DuckDB |
 | **Analytics** | DuckDB SQL, scipy |
 | **Visualization** | Plotly, Streamlit, Folium (static demo) |
-| **Scraping** | scrapling (Chrome TLS impersonation) |
+| **Scraping** | Optional scraping extras; no active restricted-source connection. Requires documented per-source authorization. |
 | **Context data** | Eurostat downloader (`load_eurostat.py`) for purchasing-power proxy context (not official PPP) |
 | **Pipeline** | uv, modular Python scripts |
 | **Quality / CI** | pytest + GitHub Actions (see CI for current status) |
-| **Deployment** | Docker, docker-compose |
+| **Deployment** | Local Docker/docker-compose packaging only; no CD or image publication |
 | **Dataset packaging** | Kaggle (aggregated artifacts; publication review required) |
 
 ---
@@ -213,7 +220,7 @@ Extended by Juan de la Fuente:
 - Eurostat purchasing-power proxy context (not official PPP)
 - Reproducible verified-claims artifacts + CI
 - Dockerized dashboard/demo packaging
-- Repo cleanup/rebranding toward Labour Market & Employer Intelligence
+- Repo cleanup and rebranding toward Tech Salary & Labour Market Intelligence
 
 ---
 
