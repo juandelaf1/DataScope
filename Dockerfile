@@ -3,11 +3,23 @@ FROM python:3.11-slim
 WORKDIR /app
 
 COPY pyproject.toml .
+COPY README.md .
 RUN pip install --no-cache-dir .
 
 COPY dashboard/ dashboard/
-COPY data/ data/
-COPY README.md .
+# Data inclusion is an explicit allowlist. Only data whose source-registry
+# status is approved for reuse is copied into the image:
+# - data/eurostat/ (eu_eurostat: approved_for_aggregated_context)
+# - data/source_registry.csv (governance metadata, no salary observations)
+# Restricted or unapproved data is NEVER copied: LinkedIn Kaggle CSVs
+# (global_kaggle_linkedin_jobs, restricted), Kaggle DS salaries
+# (global_kaggle_ds_salaries, review_required), the unified global/Spain
+# datasets derived from them, and the analytics aggregates derived from the
+# unified datasets. Dashboard pages that need excluded data report no data
+# instead of failing the build; this image must still not be published until
+# the hosting/rights review (#12) is complete. No CD or registry push exists.
+COPY data/eurostat/ data/eurostat/
+COPY data/source_registry.csv data/source_registry.csv
 
 EXPOSE 8501
 
