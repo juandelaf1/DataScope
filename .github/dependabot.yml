@@ -1,10 +1,15 @@
 version: 2
+# Policy: ordinary version updates run monthly. Minor/patch updates are grouped
+# for uv and GitHub Actions; major updates are proposed separately (never grouped
+# with minor/patch). At most 3 open PRs per ecosystem. No auto-merge: every PR
+# must pass CI and be reviewed/merged manually. Dependabot security updates are
+# governed by repository security settings and are independent of this schedule.
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 3
     groups:
       python-minor-patch:
         update-types:
@@ -14,8 +19,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 3
     groups:
       github-actions-minor-patch:
         update-types:
@@ -25,11 +30,11 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 3
 
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 3

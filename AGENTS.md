@@ -56,6 +56,14 @@ before verifying the implementation and the tests.
   task explicitly requires it and the change is reviewed.
 - Do not publish restricted raw data, Docker images or public benchmarks without documented
   rights review.
+- Dependabot policy: monthly ordinary updates, minor/patch grouped for uv/GitHub Actions,
+  major updates separate, max 3 open PRs per ecosystem, no auto-merge. Security updates are
+  independent of the calendar. Reject/recreate any dependency PR whose `uv.lock` diff
+  touches packages other than its target.
+- Docker data inclusion is an allowlist: only data approved in `data/source_registry.csv`
+  (Eurostat) plus the registry itself may enter the image. Restricted/unapproved raw and
+  derived CSVs (LinkedIn, Kaggle DS, unified, analytics derivatives) must stay out of the
+  image and out of publication.
 - Do not add manual test-count or dataset-size KPIs to `README.md`.
 - Use `uv` for Python commands (`uv sync`, `uv run ...`).
 - If GitHub repository settings cannot be changed, document the limitation and the exact

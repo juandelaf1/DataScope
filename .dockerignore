@@ -29,3 +29,14 @@ CHANGELOG.md
 AGENTS.md
 .env
 *.pptx
+# Restricted / unapproved data: never part of the Docker build context
+# (defense in depth; the Dockerfile also uses an explicit allowlist).
+data/linkedin_data_normalized.csv
+data/linkedin_data_roles_procesed.csv
+data/global/kaggle_ds_salaries.csv
+data/global/global_salaries_unified.csv
+data/global_salaries_unified.csv
+data/espana/
+data/spain_salaries_2026_unified.csv
+data/analytics/
+data/ppp_rates.csv
