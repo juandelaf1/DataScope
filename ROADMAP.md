@@ -13,7 +13,7 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 |---|---|---|---|
 | P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
-| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | In review: PR #4 open; repository settings partially verified |
+| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | PR #4 open; security settings and branch protection verified; hosting decision open |
 | P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Planned; blocked until PR #4 is merged |
 | P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
 | P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
@@ -36,14 +36,14 @@ It must not be presented as P0.3, P0.4 or P0.5.
 - Salary contract validator, reproducible Spain profiling and conservative historical
   evidence migration (local outputs only).
 
-### P0.3.0 - Engineering Operations (in review / repository settings)
+### P0.3.0 - Engineering Operations (in review / settings verified)
 Goal: traceable, auditable and reproducible delivery workflow.
 - Agent startup and completion protocol.
 - Authoritative project status document.
 - CI reports (JUnit XML, coverage XML) and Docker build smoke validation without publishing.
-- Dependabot version updates and security settings verification.
-- Main branch protection and required checks.
-- Hosting and deployment decision recorded before any CD work.
+- Dependabot version updates, alerts and security updates verified.
+- Main branch protection with required checks verified.
+- Hosting and deployment decision still open.
 
 ### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
@@ -74,33 +74,33 @@ Goal: interactive platform on validated analytics.
 
 ## Backlog
 
-Issues are created from this backlog once GitHub Issues is enabled. Issue bodies
-contain objective, context, scope, exclusions, acceptance criteria, dependencies and
-priority. Replace `TBD` with the real issue number after creation.
+GitHub Issues is enabled. Milestones and the initial backlog were created on
+2026-12-14. Each issue contains objective, context, scope, exclusions, acceptance criteria,
+dependencies, priority and milestone.
 
 | Issue | Milestone | Title | Priority |
 |---|---|---|---|
-| TBD | P0.3.0 Engineering Operations | Verify Dependabot alerts and security updates | P1 |
-| TBD | P0.3.0 Engineering Operations | Configure main branch protection and required checks | P1 |
-| TBD | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Audit the optional `raspal` Python package | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
-| TBD | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
-| TBD | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
-| TBD | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
-| TBD | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
-| TBD | P0.4 Salary Analytics | Geographic salary comparison when evidence permits | P2 |
-| TBD | P0.4 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
-| TBD | P0.5 DataScope Platform | Market Overview dashboard | P1 |
-| TBD | P0.5 DataScope Platform | Salary Explorer | P1 |
-| TBD | P0.5 DataScope Platform | Role Comparison | P2 |
-| TBD | P0.5 DataScope Platform | Geographic Intelligence when data permits | P2 |
-| TBD | P0.5 DataScope Platform | Data & Methodology interface | P1 |
+| [#9](https://github.com/juandelaf1/DataScope/issues/9) (closed) | P0.3.0 Engineering Operations | Verify Dependabot alerts and security updates | P1 |
+| [#11](https://github.com/juandelaf1/DataScope/issues/11) (closed) | P0.3.0 Engineering Operations | Configure main branch protection and required checks | P1 |
+| [#12](https://github.com/juandelaf1/DataScope/issues/12) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
+| [#14](https://github.com/juandelaf1/DataScope/issues/14) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
+| [#15](https://github.com/juandelaf1/DataScope/issues/15) | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
+| [#16](https://github.com/juandelaf1/DataScope/issues/16) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
+| [#17](https://github.com/juandelaf1/DataScope/issues/17) | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
+| [#18](https://github.com/juandelaf1/DataScope/issues/18) | P0.3 Ingestion, Source Governance & Privacy | Audit the optional `raspal` Python package | P0 |
+| [#19](https://github.com/juandelaf1/DataScope/issues/19) | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
+| [#20](https://github.com/juandelaf1/DataScope/issues/20) | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
+| [#21](https://github.com/juandelaf1/DataScope/issues/21) | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
+| [#22](https://github.com/juandelaf1/DataScope/issues/22) | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
+| [#23](https://github.com/juandelaf1/DataScope/issues/23) | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
+| [#24](https://github.com/juandelaf1/DataScope/issues/24) | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
+| [#25](https://github.com/juandelaf1/DataScope/issues/25) | P0.4 Salary Analytics | Geographic salary comparison when evidence permits | P2 |
+| [#26](https://github.com/juandelaf1/DataScope/issues/26) | P0.4 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
+| [#27](https://github.com/juandelaf1/DataScope/issues/27) | P0.5 DataScope Platform | Market Overview dashboard | P1 |
+| [#28](https://github.com/juandelaf1/DataScope/issues/28) | P0.5 DataScope Platform | Salary Explorer | P1 |
+| [#29](https://github.com/juandelaf1/DataScope/issues/29) | P0.5 DataScope Platform | Role Comparison | P2 |
+| [#30](https://github.com/juandelaf1/DataScope/issues/30) | P0.5 DataScope Platform | Geographic Intelligence when data permits | P2 |
+| [#31](https://github.com/juandelaf1/DataScope/issues/31) | P0.5 DataScope Platform | Data & Methodology interface | P1 |
 
 ## Rules
 - No task is complete by documentation alone; verify implementation and tests.

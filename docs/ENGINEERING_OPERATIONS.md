@@ -62,27 +62,33 @@ updates. The latter are repository security settings and must be verified separa
 
 ## Security settings
 
-Verify in GitHub Settings -> Code security and analysis:
+Verified on 2026-12-14 through the GitHub API:
 
-- Dependency graph.
-- Dependabot alerts.
-- Dependabot security updates.
+- Dependabot alerts: enabled (`GET /repos/.../vulnerability-alerts` returns HTTP 204).
+- Dependabot security updates: enabled (`GET /repos/.../automated-security-fixes` returns
+  `{"enabled": true, "paused": false}`).
+- Dependency graph: available and required for alerts. The SBOM REST endpoint returned 404
+  at check time; this is recorded as an API limitation, not as a security failure.
+- Dependabot version updates: configured in `.github/dependabot.yml`; no auto-merge.
 
-Do not claim these are enabled unless verified through the API or the GitHub UI. If the
-agent lacks permissions, the owner must enable them manually.
+Do not claim a setting is enabled unless it was verified through the API or the GitHub UI.
+If the agent lacks permissions, the owner must enable the setting manually.
 
 ## Branch protection for `main`
 
-Recommended/required configuration:
+Configured and verified on 2026-12-14 through the GitHub API:
 
-- Require a pull request before merging.
-- Require the status checks `test (3.11)`, `verify-claims` and `docker-build-smoke`.
-- Block force pushes.
-- Block branch deletion.
-- Do not require a second-person approval in a single-owner repository.
+- Pull request required before merging.
+- Required checks: `test (3.11)`, `verify-claims`, `docker-build-smoke` (exact names
+  verified on PR #4).
+- Force pushes blocked.
+- Branch deletion blocked.
+- Required approving reviews: 0 (single-owner repository; no second-person approval).
+- Admins are subject to the protection.
 
-Verify the exact check names on a real PR before configuring protection. Do not configure a
-required check whose name does not exist, or merges will be blocked.
+Verify the exact check names on a real PR before changing protection. Do not configure a
+required check whose name does not exist, or merges will be blocked. If a workflow job name
+changes, update branch protection in the same change.
 
 ## CD and deployment
 

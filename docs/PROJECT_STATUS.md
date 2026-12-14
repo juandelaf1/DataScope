@@ -50,10 +50,10 @@ dashboard/platform is a core part of the final product.
 - Published commits observed:
   - `32747dde2248018e6b63ec0497e69e7231913002`
   - `3af1d3360c43302b48b6359700e6f471d8c3a691`
-- Observed checks at last verification (before the check-name correction):
-  - `test (3.11) (3.11)` - pass
-  - `verify-claims` - pass
-  - `docker-build-smoke` - pass
+- Final checks after the check-name correction (PR #4, run `49184730656`):
+  - `test (3.11)` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49184730656/job/151305603983
+  - `verify-claims` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49184730582/job/151305603449
+  - `docker-build-smoke` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49184730656/job/151305603580
 
 ### What exists in PR #4 but not in `main`
 - `AGENTS.md` agent operating protocol.
@@ -87,13 +87,20 @@ Nothing in PR #4 should be treated as merged until the PR is merged into `main`.
 
 ## 6) GitHub Issues, labels and milestones
 
-- **Issues feature:** disabled at the start of this task (`has_issues=false`).
-  This document will be updated only after the setting is verified as enabled.
-- **Milestones:** to be created only when Issues is enabled.
-- **Backlog:** prepared in `ROADMAP.md` with objective, context, scope, acceptance
-  criteria, dependencies and priority. No issue numbers are invented while Issues is disabled.
-- **Owner action if the agent lacks permission:** enable Issues under
-  Settings -> General -> Features -> Issues.
+- **Issues feature:** enabled on 2026-12-14 and verified (`has_issues=true`).
+- **Labels:** project taxonomy created for `type:*`, `area:*` and `priority:P0`-`P3`.
+  Native GitHub labels remain available.
+- **Milestones:**
+  - `P0.3.0 - Engineering Operations`
+  - `P0.3 - Ingestion, Source Governance & Privacy`
+  - `P0.4 - Salary Analytics`
+  - `P0.5 - DataScope Platform`
+- **Backlog:** created in GitHub Issues. Links and priorities are maintained in
+  `ROADMAP.md`. `#9` (Dependabot security settings) and `#11` (branch protection) were
+  completed and closed with verification comments. `#12` (hosting/deployment decision)
+  remains open.
+- **Next functional work:** `#14` (connector and source-registry audit), followed by
+  `#15` (permission gate).
 
 ## 7) Known technical limitations and risks
 
@@ -123,13 +130,24 @@ Nothing in PR #4 should be treated as merged until the PR is merged into `main`.
 - RASPAL or any scraper does not determine the legality of a source; a documented
   per-operation authorization is required before any connection.
 
-## 9) CI status
+## 9) CI status and repository settings
 
 - Workflows on `main`: `CI` and `Verified Claims`.
 - Workflows in PR #4: `CI` (test, verified claims, coverage/JUnit artifacts, notebook
   parsing, Docker build smoke) and `Verified Claims`.
-- Latest verified PR #4 checks: pass (test, verified claims, Docker build smoke).
-- Latest `main` push checks: pass.
+- Stable required checks verified on PR #4: `test (3.11)`, `verify-claims`,
+  `docker-build-smoke`. All pass.
+- `main` branch protection verified:
+  - Pull request required before merging (0 required approvals, single-owner repository).
+  - Required checks: `test (3.11)`, `verify-claims`, `docker-build-smoke`.
+  - Force pushes and branch deletion blocked.
+  - Admins are subject to the protection.
+- Security settings verified:
+  - Dependabot alerts enabled.
+  - Dependabot security updates enabled.
+  - Dependency graph available (required for alerts); the SBOM endpoint returned 404 at
+    check time, so this is recorded as an API limitation, not as a security failure.
+  - Dependabot version updates configured in `.github/dependabot.yml`; no auto-merge.
 - Actions: https://github.com/juandelaf1/DataScope/actions
 
 ## 10) Upcoming milestones
@@ -146,10 +164,11 @@ Nothing in PR #4 should be treated as merged until the PR is merged into `main`.
 1. Review and merge PR #4 into `main` (manual owner decision; the agent must not merge it
    automatically).
 2. After merge, create a clean worktree from the new `origin/main` and start
-   **P0.3 Ingestion, Source Governance & Privacy** with the connector audit and the
-   source permission gate.
-3. Keep P0.4 Salary Analytics and P0.5 Platform blocked until the ingestion foundation is
-   authorized and tested.
+   **P0.3 Ingestion, Source Governance & Privacy** with issue `#14` (connector and
+   source-registry audit), followed by `#15` (permission gate).
+3. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
+4. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
+   the ingestion foundation is authorized and tested.
 
 ## 12) Reporting rules
 
