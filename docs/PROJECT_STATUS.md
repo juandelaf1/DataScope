@@ -162,6 +162,11 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   - Dependency graph available (required for alerts); the SBOM endpoint returned 404 at
     check time, so this is recorded as an API limitation, not as a security failure.
   - Dependabot version updates configured in `.github/dependabot.yml`; no auto-merge.
+- Open Dependabot alerts on `main` at this update: **97** (8 critical, 61 high, 27 moderate,
+  1 low). Most are `uv.lock` alerts for Pillow (56) and GitPython (33), with urllib3 (3),
+  anyio (2), starlette (2) and certifi (1). The open Dependabot PRs target these packages;
+  triage, rebase and validation are pending. This is pre-existing security debt, not
+  introduced by PR #4.
 - Actions: https://github.com/juandelaf1/DataScope/actions
 
 ## 10) Upcoming milestones
@@ -184,6 +189,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
    the ingestion foundation is authorized and tested.
 4. Update Dependabot PRs `#5`-`#13` (rebase) so they run the current required checks before
    any of them is merged.
+5. Triage the 97 open Dependabot alerts on `main` (8 critical, 61 high). Prioritize the
+   Pillow and GitPython upgrade PRs after rebasing and validating them.
 
 ## 12) Reporting rules
 
