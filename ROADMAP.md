@@ -13,8 +13,8 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 |---|---|---|---|
 | P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
-| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | PR #4 open; security settings and branch protection verified; hosting decision open |
-| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Planned; blocked until PR #4 is merged |
+| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` open |
+| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Unblocked; next functional phase |
 | P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
 | P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
 
@@ -36,14 +36,15 @@ It must not be presented as P0.3, P0.4 or P0.5.
 - Salary contract validator, reproducible Spain profiling and conservative historical
   evidence migration (local outputs only).
 
-### P0.3.0 - Engineering Operations (in review / settings verified)
+### P0.3.0 - Engineering Operations (merged)
 Goal: traceable, auditable and reproducible delivery workflow.
 - Agent startup and completion protocol.
 - Authoritative project status document.
 - CI reports (JUnit XML, coverage XML) and Docker build smoke validation without publishing.
 - Dependabot version updates, alerts and security updates verified.
 - Main branch protection with required checks verified.
-- Hosting and deployment decision still open.
+- Merged as PR #4 (merge commit `982a92f`).
+- Hosting and deployment decision still open (`#12`).
 
 ### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
