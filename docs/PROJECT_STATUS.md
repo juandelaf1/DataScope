@@ -46,7 +46,8 @@ dashboard/platform is a core part of the final product.
 - URL: https://github.com/juandelaf1/DataScope/pull/4
 - Base: `main`; head: `p0-3-0-github-engineering-operations`.
 - State: **open, not merged, mergeable (clean)**.
-- Current published head SHA: `8f305595cc1043a28932b0313e186ee2169d5fe5`.
+- Current head SHA: see PR #4 (it changes on every push). The last settings/backlog
+  verification commit was `d93a39f9dfc47e7e8ac843f4802ad0d089a45f3c`.
 - Published commits:
   - `32747dde2248018e6b63ec0497e69e7231913002`
   - `3af1d3360c43302b48b6359700e6f471d8c3a691`
@@ -54,10 +55,11 @@ dashboard/platform is a core part of the final product.
   - `947b1ad` - fix CI check name and harden Docker build context
   - `704e494` - align README with product identity and local-only Docker
   - `8f30559` - record verified GitHub settings and backlog
-- Final checks after the check-name correction (PR #4, run `49185451831`):
-  - `test (3.11)` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185451831/job/151307921179
-  - `verify-claims` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185451782/job/151307921016
-  - `docker-build-smoke` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185451831/job/151307921478
+  - `d93a39f` - update PR status with final head and checks
+- Last verified checks (run `49185748879` / `49185748840`):
+  - `test (3.11)` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185748879/job/151308873876
+  - `verify-claims` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185748840/job/151308873037
+  - `docker-build-smoke` - pass - https://github.com/juandelaf1/DataScope/actions/runs/49185748879/job/151308873409
 
 ### What exists in PR #4 but not in `main`
 - `AGENTS.md` agent operating protocol.
