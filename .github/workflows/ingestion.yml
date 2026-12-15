@@ -1,0 +1,47 @@
+name: Manual authorized ingestion
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Only a dry run is enabled in this repository."
+        required: true
+        default: dry-run
+        type: choice
+        options:
+          - dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-ingestion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    name: Permissions dry run
+    if: ${{ inputs.mode == 'dry-run' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Check data containment
+        run: uv run python scripts/check_data_containment.py
+
+      - name: Run permission gate dry run
+        run: uv run python scripts/run_ingestion.py --dry-run
