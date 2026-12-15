@@ -7,6 +7,8 @@ COPY README.md .
 RUN pip install --no-cache-dir .
 
 COPY dashboard/ dashboard/
+# Governance code is small, data-free and needed by the dashboard guard.
+COPY scripts/governance/ scripts/governance/
 # Data inclusion is an explicit allowlist. Only data whose source-registry
 # status is approved for reuse is copied into the image:
 # - data/eurostat/ (eu_eurostat: approved_for_aggregated_context)

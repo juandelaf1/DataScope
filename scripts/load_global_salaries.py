@@ -22,6 +22,9 @@ sys.path.insert(0, str(BASE_DIR / 'scripts'))
 sys.path.insert(0, str(BASE_DIR / 'scripts' / 'pipeline'))
 from pipeline.config import ROLE_CATEGORIES, REGIONS
 from normalize_titles import normalize_title
+from governance.permissions import Permission, PermissionGate
+
+GATE = PermissionGate()
 
 
 def extract_country(location: str) -> str:
@@ -51,12 +54,15 @@ def extract_country(location: str) -> str:
 
 def load_linkedin_unified() -> pd.DataFrame:
     """Load already-normalized LinkedIn data."""
+    GATE.require('global_kaggle_linkedin_jobs', Permission.ACCESS)
+    GATE.require('global_kaggle_linkedin_jobs', Permission.PROCESSING)
     path = DATA_DIR / 'linkedin_data_normalized.csv'
     if not path.exists():
         print('  [Global] LinkedIn normalized not found, running normalization...')
         from normalize_titles import apply_normalization
         raw = pd.read_csv(DATA_DIR / 'linkedin_data_roles_procesed.csv')
         df = apply_normalization(raw)
+        GATE.require('global_kaggle_linkedin_jobs', Permission.STORAGE)
         df.to_csv(path, index=False, encoding='utf-8-sig')
     else:
         df = pd.read_csv(path)
@@ -86,6 +92,8 @@ def load_linkedin_unified() -> pd.DataFrame:
 
 def load_kaggle_ds_unified() -> pd.DataFrame:
     """Load Kaggle DS Salaries dataset via kagglehub or local cache."""
+    GATE.require('global_kaggle_ds_salaries', Permission.ACCESS)
+    GATE.require('global_kaggle_ds_salaries', Permission.PROCESSING)
     cache = DATA_DIR / 'global' / 'kaggle_ds_salaries.csv'
     if cache.exists():
         df = pd.read_csv(cache)
@@ -93,6 +101,7 @@ def load_kaggle_ds_unified() -> pd.DataFrame:
         return df
 
     try:
+        GATE.require('global_kaggle_ds_salaries', Permission.COLLECTION)
         import kagglehub
         path = kagglehub.dataset_download('ruchi798/data-science-job-salaries')
         raw = pd.read_csv(f'{path}/ds_salaries.csv')
@@ -141,6 +150,7 @@ def load_kaggle_ds_unified() -> pd.DataFrame:
     }
     df['country_name'] = df['country'].map(country_names).fillna(df['country'])
 
+    GATE.require('global_kaggle_ds_salaries', Permission.STORAGE)
     df.to_csv(cache, index=False, encoding='utf-8-sig')
     print(f'  [Global] Kaggle DS: {len(df)} records')
     return df
@@ -148,6 +158,8 @@ def load_kaggle_ds_unified() -> pd.DataFrame:
 
 def load_spain_unified() -> pd.DataFrame:
     """Load Spain 2026 data from multi-source loader."""
+    GATE.require('es_manfred_guide', Permission.ACCESS)
+    GATE.require('es_manfred_guide', Permission.PROCESSING)
     from load_spain_2026 import build_spain_2026_dataset
     df = build_spain_2026_dataset(n_per_role=200)
     if not df.empty:
@@ -161,6 +173,7 @@ def load_eurostat_context() -> pd.DataFrame:
     ppp_path = eurostat_dir / 'ppp_rates.csv'
 
     if ppp_path.exists():
+        GATE.require('eu_eurostat', Permission.ACCESS)
         df = pd.read_csv(ppp_path)
         print(f'  [Global] Eurostat: {len(df)} PPP rates loaded')
         return df
@@ -210,6 +223,7 @@ def build_global_dataset() -> pd.DataFrame:
         global_df = merge_eurostat_context(global_df, eurostat)
 
     out_path = OUTPUT_DIR / 'global_salaries_unified.csv'
+    GATE.require('global_kaggle_linkedin_jobs', Permission.STORAGE)
     global_df.to_csv(out_path, index=False, encoding='utf-8-sig')
     print(f'\nSaved: {out_path} ({len(global_df)} records)')
     return global_df

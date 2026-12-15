@@ -64,6 +64,13 @@ before verifying the implementation and the tests.
   (Eurostat) plus the registry itself may enter the image. Restricted/unapproved raw and
   derived CSVs (LinkedIn, Kaggle DS, unified, analytics derivatives) must stay out of the
   image and out of publication.
+- All source operations go through `scripts/governance`: unknown sources are denied by
+  default, permissions are independent per operation, and legacy dataset paths are guarded.
+  Do not bypass the gate in loaders, notebooks, scripts, dashboard code or exports.
+- Restricted/unapproved datasets and their derivatives are removed from the current tree
+  and listed in `scripts/check_data_containment.py`; keep them out and keep the CI check
+  green. Removing current files does not remove Git history; history rewriting requires
+  explicit owner approval.
 - Do not add manual test-count or dataset-size KPIs to `README.md`.
 - Use `uv` for Python commands (`uv sync`, `uv run ...`).
 - If GitHub repository settings cannot be changed, document the limitation and the exact
@@ -75,6 +82,7 @@ Run, at minimum:
 
 - `uv sync`
 - `uv run --with ruff ruff check scripts/ dashboard/ tests/`
+- `uv run python scripts/check_data_containment.py`
 - `uv run python scripts/reporting/build_verified_claims.py --check`
 - `uv run python -m pytest tests/ -q`
 - Notebook parsing check (same command as CI).

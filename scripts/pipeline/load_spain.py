@@ -4,8 +4,11 @@ import numpy as np
 from pathlib import Path
 import re
 
+from governance.permissions import Permission, PermissionGate
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 ESP_DIR = BASE_DIR / 'data' / 'espana'
+GATE = PermissionGate()
 
 
 def load_spain() -> pd.DataFrame:
@@ -13,6 +16,8 @@ def load_spain() -> pd.DataFrame:
     scraped_path = ESP_DIR / 'spain_tech_salaries_scraped.csv'
     dfs = []
     if scraped_path.exists():
+        GATE.require('es_infojobs', Permission.ACCESS)
+        GATE.require('es_infojobs', Permission.PROCESSING)
         df_s = pd.read_csv(scraped_path, encoding='utf-8-sig')
         for _, row in df_s.iterrows():
             r = _parse_spain_row(row)
@@ -23,6 +28,8 @@ def load_spain() -> pd.DataFrame:
     # 2. Glassdoor individual
     gd_path = ESP_DIR / 'glassdoor_salaries_2026.csv'
     if gd_path.exists():
+        GATE.require('es_glassdoor', Permission.ACCESS)
+        GATE.require('es_glassdoor', Permission.PROCESSING)
         df_g = pd.read_csv(gd_path, encoding='utf-8-sig')
         for _, row in df_g.iterrows():
             r = _parse_spain_row(row)
@@ -33,6 +40,8 @@ def load_spain() -> pd.DataFrame:
     # 3. Job offers with salary info
     ofertas_path = ESP_DIR / 'ofertas_tech_spain.csv'
     if ofertas_path.exists():
+        GATE.require('global_job_feeds', Permission.ACCESS)
+        GATE.require('global_job_feeds', Permission.PROCESSING)
         df_o = pd.read_csv(ofertas_path, encoding='utf-8-sig')
         for _, row in df_o.iterrows():
             sal_str = str(row.get('salario', '') or '')
@@ -64,6 +73,8 @@ def load_spain() -> pd.DataFrame:
     # 4. INE sector J (oficial)
     ine_path = ESP_DIR / 'ine_tech_salaries_clean.csv'
     if ine_path.exists():
+        GATE.require('es_ine', Permission.ACCESS)
+        GATE.require('es_ine', Permission.PROCESSING)
         df_i = pd.read_csv(ine_path, encoding='utf-8-sig')
         for _, row in df_i.iterrows():
             sal_str = str(row.get('rango_salarial', '') or '')

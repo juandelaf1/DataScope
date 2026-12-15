@@ -4,11 +4,16 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+from governance.permissions import Permission, PermissionGate
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+GATE = PermissionGate()
 DATA_DIR = BASE_DIR / 'data'
 
 
 def load_linkedin() -> pd.DataFrame:
+    GATE.require('global_kaggle_linkedin_jobs', Permission.ACCESS)
+    GATE.require('global_kaggle_linkedin_jobs', Permission.PROCESSING)
     path = DATA_DIR / 'linkedin_data_roles_procesed.csv'
     if not path.exists():
         print('  [LinkedIn] CSV no encontrado, intentando kagglehub...')
@@ -59,6 +64,7 @@ def load_linkedin() -> pd.DataFrame:
 
 
 def _load_from_kaggle() -> pd.DataFrame:
+    GATE.require('global_kaggle_linkedin_jobs', Permission.COLLECTION)
     try:
         import kagglehub
         path = kagglehub.dataset_download('arshkon/linkedin-job-postings')
@@ -106,6 +112,7 @@ def _load_from_kaggle() -> pd.DataFrame:
         })
 
     df_out = pd.DataFrame(rows)
+    GATE.require('global_kaggle_linkedin_jobs', Permission.STORAGE)
     df_out.to_csv(DATA_DIR / 'linkedin_data_roles_procesed.csv', index=False)
     print(f'  [LinkedIn] {len(df_out)} registros desde Kaggle (guardados localmente)')
     return df_out

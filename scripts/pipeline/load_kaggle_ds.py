@@ -3,12 +3,18 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
+from governance.permissions import Permission, PermissionGate
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / 'data'
+GATE = PermissionGate()
 
 
 def load_kaggle_ds() -> pd.DataFrame:
+    GATE.require('global_kaggle_ds_salaries', Permission.ACCESS)
+    GATE.require('global_kaggle_ds_salaries', Permission.PROCESSING)
     try:
+        GATE.require('global_kaggle_ds_salaries', Permission.COLLECTION)
         import kagglehub
     except ImportError:
         print('  [Kaggle DS] kagglehub no instalado')
