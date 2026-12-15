@@ -94,7 +94,7 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | Agent auditability / project status | Implemented / Validated | `AGENTS.md`, `docs/PROJECT_STATUS.md` and `docs/ENGINEERING_OPERATIONS.md` are in `main`. |
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
-| P0.3 Ingestion, Source Governance & Privacy | **Planned / unblocked** | Next functional phase; start with `#14` and `#15`. |
+| P0.3 Ingestion, Source Governance & Privacy | **In progress** | Issue #14 audit documented in `docs/ingestion/INGESTION_AUDIT.md`; no source authorized. Next: #15 permission gate. |
 | P0.4 Salary Analytics | Planned | Not started. |
 | P0.5 DataScope Platform | Planned | Not started. |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
@@ -113,8 +113,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   `ROADMAP.md`. `#9` (Dependabot security settings) and `#11` (branch protection) were
   completed and closed with verification comments. `#12` (hosting/deployment decision)
   remains open.
-- **Next functional work:** `#14` (connector and source-registry audit), followed by
-  `#15` (permission gate).
+- **Next functional work:** `#14` audit is documented in
+  `docs/ingestion/INGESTION_AUDIT.md` (no source authorized). Next: `#15` (permission gate).
 
 ## 7) Known technical limitations and risks
 
@@ -194,16 +194,16 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 - **P0.3.0 Engineering Operations** - merged as PR #4 (`982a92f`). Repository security
   settings and branch protection are verified. The hosting/deployment decision remains open
   as `#12`.
-- **P0.3 Ingestion, Source Governance & Privacy** - unblocked. Start with the
-  connector/source-registry audit (`#14`) and the permission gate (`#15`).
+- **P0.3 Ingestion, Source Governance & Privacy** - in progress. The existing ingestion
+  surface is audited in `docs/ingestion/INGESTION_AUDIT.md` (issue `#14`); no source is
+  authorized. Next: permission gate (`#15`).
 - **P0.4 Salary Analytics** - after the ingestion foundation is governed.
 - **P0.5 DataScope Platform** - after defensible analytics exist.
 
 ## 11) Next recommended task
 
-1. Create a clean worktree from the new `origin/main` (`982a92f`) and start
-   **P0.3 Ingestion, Source Governance & Privacy** with issue `#14` (connector and
-   source-registry audit), followed by `#15` (permission gate).
+1. Implement the fail-closed source permission gate (`#15`) using the #14 audit and the
+   operation-level model in `docs/ingestion/INGESTION_AUDIT.md`.
 2. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
 3. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
    the ingestion foundation is authorized and tested.

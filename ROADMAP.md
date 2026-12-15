@@ -53,7 +53,8 @@ Goal: traceable, auditable and reproducible delivery workflow.
 
 ### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
-- Audit existing connectors, loaders and source registry.
+- Existing connectors, scripts and source registry audited (issue #14;
+  `docs/ingestion/INGESTION_AUDIT.md`).
 - Per-operation permission gate before any network request or persistence.
 - Connector interface for official APIs and authorized downloads.
 - Separate audit of the local `RASPAL_SCRAPER` project and the `raspal` Python package.
