@@ -26,10 +26,12 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `ed520ad770432b8942704326cd0ac36622d7749c`
-  (merge of PR #34: `p0-3-0-lockfile-refresh` - refresh `uv.lock`, remove the unaudited
-  scraping extra). PR #32 (`p0-3-0-post-merge-status`) merged before it
-  (`1221bb5`, merge of PR #4 is `982a92f`).
+- Verified `origin/main` HEAD at this update: `644d3d8d4e4386b4dfe4fb2470d396ca52157f8a`
+  (merge of PR #5: Pillow 13.0.0). Before it: PR #34 (`ed520ad`, lockfile refresh and
+  scraping-extra removal), PR #32 (post-merge status), and the individual Dependabot
+  merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18), #13 (anyio 4.14.2), #10 (GitPython
+  3.2.1), #35 (P0.3.0 ops hardening: monthly Dependabot + Docker data allowlist) and #6
+  (starlette 1.3.1). Merge of PR #4 is `982a92f`.
 - `main` includes all PR #4 commits. The PR was merged on 2026-12-14T00:38:53Z.
 
 ## 3) Completed phases (merged in `main`)
@@ -133,13 +135,14 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   state; any future settings change must be re-verified, not assumed.
 - Dependabot PRs `#5` (Pillow 13.0.0), `#6` (starlette 1.3.1), `#7` (urllib3 2.8.0), `#8`
   (certifi 2026.10.18), `#10` (GitPython 3.2.1) and `#13` (anyio 4.14.2) were recreated on
-  current `main` (`ed520ad`) with minimal, target-only `uv.lock` changes after audit
+  then-current `main` (`ed520ad`) with minimal, target-only `uv.lock` changes after audit
   found non-minimal generated locks (header revision/resolution-marker churn on all of
   them; PR #5 additionally hid an unrelated Streamlit 1.58.0 -> 1.68.0 bump and dropped
-  Streamlit dependencies). Each recreated lock passes `uv lock --check`. They must not be
-  merged until the required checks pass on the recreated heads; PR #5 (Pillow major) and
-  #6 (starlette, a Streamlit dependency) require extra review of parent-dependency
-  compatibility.
+  Streamlit dependencies). Each recreated lock passed `uv lock --check`; all required
+  checks passed on the recreated heads, and all six PRs were merged individually
+  (final `uv.lock`: pillow 13.0.0, starlette 1.3.1, urllib3 2.8.0, certifi 2026.10.18,
+  gitpython 3.2.1, anyio 4.14.2; streamlit remains 1.58.0). Starlette compatibility was
+  verified against its actual parent in the lock (Streamlit), with CI `uv sync` passing.
 
 ## 8) Data and legal restrictions
 
@@ -180,10 +183,10 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   repository); any other setting must be re-verified before being claimed.
 - Open Dependabot alerts on `main` at this update: **97** (8 critical, 61 high, 27 moderate,
   1 low). Most are `uv.lock` alerts for Pillow (56) and GitPython (33), with urllib3 (3),
-  anyio (2), starlette (2) and certifi (1). The open Dependabot PRs `#5`-`#13` target these
-  packages and were recreated with minimal target-only locks on current `main`; merge only
-  after required checks pass on the recreated heads. This is pre-existing security debt,
-  not introduced by PR #4.
+  anyio (2), starlette (2) and certifi (1) at the pre-merge count. Dependabot PRs `#5`-`#13`
+  targeting these packages have now been merged individually; re-count alerts on `main`
+  after the dependency-graph update before claiming a residual/alert count. This is
+  pre-existing security debt, not introduced by PR #4.
 - Actions: https://github.com/juandelaf1/DataScope/actions
 
 ## 10) Upcoming milestones
@@ -204,10 +207,9 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 2. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
 3. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
    the ingestion foundation is authorized and tested.
-4. Merge the recreated Dependabot PRs `#5`-`#13` **individually**, only after the required
-   checks (`test (3.11)`, `verify-claims`, `docker-build-smoke`) pass on each recreated
-   head and its target-only `uv.lock` diff is re-reviewed. PR #33 (P0.3 audit) stays open
-   and must not be merged as part of this operations work.
+4. ~~Merge the recreated Dependabot PRs `#5`-`#13` individually~~ **Done:** all six merged
+   after required checks passed on the recreated heads. PR #33 (P0.3 audit) stays open and
+   must not be merged as part of this operations work.
 5. Triage the 97 open Dependabot alerts on `main` (8 critical, 61 high). Prioritize the
    Pillow and GitPython upgrade PRs after validating them.
 
