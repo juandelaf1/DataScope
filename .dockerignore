@@ -22,7 +22,8 @@ kaggle_kernel/
 dbt/
 queries/
 tests/
-scripts/
+# scripts/ is included in the build context only so the Dockerfile can copy the
+# data-free governance package. The Dockerfile copies no other scripts.
 docs/
 ROADMAP.md
 CHANGELOG.md

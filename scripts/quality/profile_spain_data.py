@@ -28,7 +28,11 @@ def sha256(path: Path) -> str:
 
 def profile_df(df: pd.DataFrame, source_path: Path) -> dict:
     report: dict = {}
-    report["dataset"] = str(source_path.relative_to(ROOT)).replace("\\", "/")
+    try:
+        dataset_name = str(source_path.relative_to(ROOT))
+    except ValueError:
+        dataset_name = str(source_path)
+    report["dataset"] = dataset_name.replace("\\", "/")
     report["sha256"] = sha256(source_path)
     report["rows"] = int(len(df))
     report["columns"] = list(df.columns)

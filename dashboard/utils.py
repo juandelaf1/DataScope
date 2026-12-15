@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -5,52 +6,55 @@ import streamlit as st
 
 BASE = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE / 'data'
+sys.path.insert(0, str(BASE / 'scripts'))
+
+from governance.legacy import require_read  # noqa: E402
+from governance.permissions import PermissionDenied  # noqa: E402
+
+
+def _read_guarded(path: Path) -> pd.DataFrame:
+    """Read only data explicitly authorized by the source registry."""
+    if not path.exists():
+        return pd.DataFrame()
+    try:
+        require_read(path)
+    except PermissionDenied:
+        return pd.DataFrame()
+    return pd.read_csv(path)
 
 
 @st.cache_data
 def load_global():
-    path = DATA_DIR / 'global' / 'global_salaries_unified.csv'
-    if path.exists():
-        df = pd.read_csv(path)
+    df = _read_guarded(DATA_DIR / 'global' / 'global_salaries_unified.csv')
+    if not df.empty:
         df['salary_usd'] = pd.to_numeric(df['salary_usd'], errors='coerce')
-        return df
-    return pd.DataFrame()
+    return df
 
 
 @st.cache_data
 def load_spain():
-    path = DATA_DIR / 'espana' / 'spain_salaries_2026_unified.csv'
-    if path.exists():
-        df = pd.read_csv(path)
+    df = _read_guarded(DATA_DIR / 'espana' / 'spain_salaries_2026_unified.csv')
+    if not df.empty:
         df['salary_eur'] = pd.to_numeric(df['salary_eur'], errors='coerce')
-        return df
-    return pd.DataFrame()
+    return df
 
 
 @st.cache_data
 def load_linkedin():
-    path = DATA_DIR / 'linkedin_data_normalized.csv'
-    if path.exists():
-        df = pd.read_csv(path)
+    df = _read_guarded(DATA_DIR / 'linkedin_data_normalized.csv')
+    if not df.empty:
         df['normalized_salary'] = pd.to_numeric(df['normalized_salary'], errors='coerce')
-        return df
-    return pd.DataFrame()
+    return df
 
 
 @st.cache_data
 def load_ppp():
-    path = DATA_DIR / 'eurostat' / 'ppp_rates.csv'
-    if path.exists():
-        return pd.read_csv(path)
-    return pd.DataFrame()
+    return _read_guarded(DATA_DIR / 'eurostat' / 'ppp_rates.csv')
 
 
 @st.cache_data
 def load_analytics(name):
-    path = DATA_DIR / 'analytics' / name
-    if path.exists():
-        return pd.read_csv(path)
-    return pd.DataFrame()
+    return _read_guarded(DATA_DIR / 'analytics' / name)
 
 
 def get_global_filters(df):

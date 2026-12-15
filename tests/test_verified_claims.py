@@ -26,7 +26,9 @@ def test_verified_claims_outputs_have_rules_and_inputs():
     assert 'official ppp' in pub['note'].lower()
     assert 'redistribution permission' in pub['note'].lower()
     paths = [i['path'] for i in data['public_inputs']]
-    assert 'kaggle_release/analytics/01_median_salary_by_role.csv' in paths
+    assert 'kaggle_release/eurostat/ppp_rates.csv' in paths
+    assert not any('kaggle_release/analytics/' in path for path in paths)
+    assert data['internal_inputs'] == []
 
 
 def test_verified_claims_markdown_uses_proxy_terminology():

@@ -15,6 +15,8 @@ import sys
 import time
 from pathlib import Path
 
+from governance.legacy import require_read, require_write
+
 BASE = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE / 'data'
 ANALYTICS_DIR = DATA_DIR / 'analytics'
@@ -34,12 +36,14 @@ def ensure_salaries_view(con: duckdb.DuckDBPyConnection, rebuild: bool = False):
         build_global_dataset()
 
     if SALARIES_SRC.exists():
+        require_read(SALARIES_SRC)
         con.execute(f"CREATE TABLE salaries AS SELECT * FROM read_csv('{SALARIES_SRC}', auto_detect=true)")
         count = con.execute("SELECT COUNT(*) FROM salaries").fetchone()[0]
         print(f'  Table salaries: {count} rows from global dataset')
         return
 
     if FALLBACK_SRC.exists():
+        require_read(FALLBACK_SRC)
         con.execute(f"CREATE TABLE salaries AS SELECT *, NULL AS salary_ppp_usd, NULL AS country_name FROM read_csv('{FALLBACK_SRC}', auto_detect=true)")
         count = con.execute("SELECT COUNT(*) FROM salaries").fetchone()[0]
         print(f'  Table salaries: {count} rows from LinkedIn fallback')
@@ -77,6 +81,7 @@ def run_query(con: duckdb.DuckDBPyConnection, sql: str, label: str) -> pd.DataFr
 def save_results(df: pd.DataFrame, name: str):
     """Save results as CSV and Markdown table."""
     csv_path = ANALYTICS_DIR / f'{name}.csv'
+    require_write(csv_path)
     df.to_csv(csv_path, index=False, encoding='utf-8-sig')
     print(f'  Saved: {csv_path}')
 

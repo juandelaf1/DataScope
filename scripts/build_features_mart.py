@@ -1,7 +1,9 @@
 ﻿import pandas as pd
 import numpy as np
 import pathlib
+from governance.legacy import require_read, require_write
 base=pathlib.Path('.')
+require_read('data/global/global_salaries_unified.csv')
 df=pd.read_csv('data/global/global_salaries_unified.csv')
 # basic cleaning
 df['salary_usd']=pd.to_numeric(df['salary_usd'], errors='coerce')
@@ -52,6 +54,7 @@ mart['outlier_rate']=(mart['outlier_rate']*100).round(2)
 for c in ['median_salary_usd','p25_usd','p75_usd','median_ppp_usd','avg_ppp_uplift_pct','avg_salary_index']:
     mart[c]=mart[c].round(2)
 out=base/'data/analytics/06_features_mart.csv'
+require_write(out)
 mart.to_csv(out,index=False,encoding='utf-8-sig')
 print('rows',len(mart),'cols',len(mart.columns))
 print(mart.head().to_string())

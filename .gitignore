@@ -5,6 +5,8 @@ __pycache__/
 Thumbs.db
 .venv/
 .pytest_cache/
+.ruff_cache/
+*.egg-info/
 data/espana/_debug_*.html
 *.px
 *.pyc
@@ -16,3 +18,13 @@ raspal_cache.sqlite
 # Local/restricted migration outputs (P0.2.1)
 .local/
 
+# P0.3 data containment: never re-add restricted or unapproved raw/derived data.
+data/linkedin_data_roles_procesed.csv
+data/linkedin_data_normalized.csv
+data/global/kaggle_ds_salaries.csv
+data/global/global_salaries_unified.csv
+data/global_salaries_unified.csv
+data/espana/spain_salaries_2026_unified.csv
+data/spain_salaries_2026_unified.csv
+data/analytics/
+kaggle_release/analytics/

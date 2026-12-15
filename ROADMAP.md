@@ -14,7 +14,7 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 | P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
 | P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` open |
-| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Unblocked; next functional phase |
+| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | In progress: #14 merged; gate + containment in open PR |
 | P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
 | P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
 
@@ -51,16 +51,21 @@ Goal: traceable, auditable and reproducible delivery workflow.
   allowlist. Open Dependabot PRs are recreated with minimal target-only locks and merged
   individually after required checks pass.
 
-### P0.3 - Ingestion, Source Governance & Privacy (next functional phase)
+### P0.3 - Ingestion, Source Governance & Privacy (in progress)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
-- Existing connectors, scripts and source registry audited (issue #14;
+- Existing connectors, scripts and source registry audited (`#14`, merged in PR #33;
   `docs/ingestion/INGESTION_AUDIT.md`).
-- Per-operation permission gate before any network request or persistence.
-- Connector interface for official APIs and authorized downloads.
-- Separate audit of the local `RASPAL_SCRAPER` project and the `raspal` Python package.
-- Field minimization, PII sanitization and aggregate anonymization controls.
-- Ingestion lineage, sanitized logging, contract validation and quarantine rules.
-- Manual, permission-gated ingestion automation only.
+- Per-operation permission gate before any network request or persistence (`#15`,
+  implemented in the open `p0-3-completion` PR with legacy path guards and tests).
+- Current-tree containment of restricted/unapproved datasets and derivatives (in the
+  same open PR; history rewrite remains owner-approved work).
+- Connector interface for official APIs and authorized downloads (`#16`, pending).
+- Separate audit of the local `RASPAL_SCRAPER` project and the `raspal` Python package
+  (`#17`, `#18`, pending).
+- Field minimization, PII sanitization and aggregate anonymization controls (`#19`, pending).
+- Ingestion lineage, sanitized logging, contract validation and quarantine rules (`#20`,
+  pending).
+- Manual, permission-gated ingestion automation only (`#21`, pending).
 
 ### P0.4 - Salary Analytics (planned)
 Goal: defensible salary analytics from eligible evidence only.
@@ -90,7 +95,7 @@ dependencies, priority and milestone.
 | [#9](https://github.com/juandelaf1/DataScope/issues/9) (closed) | P0.3.0 Engineering Operations | Verify Dependabot alerts and security updates | P1 |
 | [#11](https://github.com/juandelaf1/DataScope/issues/11) (closed) | P0.3.0 Engineering Operations | Configure main branch protection and required checks | P1 |
 | [#12](https://github.com/juandelaf1/DataScope/issues/12) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
-| [#14](https://github.com/juandelaf1/DataScope/issues/14) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
+| [#14](https://github.com/juandelaf1/DataScope/issues/14) (closed) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
 | [#15](https://github.com/juandelaf1/DataScope/issues/15) | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
 | [#16](https://github.com/juandelaf1/DataScope/issues/16) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
 | [#17](https://github.com/juandelaf1/DataScope/issues/17) | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
