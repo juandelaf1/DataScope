@@ -1,6 +1,6 @@
 {
-  "title": "DataScope - Multi-Source Salary Analytics (Aggregated)",
-  "subtitle": "Aggregated salary analytics (Spain + global) with Eurostat PPP context",
+  "title": "DataScope - Eurostat Purchasing-Power Proxy Context (salary release withdrawn)",
+  "subtitle": "Containment package: salary analytics exports withdrawn pending source-rights review",
   "id": "juandelaf/datascope-salary-analytics",
   "licenses": [
     {
@@ -8,13 +8,10 @@
     }
   ],
   "keywords": [
-    "salary",
-    "data-science",
-    "analytics",
     "eurostat",
-    "ppp",
-    "spain",
-    "aggregated"
+    "purchasing-power-proxy",
+    "containment",
+    "data-governance"
   ],
   "resources": []
 }

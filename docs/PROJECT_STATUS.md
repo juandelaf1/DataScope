@@ -4,7 +4,7 @@
 > Keep this document factual: distinguish implemented, tested, validated, planned,
 > blocked and owner-action-required capabilities.
 
-Last updated: 2026-12-14 (UTC).
+Last updated: 2026-12-15 (UTC).
 
 ## 1) Product purpose and boundaries
 
@@ -26,13 +26,16 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `644d3d8d4e4386b4dfe4fb2470d396ca52157f8a`
-  (merge of PR #5: Pillow 13.0.0). Before it: PR #34 (`ed520ad`, lockfile refresh and
-  scraping-extra removal), PR #32 (post-merge status), and the individual Dependabot
-  merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18), #13 (anyio 4.14.2), #10 (GitPython
-  3.2.1), #35 (P0.3.0 ops hardening: monthly Dependabot + Docker data allowlist) and #6
+- Verified `origin/main` HEAD at this update: `a6815810bb2066707090988e054df0a1bedbb237`
+  (merge of PR #33: refreshed ingestion/source-registry audit; closes issue #14).
+- Previous mainline: PR #36 (`ef3ad2e`, post-merge status), PR #5 (`644d3d8`, Pillow
+  13.0.0), PR #34 (`ed520ad`, lockfile refresh and scraping-extra removal), PR #32,
+  and the individual Dependabot merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18),
+  #13 (anyio 4.14.2), #10 (GitPython 3.2.1), #35 (P0.3.0 ops hardening) and #6
   (starlette 1.3.1). Merge of PR #4 is `982a92f`.
 - `main` includes all PR #4 commits. The PR was merged on 2026-12-14T00:38:53Z.
+- P0.3 governance foundation (containment + permission gate) is implemented in the
+  `p0-3-completion` branch and is **not yet merged** at this update.
 
 ## 3) Completed phases (merged in `main`)
 
@@ -94,7 +97,7 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | Agent auditability / project status | Implemented / Validated | `AGENTS.md`, `docs/PROJECT_STATUS.md` and `docs/ENGINEERING_OPERATIONS.md` are in `main`. |
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
-| P0.3 Ingestion, Source Governance & Privacy | **In progress** | Issue #14 audit documented in `docs/ingestion/INGESTION_AUDIT.md`; no source authorized. Next: #15 permission gate. |
+| P0.3 Ingestion, Source Governance & Privacy | **In progress** | `#14` audit merged in PR #33 (`docs/ingestion/INGESTION_AUDIT.md`). Per-operation gate, legacy path guards, registry permissions and current-tree containment are implemented in `p0-3-completion` (PR pending). Connector interface, privacy, lineage and automation remain. |
 | P0.4 Salary Analytics | Planned | Not started. |
 | P0.5 DataScope Platform | Planned | Not started. |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
@@ -113,8 +116,9 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   `ROADMAP.md`. `#9` (Dependabot security settings) and `#11` (branch protection) were
   completed and closed with verification comments. `#12` (hosting/deployment decision)
   remains open.
-- **Next functional work:** `#14` audit is documented in
-  `docs/ingestion/INGESTION_AUDIT.md` (no source authorized). Next: `#15` (permission gate).
+- **Next functional work:** `#14` audit is merged (`docs/ingestion/INGESTION_AUDIT.md`).
+  `#15` (permission gate) is implemented in the open `p0-3-completion` PR; `#16`, `#19`,
+  `#20` and `#21` remain.
 
 ## 7) Known technical limitations and risks
 
@@ -124,13 +128,16 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   not confirmed duplicates and were not deleted.
 - Gross/net, original currency/period and source record IDs are not fully recoverable for
   some historical rows.
-- **Restricted-data risk:** the public repository still tracks raw/derived LinkedIn CSV
-  files under `data/`, but the Dockerfile now uses an explicit allowlist (Eurostat +
-  source registry only) and `.dockerignore` excludes the restricted CSVs, so they are no
-  longer copied into the image. Do not publish the image until the hosting/rights review
-  (#12) is complete. Legal/rights review is required before any further redistribution.
-- The Docker build context includes only approved data; no image is published. Dashboard
-  pages that depend on excluded restricted/unapproved data show no data in the image.
+- **Current-tree containment:** the restricted LinkedIn-derived CSVs, review-required
+  Kaggle DS cache, mixed unified datasets, analytics exports and the withdrawn Kaggle
+  release aggregates were removed from the current tree in the open `p0-3-completion`
+  PR. `scripts/check_data_containment.py` runs in CI and `.gitignore` blocks re-addition.
+- **Historical exposure remains:** the removed files are still reachable in Git history,
+  existing clones, forks and caches. History rewriting requires explicit owner approval;
+  see `docs/ingestion/DATA_CONTAINMENT.md`. Do not claim the exposure is resolved.
+- The Dockerfile uses an explicit allowlist (Eurostat + source registry only) and copies
+  only the data-free governance package. Do not publish the image until the hosting/rights
+  review (#12) is complete. Dashboard pages that depend on excluded data show no data.
 - Branch protection, Dependabot alerts and security updates are verified for the current
   state; any future settings change must be re-verified, not assumed.
 - Dependabot PRs `#5` (Pillow 13.0.0), `#6` (starlette 1.3.1), `#7` (urllib3 2.8.0), `#8`
@@ -194,24 +201,26 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 - **P0.3.0 Engineering Operations** - merged as PR #4 (`982a92f`). Repository security
   settings and branch protection are verified. The hosting/deployment decision remains open
   as `#12`.
-- **P0.3 Ingestion, Source Governance & Privacy** - in progress. The existing ingestion
-  surface is audited in `docs/ingestion/INGESTION_AUDIT.md` (issue `#14`); no source is
-  authorized. Next: permission gate (`#15`).
+- **P0.3 Ingestion, Source Governance & Privacy** - in progress. `#14` is closed by
+  PR #33 (`docs/ingestion/INGESTION_AUDIT.md`); the permission gate and current-tree
+  containment are in the open `p0-3-completion` PR. Connector interface, privacy,
+  lineage and automation remain.
 - **P0.4 Salary Analytics** - after the ingestion foundation is governed.
 - **P0.5 DataScope Platform** - after defensible analytics exist.
 
 ## 11) Next recommended task
 
-1. Implement the fail-closed source permission gate (`#15`) using the #14 audit and the
-   operation-level model in `docs/ingestion/INGESTION_AUDIT.md`.
-2. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
-3. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
+1. Merge the `p0-3-completion` PR after required checks pass, then close `#15`.
+2. Implement `#16` (connector interface), `#19` (privacy/aggregate protection),
+   `#20` (lineage/validation) and `#21` (manual permission-gated automation) in
+   separate, reviewable PRs.
+3. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
+4. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
    the ingestion foundation is authorized and tested.
-4. ~~Merge the recreated Dependabot PRs `#5`-`#13` individually~~ **Done:** all six merged
-   after required checks passed on the recreated heads. PR #33 (P0.3 audit) stays open and
-   must not be merged as part of this operations work.
-5. Triage the 97 open Dependabot alerts on `main` (8 critical, 61 high). Prioritize the
-   Pillow and GitPython upgrade PRs after validating them.
+5. Keep the removed restricted data out of the current tree; do not rewrite Git history
+   without explicit owner approval.
+6. Re-count Dependabot alerts on the final `main` after dependency-graph updates; do not
+   reuse the historical 97 count as current.
 
 ## 12) Reporting rules
 

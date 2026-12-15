@@ -8,7 +8,6 @@
   <a href="https://github.com/juandelaf1/DataScope/actions"><img src="https://img.shields.io/github/actions/workflow/status/juandelaf1/DataScope/ci.yml?branch=main&label=CI&logo=github" alt="CI"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.11-blue?logo=python" alt="Python 3.11"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
-  <a href="https://www.kaggle.com/datasets/juandelaf/datascope-salary-analytics"><img src="https://img.shields.io/badge/kaggle-dataset-20BEFF?logo=kaggle" alt="Kaggle"></a>
   <a href="https://github.com/juandelaf1/DataScope"><img src="https://img.shields.io/github/stars/juandelaf1/DataScope?style=flat&logo=github" alt="GitHub stars"></a>
 </p>
 
@@ -26,49 +25,51 @@ DataScope is a **Tech Salary & Labour Market Intelligence** project (multi-marke
 ## Verified repository facts
 
 <!-- generated:p0.1.4-v1 -->
-- Public aggregate outputs (publication status: review required): role=50, country=9, market-sizing=137, Eurostat purchasing-power proxy rows=1268 (GDP-per-capita ratio proxy; not official PPP).
-- Internal working datasets (not public benchmark claims): global=5370 rows, Spain=2932 rows. Rights/provenance review required.
+- Public aggregate outputs (publication status: review required): role=None, country=None, market-sizing=None, Eurostat purchasing-power proxy rows=1268 (GDP-per-capita ratio proxy; not official PPP).
+- Internal working datasets (not public benchmark claims): global=None rows, Spain=None rows. Rights/provenance review required.
 - Test/dbt pass counts are CI/run evidence, not static product KPIs.
 - Source: `docs/generated/verified_claims.md` (SHA-256 hashes included).
 
-> The internal working dataset row counts above are **not** public observed-salary samples or approved benchmark coverage. They include derived/synthetic components and require rights/provenance review before public benchmark claims.
+> Salary aggregate exports and unified working datasets were removed from the current tree
+> in P0.3 pending source-rights review. The absence of a row count means the artifact is not
+> present; it is not zero records. See `docs/ingestion/DATA_CONTAINMENT.md`.
 
 ---
 
-## Current data scope (internal working assets; review required)
+## Current data scope (governance state)
 
-| Source | Type / evidence note | Geography | Period |
-|--------|----------------------|-----------|--------|
-| **LinkedIn Job Postings** (Kaggle) | Third-party dataset; raw redistribution restricted; use only under source terms | Global (US/UK centric) | 2023 |
-| **Kaggle DS Salaries** | Third-party dataset; rights/terms review required | Global multi-year | 2020–2024 |
-| **Manfred Salary Guide** | Published ranges; Spain loader uses sampled/synthetic values derived from ranges (not observed individual salaries) | Spain | 2026 guide |
-| **Glassdoor ES** | Third-party/scraped context; rights/provenance review required; treated conservatively | Spain | 2026 |
-| **InfoJobs** (scraped, normalized) | Third-party scraped source; raw redistribution restricted; aggregated/internal use only pending review | Spain (tech roles) | 2026 |
-| **Eurostat context** | Official-source derived context used as **GDP-per-capita ratio purchasing-power proxy** (not official PPP) | EU + neighbours | 1960–2025 |
+| Source | Registry status | Current-tree data |
+|--------|-----------------|-------------------|
+| **Eurostat context** | `approved_for_aggregated_context`; access/collection/storage/processing/retention allowed; redistribution not granted | `data/eurostat/`, `data/ppp_rates.csv` remain. GDP-per-capita ratio proxy, **not** official PPP. |
+| **LinkedIn Job Postings** (Kaggle) | Restricted | Raw and normalized CSVs removed from the current tree; denied by the permission gate. |
+| **Kaggle DS Salaries** | Review required | Cache and derived unified rows removed; denied by the gate. |
+| **Manfred Salary Guide** | Review required | Spain unified dataset removed; loader denied. |
+| **Glassdoor ES / InfoJobs / job feeds** | Restricted or review required | No approved data; loaders denied. |
+| **Public salary aggregates** | Not approved | Analytics exports and Kaggle release aggregates removed pending rights review. |
 
-> The global unified dataset (`data/global/global_salaries_unified.csv`) and Spain working dataset (`data/espana/spain_salaries_2026_unified.csv`) are **internal working datasets**. They contain mixed evidence types (observed third-party, published-range-derived, synthetic, proxy/derived). Do not treat row counts as approved public benchmark coverage.
+> Removing files from the current tree does **not** remove them from Git history. Do not
+> claim the exposure is resolved; see `docs/ingestion/DATA_CONTAINMENT.md`.
 >
-> **Currency note:** the unified dataset is denominated in EUR. Kaggle rows whose `salary_currency` is not EUR are dropped explicitly rather than mislabeled as EUR. Offers with only a minimum bound get no midpoint and are excluded from salary aggregates.
+> The source permission gate denies unknown and non-approved sources by default. Legacy
+> loaders and exports call it before network access, processing or persistence. Historical
+> currency notes apply only to artifacts that may be recreated after authorization.
 
 ---
 
-## Pipeline Architecture
+## Pipeline Architecture (governed)
 
 ```
-LinkedIn ─┐
-Kaggle DS ─┼─> load_global_salaries.py ─> global_salaries_unified.csv (internal working dataset)
-Spain ─────┘                               │
-                                           ├─> DuckDB analytics (5 SQL queries)
-                                           │   ├─ 01_median_salary_by_role
-                                           │   ├─ 02_median_salary_by_country
-                                           │   ├─ 03_seniority_premium
-Manfred 2026 ─┐                            │   ├─ 04_top_roles_by_country
-Kaggle ES ────┼─> load_spain_2026.py       │   └─ 05_market_sizing
-Glassdoor ES ─┘                            │
-                                           └─> Streamlit dashboard / static demo
+Registered source ─> permission gate ─> connector/loader ─> validated artifact
+                         │
+                         └─ denied by default for unknown, restricted or
+                            review-required sources
 
-Eurostat ─────> load_eurostat.py ─> purchasing-power proxy context (GDP-per-capita ratio; not official PPP)
+Eurostat (approved context) ─> load_eurostat.py ─> purchasing-power proxy context
+                                                  (GDP-per-capita ratio; not official PPP)
 ```
+
+The previous unified-salary and analytics pipeline is intentionally disabled while the
+sources remain restricted or review-required. No new source is connected by this change.
 
 ### Key scripts
 
@@ -123,9 +124,13 @@ uv sync
 # audit (#18) and the source permission gate (#15) are pending. Do not add an
 # optional scraping extra without a reviewed dependency update.
 
-# Run pipeline / analytics (optional — data artifacts may be pre-computed)
-uv run python scripts/load_global_salaries.py
-uv run python scripts/run_analytics.py
+# Check that restricted/unapproved data is absent
+uv run python scripts/check_data_containment.py
+
+# Source loaders and exports are permission-gated. They fail closed for
+# restricted/review-required sources; do not bypass the gate.
+# uv run python scripts/load_global_salaries.py
+# uv run python scripts/run_analytics.py
 
 # Generate verified claims
 uv run python scripts/reporting/build_verified_claims.py --check
@@ -141,8 +146,10 @@ uv run python -m pytest tests/ -q
 
 ## Docker (local build only)
 
-The Docker image contains internal working data under `data/`, including restricted or
-derived third-party records. **Do not publish or redistribute the image** until data rights,
+The Docker image uses an explicit data allowlist: only `data/eurostat/` and
+`data/source_registry.csv` are copied. Restricted/unapproved CSVs and analytics derivatives
+are excluded. The image also copies the data-free `scripts/governance/` package so the
+dashboard guard is available. **Do not publish or redistribute the image** until data rights,
 image contents and a hosting target are reviewed and approved.
 
 ```bash
