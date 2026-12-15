@@ -67,6 +67,20 @@ before verifying the implementation and the tests.
 - All source operations go through `scripts/governance`: unknown sources are denied by
   default, permissions are independent per operation, and legacy dataset paths are guarded.
   Do not bypass the gate in loaders, notebooks, scripts, dashboard code or exports.
+- New connectors must use `BaseConnector` (gate checks before fetch, validation,
+  minimization, provenance, bounded retries and sanitized errors) and must not persist
+  inside `_fetch`. Register no real connector without reviewed source evidence and
+  synthetic fixture tests. Access priority is official API > official download >
+  authorized provider > documented report > authorized scraping only.
+- Apply `privacy.py` before processing/export: drop direct identifiers and free text,
+  never log raw bodies/headers/credentials, and suppress aggregate groups below the
+  policy threshold (default 10) with complementary suppression and coarse generalization.
+- Record every ingestion run with `lineage.py`: immutable JSON, consistent counts
+  (accepted + rejected + quarantined == received), registry fingerprint, artifact
+  SHA-256 hashes and sanitized errors. Quarantine requires `allow_storage` and stores
+  minimized records only; prohibited content is never written to quarantine.
+- Automation is manual and dry-run by default (`scripts/run_ingestion.py`,
+  `.github/workflows/ingestion.yml`). No schedules, commits, publications or secrets.
 - Restricted/unapproved datasets and their derivatives are removed from the current tree
   and listed in `scripts/check_data_containment.py`; keep them out and keep the CI check
   green. Removing current files does not remove Git history; history rewriting requires
