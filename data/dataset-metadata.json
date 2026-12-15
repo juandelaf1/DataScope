@@ -1,7 +1,0 @@
-{
-  "id": "juandelaf/datascope-salary-analytics",
-  "title": "DataScope - Multi-Source Salary Analytics / Analisis Salarial Multi-Fuente (Spain & Global)",
-  "subtitle": "5,370 records (LinkedIn + Kaggle + Spain), PPP-adjusted, 50 countries",
-  "description": "Unified salary dataset combining LinkedIn Job Postings (1,831 records), Kaggle Data Science Salaries (607), and Spain multi-source data (2,932 records from Manfred 2026, Glassdoor ES, Kaggle ES). Includes title normalization (1,037 raw titles to 15 standardized roles), Eurostat PPP-adjusted comparisons across 47 countries, and a DuckDB analytics engine.\n\nDataset unificado de salarios que combina LinkedIn Job Postings (1,831 registros), Kaggle Data Science Salaries (607) y datos multi-fuente de Espana (2,932 registros de Manfred 2026, Glassdoor ES, Kaggle ES). Incluye normalizacion de titulos (1,037 titulos crudos a 15 roles estandarizados), comparaciones PPP ajustadas de Eurostat en 47 paises, y un motor de analytics DuckDB.\n\n**Spain Highlights / Destacados Espana:**\n- 2,932 Spain salary records from 3 sources\n- Data Scientist is Spains best-paid data role (Senior median: 61.5K)\n- Spain median: 43,200/yr raw to 66,683 USD PPP-adjusted\n\n**Global:**\n- 5,370 unified records across 50 countries\n- Seniority is the strongest salary predictor (r=0.49)\n- Cross-dataset bias analysis included",
-  "licenses": ["MIT"]
-}

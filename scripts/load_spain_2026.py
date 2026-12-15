@@ -16,6 +16,9 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR / 'scripts'))
+from governance.permissions import Permission, PermissionGate
+
+GATE = PermissionGate()
 DATA_DIR = BASE_DIR / 'data'
 SPAIN_DIR = DATA_DIR / 'espana'
 SPAIN_DIR.mkdir(parents=True, exist_ok=True)
@@ -129,6 +132,7 @@ SENIORITY_MAP = {
 
 def generate_manfred_records(n_per_role: int = 200) -> pd.DataFrame:
     """Generate synthetic salary records from Manfred 2026 ranges."""
+    GATE.require('es_manfred_guide', Permission.PROCESSING)
     records = []
     for role, levels in MANFRED_2026.items():
         for seniority, rng in levels.items():
@@ -168,6 +172,8 @@ def generate_manfred_records(n_per_role: int = 200) -> pd.DataFrame:
 
 def load_kaggle_spain_2024() -> pd.DataFrame:
     """Load Spain records from Kaggle 2024 dataset."""
+    GATE.require('global_kaggle_ds_salaries', Permission.ACCESS)
+    GATE.require('global_kaggle_ds_salaries', Permission.COLLECTION)
     try:
         import kagglehub
         path = kagglehub.dataset_download('yusufdelikkaya/datascience-salaries-2024')
@@ -218,6 +224,8 @@ def load_existing_spain_scraped() -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame()
 
+    GATE.require('es_infojobs', Permission.ACCESS)
+    GATE.require('es_infojobs', Permission.PROCESSING)
     raw = pd.read_csv(path, encoding='utf-8-sig')
 
     def parse_salary(r):
@@ -264,6 +272,7 @@ def load_existing_spain_scraped() -> pd.DataFrame:
 
 def integrate_glassdoor_spain() -> pd.DataFrame:
     """Glassdoor Spain 2026 benchmarks (from web search)."""
+    GATE.require('es_glassdoor', Permission.PROCESSING)
     # Aggregated ranges from Glassdoor Spain user submissions
     glassdoor_ranges = {
         'Data Scientist':  (38000, 68000),
@@ -335,6 +344,8 @@ def build_spain_2026_dataset(n_per_role: int = 200) -> pd.DataFrame:
         print(f'  [Spain 2026] Filtered {before - len(combined)} outlier records')
 
     out_path = SPAIN_DIR / 'spain_salaries_2026_unified.csv'
+    for source_id in ('es_manfred_guide', 'es_infojobs', 'es_glassdoor'):
+        GATE.require(source_id, Permission.STORAGE)
     combined.to_csv(out_path, index=False, encoding='utf-8-sig')
     print(f'\n  [Spain 2026] Saved: {out_path} ({len(combined)} records)')
 

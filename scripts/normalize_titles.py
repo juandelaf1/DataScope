@@ -10,6 +10,8 @@ from collections import Counter
 
 import pandas as pd
 
+from governance.legacy import require_read, require_write
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SENIORITY_KEYWORDS = {
@@ -199,6 +201,7 @@ def main():
         print("File not found")
         return
 
+    require_read(path)
     df = pd.read_csv(path)
     print(f"Loaded: {len(df)} records, {df['title'].nunique()} unique titles")
 
@@ -214,6 +217,7 @@ def main():
           f"({(role_counts[role_counts.index != 'Other Data'].sum()/len(df_norm))*100:.0f}%)")
 
     out_path = BASE_DIR / 'data' / 'linkedin_data_normalized.csv'
+    require_write(out_path)
     df_norm.to_csv(out_path, index=False, encoding='utf-8-sig')
     print(f"\nSaved normalized dataset: {out_path}")
 

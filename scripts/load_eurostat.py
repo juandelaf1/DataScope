@@ -19,7 +19,10 @@ import os
 import sys
 from pathlib import Path
 
+from governance.permissions import Permission, PermissionGate
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+GATE = PermissionGate()
 DATA_DIR = BASE_DIR / 'data' / 'eurostat'
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -28,6 +31,8 @@ TSV_BASE = 'https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/{}/?fo
 
 def download_tsv(dataset_code: str) -> pd.DataFrame:
     """Download Eurostat dataset as compressed TSV, return DataFrame."""
+    GATE.require('eu_eurostat', Permission.ACCESS)
+    GATE.require('eu_eurostat', Permission.COLLECTION)
     url = TSV_BASE.format(dataset_code)
     print(f'  [Eurostat] Downloading {dataset_code}...')
 
@@ -99,6 +104,7 @@ def load_population() -> pd.DataFrame:
     """Load Eurostat population (demo_pjan). Total, national level, yearly."""
     path = DATA_DIR / 'population_national.csv'
     if path.exists():
+        GATE.require('eu_eurostat', Permission.ACCESS)
         df = pd.read_csv(path)
         print(f'  [Eurostat] Population loaded from cache: {len(df)} rows')
         return df
@@ -143,6 +149,7 @@ def load_population() -> pd.DataFrame:
 
     cols = ['country_code', 'country_name', 'year', 'population']
     df = df[cols].dropna(subset=['year']).reset_index(drop=True)
+    GATE.require('eu_eurostat', Permission.STORAGE)
     df.to_csv(path, index=False, encoding='utf-8-sig')
     print(f'  [Eurostat] Population saved: {len(df)} rows')
     return df
@@ -152,6 +159,7 @@ def load_gdp() -> pd.DataFrame:
     """Load Eurostat GDP (nama_10_gdp). GDP at market prices, CP_MEUR."""
     path = DATA_DIR / 'gdp_national.csv'
     if path.exists():
+        GATE.require('eu_eurostat', Permission.ACCESS)
         df = pd.read_csv(path)
         print(f'  [Eurostat] GDP loaded from cache: {len(df)} rows')
         return df
@@ -189,6 +197,7 @@ def load_gdp() -> pd.DataFrame:
 
     cols = ['country_code', 'country_name', 'year', 'gdp_meur']
     df = df[cols].dropna(subset=['year']).reset_index(drop=True)
+    GATE.require('eu_eurostat', Permission.STORAGE)
     df.to_csv(path, index=False, encoding='utf-8-sig')
     print(f'  [Eurostat] GDP saved: {len(df)} rows')
     return df
@@ -200,6 +209,7 @@ def compute_ppp_rates(pop_df: pd.DataFrame, gdp_df: pd.DataFrame) -> pd.DataFram
     Backward-compatible alias column ppp_rate is retained; prefer
     purchasing_power_proxy_rate.
     """
+    GATE.require('eu_eurostat', Permission.PROCESSING)
     # Use the country_name from population (more comprehensive mapping)
     country_map = pop_df[['country_code', 'country_name']].drop_duplicates()
 
@@ -250,6 +260,7 @@ def main():
         print('\n--- Purchasing-power proxy rates (NOT official PPP) ---')
         ppp = compute_ppp_rates(pop, gdp)
         ppp_path = DATA_DIR / 'ppp_rates.csv'
+        GATE.require('eu_eurostat', Permission.STORAGE)
         ppp.to_csv(ppp_path, index=False, encoding='utf-8-sig')
 
         print(f'  Proxy rates computed: {len(ppp)} rows')

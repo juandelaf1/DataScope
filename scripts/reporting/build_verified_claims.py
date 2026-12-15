@@ -19,18 +19,12 @@ OUT_MD = ROOT / "docs/generated/verified_claims.md"
 OUT_SNIPPET = ROOT / "docs/generated/verified_facts_snippet.md"
 
 PUBLIC_INPUTS = [
-    "kaggle_release/analytics/01_median_salary_by_role.csv",
-    "kaggle_release/analytics/02_median_salary_by_country.csv",
-    "kaggle_release/analytics/03_seniority_premium.csv",
-    "kaggle_release/analytics/04_top_roles_by_country.csv",
-    "kaggle_release/analytics/05_market_sizing.csv",
     "kaggle_release/eurostat/ppp_rates.csv",
     "kaggle_release/dataset-metadata.json",
 ]
-INTERNAL_INPUTS = [
-    "data/global/global_salaries_unified.csv",
-    "data/espana/spain_salaries_2026_unified.csv",
-]
+# Salary aggregate exports and unified datasets were removed in P0.3 pending
+# source-rights review. They must not be treated as verifiable public claims.
+INTERNAL_INPUTS: list[str] = []
 
 
 TEXT_EXTS = {'.csv', '.json', '.md', '.txt', '.yml', '.yaml'}
@@ -97,25 +91,22 @@ def build() -> dict:
     public = collect(PUBLIC_INPUTS)
     internal = collect(INTERNAL_INPUTS)
     # compute safe aggregate facts from public files
-    by_role = next((x for x in public if x.get('path','').endswith('01_median_salary_by_role.csv')), {})
-    by_country = next((x for x in public if x.get('path','').endswith('02_median_salary_by_country.csv')), {})
-    market = next((x for x in public if x.get('path','').endswith('05_market_sizing.csv')), {})
     ppp = next((x for x in public if x.get('path','').endswith('ppp_rates.csv')), {})
     facts = {
         'public_aggregate_outputs': {
-            'role_median_rows': by_role.get('row_count'),
-            'country_rows': by_country.get('row_count'),
-            'market_sizing_rows': market.get('row_count'),
+            'role_median_rows': None,
+            'country_rows': None,
+            'market_sizing_rows': None,
             'eurostat_purchasing_power_proxy_rows': ppp.get('row_count'),
             # backward-compatible alias (do not treat as official PPP)
             'eurostat_ppp_rows': ppp.get('row_count'),
             'publication_status': 'review_required',
-            'note': 'Row counts are aggregate-output rows, not raw observed salary records. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP. Aggregation does not by itself grant redistribution permission; source rights review is required before public release claims.'
+            'note': 'Salary aggregate exports were removed from the public tree in P0.3 pending source-rights review. Only Eurostat purchasing-power proxy context remains. Eurostat context is a GDP-per-capita-ratio purchasing-power proxy, not official PPP. Aggregation does not by itself grant redistribution permission; source rights review is required before public release claims.'
         },
         'internal_working_datasets': {
-            'global_unified_rows': next((x.get('row_count') for x in internal if x.get('path','').endswith('global_salaries_unified.csv')), None),
-            'spain_unified_rows': next((x.get('row_count') for x in internal if x.get('path','').endswith('spain_salaries_2026_unified.csv')), None),
-            'note': 'Internal working datasets; rights/provenance review required before public benchmark claims. Contains derived/synthetic components. Not approved public salary-benchmark coverage.'
+            'global_unified_rows': None,
+            'spain_unified_rows': None,
+            'note': 'Unified working datasets were removed from the current tree in P0.3 pending rights/provenance review. They are not approved public salary-benchmark coverage.'
         }
     }
     return {
