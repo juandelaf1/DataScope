@@ -18,7 +18,7 @@
 DataScope is a **Tech Salary & Labour Market Intelligence** project (multi-market by design, **Spain first** in delivery). It demonstrates an end-to-end analytics workflow: ingestion/normalization, feature engineering, SQL marts (DuckDB/dbt local), and dashboard/API-ready outputs, with evidence and provenance rules.
 
 **Current implementation (validated in this repo):** Spain-focused salary and labour-market exploration, title normalization, DuckDB analytics, Streamlit dashboard, reproducible verified-claims artifacts, and CI checks.
-**Planned (not yet implemented as product capabilities):** authorized multi-market connectors, governed ingestion, defensible salary analytics, production API/serving, and fully rights-reviewed public benchmark releases.
+**Planned (not yet implemented as product capabilities):** any real authorized source connector, defensible salary analytics, production API/serving, and fully rights-reviewed public benchmark releases. Implemented (no real source connected): the per-operation permission gate, a connector template that cannot bypass the gate, privacy/aggregate controls, lineage/contract/quarantine helpers, a manual dry-run ingestion scaffold, and read-only RASPAL audits.
 
 **Current status and agent guide:** see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) and [`AGENTS.md`](AGENTS.md). Employer intelligence, ATS, job-portal and candidate/CV features are not current product scope.
 
@@ -81,6 +81,7 @@ sources remain restricted or review-required. No new source is connected by this
 | `scripts/normalize_titles.py` | Title normalization / role and seniority extraction |
 | `scripts/pipeline/` | Modular loading, cleaning, normalization and enrichment steps |
 | `scripts/quality/` | Salary contract validation, Spain profiling and publication gates |
+| `scripts/governance/` | Permission gate, connector template, privacy controls, lineage/quarantine, manual ingestion runner |
 | `scripts/migrations/` | Conservative historical evidence migration (local outputs only) |
 | `scripts/reporting/build_verified_claims.py` | Generates verified-claims artifacts from committed repository inputs |
 
@@ -120,12 +121,15 @@ cd DataScope
 # Install with uv
 uv sync
 
-# Scraping dependencies are intentionally not declared while the RASPAL/raspal
-# audit (#18) and the source permission gate (#15) are pending. Do not add an
-# optional scraping extra without a reviewed dependency update.
+# RASPAL/raspal were audited read-only (#17/#18, docs/ingestion/RASPAL_AUDIT.md).
+# Neither is a DataScope dependency; do not add a scraping extra without a
+# reviewed dependency update and documented per-source authorization.
 
 # Check that restricted/unapproved data is absent
 uv run python scripts/check_data_containment.py
+
+# Manual ingestion dry run (registers no real connector; performs no network access)
+uv run python scripts/run_ingestion.py --dry-run
 
 # Source loaders and exports are permission-gated. They fail closed for
 # restricted/review-required sources; do not bypass the gate.
@@ -175,7 +179,7 @@ This is local packaging, not continuous delivery. No image is published by CI.
 | **Data** | pandas, numpy, DuckDB |
 | **Analytics** | DuckDB SQL, scipy |
 | **Visualization** | Plotly, Streamlit, Folium (static demo) |
-| **Scraping** | No scraping dependency or active restricted-source connection is bundled. Requires documented per-source authorization and the P0.3 permission gate. |
+| **Scraping** | `raspal` is not a dependency and no scraping connection is bundled. RASPAL was audited read-only; any future scraping requires documented authorization. |
 | **Context data** | Eurostat downloader (`load_eurostat.py`) for purchasing-power proxy context (not official PPP) |
 | **Pipeline** | uv, modular Python scripts |
 | **Quality / CI** | pytest + GitHub Actions (see CI for current status) |
