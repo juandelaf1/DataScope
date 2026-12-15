@@ -1,7 +1,8 @@
 # Ingestion Connector and Source-Registry Audit (P0.3, issue #14)
 
 > Status: audit complete for the code present in `main` at commit
-> `1221bb5ed060c15ac2648f65ee730b07b26ca60b` (2026-12-14).
+> `ef3ad2ea2528f118e64326e9d211a91082dde897` (2026-12-15), after P0.3.0 operations
+> hardening and the removal of the unaudited optional scraping extra.
 > This document is an inventory and gap analysis. It does **not** authorize any source,
 > connection, download, scraping operation or publication.
 
@@ -131,9 +132,11 @@ Loaders write into `data/` without a gate. Some outputs are tracked (`data/globa
 third-party caches (`data/global/kaggle_ds_salaries.csv`) are also tracked.
 
 ### F10 — Scraping dependencies are present but unused in first-party scripts (informational)
-`scrapling` is a core dependency and `raspal` is an optional `scraping` dependency, but no
-first-party Python script under `scripts/` imports either. The `RASPAL_SCRAPER` project and
-the `raspal` package still require the separate audits in issues #17 and #18 before any use.
+`scrapling` remains a core dependency in `pyproject.toml`, but no first-party Python script
+under `scripts/` imports it. The optional `scraping` extra (`raspal`) was removed in PR #34
+and is no longer declared in `pyproject.toml` or resolved in `uv.lock`. The local
+`RASPAL_SCRAPER` project and the `raspal` package still require the separate audits in
+issues #17 and #18 before any use; neither is present in this repository.
 
 ### F11 — No tests cover ingestion permissions or governance (high)
 The test suite covers cleaning, config, country enrichment, migration, normalization,
@@ -141,9 +144,14 @@ salary-contract validation, profiling and verified claims. No test asserts that 
 restricted source is denied, that an unregistered source fails closed, or that a restricted
 row cannot reach an analytics output.
 
-### F12 — `data/` is included in the Docker image (critical, already recorded)
-The Dockerfile copies `data/`, including restricted/derived LinkedIn CSVs. The image is
-local-only and must not be published. This audit reinforces the existing legal/rights risk.
+### F12 - Restricted data remains tracked in the public repository (critical)
+The Dockerfile no longer copies all of `data/`: PR #35 replaced it with an explicit
+allowlist (`data/eurostat/` plus `data/source_registry.csv`) and `.dockerignore` excludes
+the restricted/unapproved CSVs. That fixes image inclusion but **not** public repository
+exposure. The restricted LinkedIn CSVs, the review-required Kaggle DS cache, the unified
+datasets derived from them, and the analytics exports remain tracked in the current tree
+and in Git history. A follow-up containment PR must remove them from the current tree,
+add regression checks, and document that history rewriting requires owner approval.
 
 ## 6. Per-source decision table for P0.3
 
@@ -151,7 +159,7 @@ These are **current audit decisions**, not legal approvals.
 
 | Source ID | Current registry state | Allowed in P0.3 now | Required before any change |
 |---|---|---|---|
-| `eu_eurostat` | approved for aggregated context | Local read of existing caches; gated refresh may be designed | Permission gate, attribution, run ID, proxy naming fix |
+| `eu_eurostat` | approved for aggregated context | Local read of existing caches; gated refresh may be designed | Permission gate, attribution, run ID, proxy naming fix; raw redistribution not approved |
 | `es_ine` | `review_required` | No network, no new persistence | Terms/robots review, official mapping, gate |
 | `es_eures` | `review_required` | No connection | ToS/robots review, field minimization, gate |
 | `us_bls_oews` | `review_required` | No connection | License/terms review, official mapping, gate |
