@@ -26,16 +26,19 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `a6815810bb2066707090988e054df0a1bedbb237`
-  (merge of PR #33: refreshed ingestion/source-registry audit; closes issue #14).
-- Previous mainline: PR #36 (`ef3ad2e`, post-merge status), PR #5 (`644d3d8`, Pillow
+- Verified `origin/main` HEAD at this update: `ca0ad44433f9fd315e0683e84deb8f171f664484`
+  (merge of PR #37: fail-closed source gate, legacy path guards and current-tree
+  containment; closes issue #15).
+- Previous mainline: PR #33 (`a681581`, refreshed ingestion/source-registry audit; closes
+  issue #14), PR #36 (`ef3ad2e`, post-merge status), PR #5 (`644d3d8`, Pillow
   13.0.0), PR #34 (`ed520ad`, lockfile refresh and scraping-extra removal), PR #32,
   and the individual Dependabot merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18),
   #13 (anyio 4.14.2), #10 (GitPython 3.2.1), #35 (P0.3.0 ops hardening) and #6
   (starlette 1.3.1). Merge of PR #4 is `982a92f`.
 - `main` includes all PR #4 commits. The PR was merged on 2026-12-14T00:38:53Z.
-- P0.3 governance foundation (containment + permission gate) is implemented in the
-  `p0-3-completion` branch and is **not yet merged** at this update.
+- P0.3 governance foundation (containment + permission gate) is merged in `main` via
+  PR #37. The connector interface, privacy controls, lineage/validation, manual
+  automation and RASPAL audits are implemented in the open `p0-3-connectors` PR.
 
 ## 3) Completed phases (merged in `main`)
 
@@ -97,7 +100,7 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | Agent auditability / project status | Implemented / Validated | `AGENTS.md`, `docs/PROJECT_STATUS.md` and `docs/ENGINEERING_OPERATIONS.md` are in `main`. |
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
-| P0.3 Ingestion, Source Governance & Privacy | **In progress** | `#14` audit merged in PR #33 (`docs/ingestion/INGESTION_AUDIT.md`). Per-operation gate, legacy path guards, registry permissions and current-tree containment are implemented in `p0-3-completion` (PR pending). Connector interface, privacy, lineage and automation remain. |
+| P0.3 Ingestion, Source Governance & Privacy | **In progress** | `#14` audit merged in PR #33; `#15` gate/containment merged in PR #37. Connector interface (`#16`), RASPAL audits (`#17`/`#18`), privacy (`#19`), lineage/validation (`#20`) and manual automation (`#21`) are implemented in the open `p0-3-connectors` PR. No real source connector is authorized. |
 | P0.4 Salary Analytics | Planned | Not started. |
 | P0.5 DataScope Platform | Planned | Not started. |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
@@ -116,9 +119,10 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   `ROADMAP.md`. `#9` (Dependabot security settings) and `#11` (branch protection) were
   completed and closed with verification comments. `#12` (hosting/deployment decision)
   remains open.
-- **Next functional work:** `#14` audit is merged (`docs/ingestion/INGESTION_AUDIT.md`).
-  `#15` (permission gate) is implemented in the open `p0-3-completion` PR; `#16`, `#19`,
-  `#20` and `#21` remain.
+- **Next functional work:** `#14` and `#15` are merged. `#16` (connector interface),
+  `#17`/`#18` (RASPAL audits), `#19` (privacy), `#20` (lineage/validation) and `#21`
+  (manual automation) are implemented in the open `p0-3-connectors` PR. No real source
+  connection is authorized; the registry remains deny-by-default.
 
 ## 7) Known technical limitations and risks
 
@@ -130,8 +134,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   some historical rows.
 - **Current-tree containment:** the restricted LinkedIn-derived CSVs, review-required
   Kaggle DS cache, mixed unified datasets, analytics exports and the withdrawn Kaggle
-  release aggregates were removed from the current tree in the open `p0-3-completion`
-  PR. `scripts/check_data_containment.py` runs in CI and `.gitignore` blocks re-addition.
+  release aggregates were removed from the current tree in PR #37.
+  `scripts/check_data_containment.py` runs in CI and `.gitignore` blocks re-addition.
 - **Historical exposure remains:** the removed files are still reachable in Git history,
   existing clones, forks and caches. History rewriting requires explicit owner approval;
   see `docs/ingestion/DATA_CONTAINMENT.md`. Do not claim the exposure is resolved.
@@ -202,24 +206,22 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   settings and branch protection are verified. The hosting/deployment decision remains open
   as `#12`.
 - **P0.3 Ingestion, Source Governance & Privacy** - in progress. `#14` is closed by
-  PR #33 (`docs/ingestion/INGESTION_AUDIT.md`); the permission gate and current-tree
-  containment are in the open `p0-3-completion` PR. Connector interface, privacy,
-  lineage and automation remain.
+  PR #33; `#15` is closed by PR #37. The connector interface, RASPAL audits, privacy,
+  lineage/validation and manual automation are in the open `p0-3-connectors` PR.
+  No real source is authorized for collection or redistribution.
 - **P0.4 Salary Analytics** - after the ingestion foundation is governed.
 - **P0.5 DataScope Platform** - after defensible analytics exist.
 
 ## 11) Next recommended task
 
-1. Merge the `p0-3-completion` PR after required checks pass, then close `#15`.
-2. Implement `#16` (connector interface), `#19` (privacy/aggregate protection),
-   `#20` (lineage/validation) and `#21` (manual permission-gated automation) in
-   separate, reviewable PRs.
-3. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
-4. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
+1. Merge the `p0-3-connectors` PR after required checks pass, then close `#16`-`#21`
+   as their acceptance evidence is merged.
+2. Keep `#12` (hosting/deployment decision) open until the data-rights review is complete.
+3. Keep P0.4 Salary Analytics (`#22`-`#26`) and P0.5 Platform (`#27`-`#31`) blocked until
    the ingestion foundation is authorized and tested.
-5. Keep the removed restricted data out of the current tree; do not rewrite Git history
+4. Keep the removed restricted data out of the current tree; do not rewrite Git history
    without explicit owner approval.
-6. Re-count Dependabot alerts on the final `main` after dependency-graph updates; do not
+5. Re-count Dependabot alerts on the final `main` after dependency-graph updates; do not
    reuse the historical 97 count as current.
 
 ## 12) Reporting rules
