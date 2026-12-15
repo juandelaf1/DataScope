@@ -14,7 +14,7 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 | P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
 | P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` open |
-| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | In progress: #14/#15 merged; connectors/privacy/lineage/automation in open PR |
+| P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Foundation implemented/merged (#14-#21); no real source authorized |
 | P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
 | P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
 
@@ -51,7 +51,7 @@ Goal: traceable, auditable and reproducible delivery workflow.
   allowlist. Open Dependabot PRs are recreated with minimal target-only locks and merged
   individually after required checks pass.
 
-### P0.3 - Ingestion, Source Governance & Privacy (in progress)
+### P0.3 - Ingestion, Source Governance & Privacy (foundation implemented/merged)
 Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
 - Existing connectors, scripts and source registry audited (`#14`, merged in PR #33;
   `docs/ingestion/INGESTION_AUDIT.md`).
@@ -59,15 +59,16 @@ Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
   merged in PR #37 with legacy path guards and tests).
 - Current-tree containment of restricted/unapproved datasets and derivatives (merged in
   PR #37; history rewrite remains owner-approved work).
-- Connector interface for official APIs and authorized downloads (`#16`, in open PR;
-  no real connector registered).
+- Connector interface for official APIs and authorized downloads (`#16`, merged in
+  PR #38; no real connector registered).
 - Separate read-only audit of the local `RASPAL_SCRAPER` project and the `raspal` Python
-  package (`#17`, `#18`, in open PR).
+  package (`#17`, `#18`, merged in PR #38).
 - Field minimization, PII sanitization and aggregate anonymization controls (`#19`,
-  in open PR).
+  merged in PR #38).
 - Ingestion lineage, sanitized logging, contract validation and quarantine rules (`#20`,
-  in open PR).
-- Manual, permission-gated ingestion automation only (`#21`, dry-run workflow in open PR).
+  merged in PR #38).
+- Manual, permission-gated ingestion automation only (`#21`, merged in PR #38 as a
+  dry-run workflow; no schedule, secrets or publication).
 
 ### P0.4 - Salary Analytics (planned)
 Goal: defensible salary analytics from eligible evidence only.
@@ -99,12 +100,12 @@ dependencies, priority and milestone.
 | [#12](https://github.com/juandelaf1/DataScope/issues/12) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
 | [#14](https://github.com/juandelaf1/DataScope/issues/14) (closed) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
 | [#15](https://github.com/juandelaf1/DataScope/issues/15) (closed) | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
-| [#16](https://github.com/juandelaf1/DataScope/issues/16) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
-| [#17](https://github.com/juandelaf1/DataScope/issues/17) | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
-| [#18](https://github.com/juandelaf1/DataScope/issues/18) | P0.3 Ingestion, Source Governance & Privacy | Audit the optional `raspal` Python package | P0 |
-| [#19](https://github.com/juandelaf1/DataScope/issues/19) | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
-| [#20](https://github.com/juandelaf1/DataScope/issues/20) | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
-| [#21](https://github.com/juandelaf1/DataScope/issues/21) | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
+| [#16](https://github.com/juandelaf1/DataScope/issues/16) (closed) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
+| [#17](https://github.com/juandelaf1/DataScope/issues/17) (closed) | P0.3 Ingestion, Source Governance & Privacy | Audit the local RASPAL_SCRAPER project | P0 |
+| [#18](https://github.com/juandelaf1/DataScope/issues/18) (closed) | P0.3 Ingestion, Source Governance & Privacy | Audit the optional `raspal` Python package | P0 |
+| [#19](https://github.com/juandelaf1/DataScope/issues/19) (closed) | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
+| [#20](https://github.com/juandelaf1/DataScope/issues/20) (closed) | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
+| [#21](https://github.com/juandelaf1/DataScope/issues/21) (closed) | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
 | [#22](https://github.com/juandelaf1/DataScope/issues/22) | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
 | [#23](https://github.com/juandelaf1/DataScope/issues/23) | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
 | [#24](https://github.com/juandelaf1/DataScope/issues/24) | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
