@@ -46,6 +46,7 @@ jobs:
         with:
           context: .
           push: true
+          # GHCR repository names must be lowercase (github.repository is not).
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
+            ghcr.io/juandelaf1/datascope:latest
+            ghcr.io/juandelaf1/datascope:sha-${{ github.sha }}
