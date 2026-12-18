@@ -1,0 +1,51 @@
+name: Publish Docker image (GHCR)
+
+# Owner-authorized 2026-12-18, after the rights review recorded in
+# docs/ingestion/LEGAL_REVIEW.md and ADR-0004. The image copies only the
+# allowlist in the Dockerfile (Eurostat aggregated-context data + source
+# registry); restricted/unapproved datasets are excluded by construction and
+# by scripts/check_data_containment.py in CI.
+# Triggers are manual (workflow_dispatch) or version tags, never branch pushes,
+# so ordinary merges do not publish automatically.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: build-and-push-ghcr
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Data containment check
+        run: python scripts/check_data_containment.py
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:sha-${{ github.sha }}
