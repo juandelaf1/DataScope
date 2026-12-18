@@ -115,8 +115,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
 | P0.3 Ingestion, Source Governance & Privacy | **Foundation implemented / merged** | `#14`-`#21` are closed (PRs #33, #37, #38) and the status record is PR #39. RASPAL audits are recorded in `docs\ingestion\RASPAL_AUDIT.md`. No real source connector is authorized; legal/rights review and Git-history decisions remain open. |
-| P0.4 Salary Analytics | Planned | Not started. |
-| P0.5 DataScope Platform | Planned | Not started. |
+| P0.4 Salary Analytics | Implemented on branch `p0-3-final-status` (not yet in `main`) | Methodology v1, canonical analytical model, role/seniority analysis, threshold-gated geography, sample-quality/eligibility reporting (`scripts/analytics/`, `docs/analytics/`); no eligible dataset in repo yet, so no benchmark is produced. |
+| P0.5 DataScope Platform | Implemented on branch `p0-3-final-status` (not yet in `main`) | Streamlit pages 07-11 (Market Overview, Salary Explorer, Role Comparison, Geographic Intelligence, Data & Methodology) over the canonical dataset; explicit no-data state until eligible data exists. Hosting decision #12 recorded in ADR-0004 (GitHub Pages static home; no CD/image publication). |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
 
 ## 6) GitHub Issues, labels and milestones
@@ -221,8 +221,12 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   `#14`-`#21` are closed (PRs #33, #37, #38); the status record is PR #39. No
   real source is authorized for collection or redistribution; legal/rights
   review remains open.
-- **P0.4 Salary Analytics** - after the ingestion foundation is governed.
-- **P0.5 DataScope Platform** - after defensible analytics exist.
+- **P0.4 Salary Analytics** - implemented on branch `p0-3-final-status`
+  (methodology, canonical model, gated analyses); pending merge and an eligible
+  approved dataset before any benchmark exists.
+- **P0.5 DataScope Platform** - implemented on branch `p0-3-final-status`
+  (pages 07-11, no-data state without eligible data); pending merge. Hosting
+  decision #12 recorded in ADR-0004.
 
 ## 11) Next recommended task
 

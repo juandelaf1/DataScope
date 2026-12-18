@@ -89,8 +89,8 @@ distribution, a heatmap of median salary by role and country, and a geographic v
 | Docker build smoke test | Implemented, validated; build only, never published |
 | Project status and engineering-operations records | Implemented, validated |
 | Ingestion governance foundation (permission gate, connector interface, privacy, lineage/validation, manual automation) | Foundation implemented and validated |
-| Salary analytics phase | Planned, not started |
-| Platform phase | Planned, not started |
+| Salary analytics | Implemented and tested, eligibility-gated; no eligible dataset in the repository yet, so no benchmark is published |
+| Platform pages (overview, explorer, role comparison, geography, methodology) | Implemented and tested; they show an explicit no-data state until eligible data exists |
 | Production deployment and image publication | Blocked pending a hosting decision and a completed rights review |
 | Public salary benchmarks | Not approved; no eligible approved observed evidence exists yet |
 
@@ -117,8 +117,8 @@ I am explicit about what is not finished:
 1. Complete the hosting/deployment decision and the data-rights review.
 2. Authorize, per source and per operation, any real source connection — with the
    registry remaining deny-by-default until then.
-3. Only after defensible analytics exist, proceed to the salary-analytics phase, and
-   then to the platform phase.
+3. Feed the analytics and platform pages only with eligible approved observations;
+   until such a dataset exists they remain in their explicit no-data state.
 
 ## 6. How to verify my work
 
