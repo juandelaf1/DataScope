@@ -18,8 +18,9 @@ COPY scripts/governance/ scripts/governance/
 # (global_kaggle_ds_salaries, review_required), the unified global/Spain
 # datasets derived from them, and the analytics aggregates derived from the
 # unified datasets. Dashboard pages that need excluded data report no data
-# instead of failing the build; this image must still not be published until
-# the hosting/rights review (#12) is complete. No CD or registry push exists.
+# instead of failing the build. Publication is manual/tag-triggered only via
+# .github/workflows/docker-publish.yml (owner-authorized 2026-12-18 after the
+# rights review in docs/ingestion/LEGAL_REVIEW.md); the CI smoke build never pushes.
 COPY data/eurostat/ data/eurostat/
 COPY data/source_registry.csv data/source_registry.csv
 
