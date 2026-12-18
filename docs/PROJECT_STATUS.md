@@ -26,12 +26,11 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `7fec99b24a3d75217d1fe12d733cb9bf8c39406d`
-  (merge of PR #40 from `p0-3-final-status`: P0.4 eligibility-gated salary analytics,
-  P0.5 platform pages 07-11 and ADR-0004 hosting decision; closes issues #12 and
-  #22-#31). Previous HEAD was `890c68d` (merge of PR #39; also merge of PR #38:
-  connector interface, privacy, lineage/validation, manual automation and RASPAL
-  audits; closes issues #16-#21).
+- Verified `origin/main` HEAD at this update: `3083ca4cf3e7a709473df1952f9eb912efe5732d`
+  (merge of PR #42, after the 2026-12-18 history rewrite that purged restricted
+  dataset paths; final tree unchanged — see rewrite bullet below). Pre-rewrite SHAs
+  cited in older bullets (e.g. PR #40 merge `7fec99b`, PR #39 `890c68d`) refer to
+  the superseded history and now exist only under `refs/pull/*`.
 - Previous mainline: PR #38 (`e99d073`, connector interface, privacy, lineage/validation,
   manual automation and RASPAL audits; closes issues #16-#21), PR #37 (`ca0ad44`,
   fail-closed source gate, legacy path guards and current-tree containment; closes
@@ -61,9 +60,17 @@ dashboard/platform is a core part of the final product.
   No source permission changed: Eurostat remains aggregated-context only, official
   statistics (INE/BLS/UK/DE/FR) still need per-source evidence, commercial sources
   (InfoJobs/Glassdoor/LinkedIn Kaggle) remain restricted/blocked by their terms.
-- Git history rewrite: **blocked by verified branch protection** (force pushes to
-  `main` disabled). Requires owner disabling that protection plus itemized
-  confirmation; historical exposure remains unresolved (see LEGAL_REVIEW.md).
+- Git history rewrite: **executed 2026-12-18** with explicit owner instruction.
+  All restricted/unapproved dataset paths (containment list plus `data/espana/`,
+  `data/tableau/`, `data/ds_salaries.csv` prefixes) were purged from every branch
+  with `git filter-repo`; the final tree is byte-identical to the pre-rewrite tree
+  (`ad14a829`). A verified mirror backup exists locally
+  (`DataScope-backup-2026-12-18.git`, outside the repo). Branch protection was
+  temporarily removed via API for the force-push and restored identically
+  (force pushes disabled, required checks unchanged). Caveat: GitHub still retains
+  pre-rewrite objects under `refs/pull/*`, and existing clones/forks/caches keep
+  their copies — full server-side purge requires a GitHub support request; the
+  prior exposure is not claimed as eliminated everywhere (see LEGAL_REVIEW.md).
 - Docker: image built locally on 2026-12-18 (`datascope-smoke:local`, 1.45 GB) as
   smoke verification only; **not published** (no registry credentials; ADR-0004
   prerequisites unmet).
