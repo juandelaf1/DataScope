@@ -49,6 +49,10 @@ dashboard/platform is a core part of the final product.
 - RASPAL audits for `#17`/`#18` are recorded in `docs\ingestion\RASPAL_AUDIT.md`.
 - Published pages: index `https://juandelaf1.github.io/DataScope/`,
   map `https://juandelaf1.github.io/DataScope/map.html`.
+- P0.4/P0.5 implementation and the #12 hosting decision (ADR-0004) are committed
+  (`c0ad9dd`) and pushed on `p0-3-final-status`, pending PR/merge into `main`:
+  PR creation from this environment failed with GitHub 401 (invalid `GITHUB_TOKEN`
+  in `gh`); owner must open/merge the PR and close issues #12, #22-#31.
 - Push capability check (2026-12-18): push of `p0-3-final-status` was confirmed
   (remote at `95f391c`); push of local `p0-1-verified-claims-ci` (local `91dfef4`)
   was rejected as non-fast-forward against remote `63e37fe` and remains blocked
