@@ -4,7 +4,7 @@
 > Keep this document factual: distinguish implemented, tested, validated, planned,
 > blocked and owner-action-required capabilities.
 
-Last updated: 2026-12-15 (UTC).
+Last updated: 2026-12-18 (UTC).
 
 ## 1) Product purpose and boundaries
 
@@ -26,20 +26,37 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `e99d0736515854303ee3b0427cbea03de0fd1cdb`
-  (merge of PR #38: connector interface, privacy, lineage/validation, manual automation
-  and RASPAL audits; closes issues #16-#21).
-- Previous mainline: PR #37 (`ca0ad44`, fail-closed source gate, legacy path guards and
-  current-tree containment; closes issue #15), PR #33 (`a681581`, refreshed audit; closes
-  issue #14), PR #36 (`ef3ad2e`, post-merge status), PR #5 (`644d3d8`, Pillow
-  13.0.0), PR #34 (`ed520ad`, lockfile refresh and scraping-extra removal), PR #32,
-  and the individual Dependabot merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18),
+- Verified `origin/main` HEAD at this update: `890c68d79bf86e13f5bdb837fbc0288dcf2a7a16`
+  (merge of PR #39 from `p0-3-final-status`: status record refresh, branch head
+  `bfb94be621135cfc4bf7fbb9a0c5ea02995f8d24`; also merge of PR #38: connector
+  interface, privacy, lineage/validation, manual automation and RASPAL audits;
+  closes issues #16-#21).
+- Previous mainline: PR #38 (`e99d073`, connector interface, privacy, lineage/validation,
+  manual automation and RASPAL audits; closes issues #16-#21), PR #37 (`ca0ad44`,
+  fail-closed source gate, legacy path guards and current-tree containment; closes
+  issue #15), PR #33 (`a681581`, refreshed audit; closes issue #14), PR #36
+  (`ef3ad2e`, post-merge status), PR #5 (`644d3d8`, Pillow 13.0.0), PR #34
+  (`ed520ad`, lockfile refresh and scraping-extra removal), PR #32, and the
+  individual Dependabot merges #7 (urllib3 2.8.0), #8 (certifi 2026.10.18),
   #13 (anyio 4.14.2), #10 (GitPython 3.2.1), #35 (P0.3.0 ops hardening) and #6
   (starlette 1.3.1). Merge of PR #4 is `982a92f`.
 - `main` includes all PR #4 commits. The PR was merged on 2026-12-14T00:38:53Z.
 - P0.3 governance foundation is merged in `main`: containment + permission gate via
   PR #37; connector interface, privacy controls, lineage/validation, manual automation
   and RASPAL audits via PR #38. No real source connector is authorized or registered.
+- 0 open PRs on the remote at this update (verified via GitHub API, 2026-12-18).
+- All P0.3 issues `#14`-`#21` are closed (verified via GitHub API, 2026-12-18).
+- RASPAL audits for `#17`/`#18` are recorded in `docs\ingestion\RASPAL_AUDIT.md`.
+- Published pages: index `https://juandelaf1.github.io/DataScope/`,
+  map `https://juandelaf1.github.io/DataScope/map.html`.
+- P0.4/P0.5 implementation and the #12 hosting decision (ADR-0004) are committed
+  (`c0ad9dd`) and pushed on `p0-3-final-status`, pending PR/merge into `main`:
+  PR creation from this environment failed with GitHub 401 (invalid `GITHUB_TOKEN`
+  in `gh`); owner must open/merge the PR and close issues #12, #22-#31.
+- Push capability check (2026-12-18): push of `p0-3-final-status` was confirmed
+  (remote at `95f391c`); push of local `p0-1-verified-claims-ci` (local `91dfef4`)
+  was rejected as non-fast-forward against remote `63e37fe` and remains blocked
+  pending explicit owner authorization (no force-push performed).
 
 ## 3) Completed phases (merged in `main`)
 
@@ -101,9 +118,9 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | Agent auditability / project status | Implemented / Validated | `AGENTS.md`, `docs/PROJECT_STATUS.md` and `docs/ENGINEERING_OPERATIONS.md` are in `main`. |
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
-| P0.3 Ingestion, Source Governance & Privacy | **Foundation implemented / merged** | `#14` (PR #33), `#15` (PR #37) and `#16`-`#21` (PR #38) are merged. No real source connector is authorized; legal/rights review and Git-history decisions remain open. |
-| P0.4 Salary Analytics | Planned | Not started. |
-| P0.5 DataScope Platform | Planned | Not started. |
+| P0.3 Ingestion, Source Governance & Privacy | **Foundation implemented / merged** | `#14`-`#21` are closed (PRs #33, #37, #38) and the status record is PR #39. RASPAL audits are recorded in `docs\ingestion\RASPAL_AUDIT.md`. No real source connector is authorized; legal/rights review and Git-history decisions remain open. |
+| P0.4 Salary Analytics | Implemented on branch `p0-3-final-status` (not yet in `main`) | Methodology v1, canonical analytical model, role/seniority analysis, threshold-gated geography, sample-quality/eligibility reporting (`scripts/analytics/`, `docs/analytics/`); no eligible dataset in repo yet, so no benchmark is produced. |
+| P0.5 DataScope Platform | Implemented on branch `p0-3-final-status` (not yet in `main`) | Streamlit pages 07-11 (Market Overview, Salary Explorer, Role Comparison, Geographic Intelligence, Data & Methodology) over the canonical dataset; explicit no-data state until eligible data exists. Hosting decision #12 recorded in ADR-0004 (GitHub Pages static home; no CD/image publication). |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
 
 ## 6) GitHub Issues, labels and milestones
@@ -121,8 +138,10 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   completed and closed with verification comments. `#12` (hosting/deployment decision)
   remains open.
 - **Next functional work:** none in P0.3 foundation scope. Issues `#14`-`#21` are
-  merged (PRs #33, #37, #38). Any real source connection still requires per-source
-  legal/rights evidence and a reviewed connector; the registry remains deny-by-default.
+  closed (PRs #33, #37, #38) and 0 open PRs remain (verified via GitHub API,
+  2026-12-18). The status record is PR #39. Any real source connection still
+  requires per-source legal/rights evidence and a reviewed connector; the
+  registry remains deny-by-default.
 
 ## 7) Known technical limitations and risks
 
@@ -193,7 +212,7 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   only. Dependency Review is not configured (not effective for this `uv.lock`-based
   repository); any other setting must be re-verified before being claimed.
 - Open Dependabot alerts on `main` re-counted at this update: **0** (API query
-  `dependabot/alerts?state=open`, 2026-12-15). The historical count of 97 is stale and
+  `dependabot/alerts?state=open`, 2026-12-18). The historical count of 97 is stale and
   must not be reused. Re-count after future dependency changes.
 - Actions: https://github.com/juandelaf1/DataScope/actions
 
@@ -203,10 +222,15 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   settings and branch protection are verified. The hosting/deployment decision remains open
   as `#12`.
 - **P0.3 Ingestion, Source Governance & Privacy** - foundation implemented and merged.
-  `#14` closed by PR #33; `#15` by PR #37; `#16`-`#21` by PR #38. No real source is
-  authorized for collection or redistribution; legal/rights review remains open.
-- **P0.4 Salary Analytics** - after the ingestion foundation is governed.
-- **P0.5 DataScope Platform** - after defensible analytics exist.
+  `#14`-`#21` are closed (PRs #33, #37, #38); the status record is PR #39. No
+  real source is authorized for collection or redistribution; legal/rights
+  review remains open.
+- **P0.4 Salary Analytics** - implemented on branch `p0-3-final-status`
+  (methodology, canonical model, gated analyses); pending merge and an eligible
+  approved dataset before any benchmark exists.
+- **P0.5 DataScope Platform** - implemented on branch `p0-3-final-status`
+  (pages 07-11, no-data state without eligible data); pending merge. Hosting
+  decision #12 recorded in ADR-0004.
 
 ## 11) Next recommended task
 
@@ -215,7 +239,7 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
    an authorized source and defensible analytics methodology exist.
 3. Keep the removed restricted data out of the current tree; do not rewrite Git history
    without explicit owner approval.
-4. Re-count Dependabot alerts after future dependency changes; the 2026-12-15 count is 0
+4. Re-count Dependabot alerts after future dependency changes; the 2026-12-18 count is 0
    open alerts and the historical 97 must not be reused as current.
 
 ## 12) Reporting rules
