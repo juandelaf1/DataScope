@@ -71,9 +71,13 @@ dashboard/platform is a core part of the final product.
   pre-rewrite objects under `refs/pull/*`, and existing clones/forks/caches keep
   their copies — full server-side purge requires a GitHub support request; the
   prior exposure is not claimed as eliminated everywhere (see LEGAL_REVIEW.md).
-- Docker: image built locally on 2026-12-18 (`datascope-smoke:local`, 1.45 GB) as
-  smoke verification only; **not published** (no registry credentials; ADR-0004
-  prerequisites unmet).
+- Docker: image **published 2026-12-18** to GHCR as
+  `ghcr.io/juandelaf1/datascope:latest` (+ `sha-<commit>` tag) via the manual/tag
+  triggered `.github/workflows/docker-publish.yml` (PRs #44/#45; runs
+  50338209790 success; anonymous `docker pull` verified). A direct push with the
+  owner's stored git token was denied (`write:packages` scope missing), hence
+  Actions publishing. The image contains only the Dockerfile allowlist
+  (Eurostat aggregated context + source registry); CI smoke builds still never push.
 
 ## 3) Completed phases (merged in `main`)
 
