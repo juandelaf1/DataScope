@@ -13,10 +13,10 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 |---|---|---|---|
 | P0.1 | Verified Claims & Release Integrity | Ensure published claims are reproducible and traceable | Completed and merged in `main` |
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
-| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` open |
+| P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` recorded in ADR-0004, closed via PR #40 |
 | P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Foundation implemented/merged (#14-#21); no real source authorized |
-| P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Implemented on branch `p0-3-final-status` (code/tests/docs); no eligible dataset in repo yet |
-| P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Implemented on branch `p0-3-final-status`; pages show no-data state until an eligible dataset exists |
+| P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Implemented/merged (PR #40); no eligible dataset in repo yet |
+| P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Implemented/merged (PR #40); pages show no-data state until an eligible dataset exists |
 
 P0.3.0 is a cross-cutting engineering phase, not a functional data or product phase.
 It must not be presented as P0.3, P0.4 or P0.5.
@@ -70,7 +70,7 @@ Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
 - Manual, permission-gated ingestion automation only (`#21`, merged in PR #38 as a
   dry-run workflow; no schedule, secrets or publication).
 
-### P0.4 - Salary Analytics (implemented on branch; data-gated)
+### P0.4 - Salary Analytics (implemented/merged PR #40; data-gated)
 Goal: defensible salary analytics from eligible evidence only.
 Implemented in `scripts/analytics/salary_analytics.py` with tests and
 `docs/analytics/SALARY_ANALYTICS_METHODOLOGY.md`:
@@ -82,7 +82,7 @@ Implemented in `scripts/analytics/salary_analytics.py` with tests and
 No eligible approved salary dataset exists in the repo yet, so no public benchmark
 is produced; ineligible/synthetic/unknown rows are excluded with recorded reasons.
 
-### P0.5 - DataScope Platform (implemented on branch; data-gated)
+### P0.5 - DataScope Platform (implemented/merged PR #40; data-gated)
 Goal: interactive platform on validated analytics.
 Implemented as Streamlit pages `07`-`11` backed by `dashboard/analytics_views.py`:
 - Market Overview dashboard (`#27`).
@@ -106,7 +106,7 @@ dependencies, priority and milestone.
 |---|---|---|---|
 | [#9](https://github.com/juandelaf1/DataScope/issues/9) (closed) | P0.3.0 Engineering Operations | Verify Dependabot alerts and security updates | P1 |
 | [#11](https://github.com/juandelaf1/DataScope/issues/11) (closed) | P0.3.0 Engineering Operations | Configure main branch protection and required checks | P1 |
-| [#12](https://github.com/juandelaf1/DataScope/issues/12) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
+| [#12](https://github.com/juandelaf1/DataScope/issues/12) (closed) | P0.3.0 Engineering Operations | Decide DataScope platform hosting and deployment strategy | P2 |
 | [#14](https://github.com/juandelaf1/DataScope/issues/14) (closed) | P0.3 Ingestion, Source Governance & Privacy | Audit existing ingestion connectors, scripts and source registry | P0 |
 | [#15](https://github.com/juandelaf1/DataScope/issues/15) (closed) | P0.3 Ingestion, Source Governance & Privacy | Implement source permission gate and per-operation permissions | P0 |
 | [#16](https://github.com/juandelaf1/DataScope/issues/16) (closed) | P0.3 Ingestion, Source Governance & Privacy | Define connector interface and authorized access strategy | P0 |
@@ -115,16 +115,16 @@ dependencies, priority and milestone.
 | [#19](https://github.com/juandelaf1/DataScope/issues/19) (closed) | P0.3 Ingestion, Source Governance & Privacy | Implement minimization, sanitization and aggregate protection controls | P0 |
 | [#20](https://github.com/juandelaf1/DataScope/issues/20) (closed) | P0.3 Ingestion, Source Governance & Privacy | Add ingestion lineage, sanitized logging, contract validation and quarantine | P0 |
 | [#21](https://github.com/juandelaf1/DataScope/issues/21) (closed) | P0.3 Ingestion, Source Governance & Privacy | Add manual, permission-gated ingestion automation | P1 |
-| [#22](https://github.com/juandelaf1/DataScope/issues/22) | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
-| [#23](https://github.com/juandelaf1/DataScope/issues/23) | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
-| [#24](https://github.com/juandelaf1/DataScope/issues/24) | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
-| [#25](https://github.com/juandelaf1/DataScope/issues/25) | P0.4 Salary Analytics | Geographic salary comparison when evidence permits | P2 |
-| [#26](https://github.com/juandelaf1/DataScope/issues/26) | P0.4 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
-| [#27](https://github.com/juandelaf1/DataScope/issues/27) | P0.5 DataScope Platform | Market Overview dashboard | P1 |
-| [#28](https://github.com/juandelaf1/DataScope/issues/28) | P0.5 DataScope Platform | Salary Explorer | P1 |
-| [#29](https://github.com/juandelaf1/DataScope/issues/29) | P0.5 DataScope Platform | Role Comparison | P2 |
-| [#30](https://github.com/juandelaf1/DataScope/issues/30) | P0.5 DataScope Platform | Geographic Intelligence when data permits | P2 |
-| [#31](https://github.com/juandelaf1/DataScope/issues/31) | P0.5 DataScope Platform | Data & Methodology interface | P1 |
+| [#22](https://github.com/juandelaf1/DataScope/issues/22) (closed) | P0.4 Salary Analytics | Define salary metrics and analytical methodology | P0 |
+| [#23](https://github.com/juandelaf1/DataScope/issues/23) (closed) | P0.4 Salary Analytics | Build canonical analytical salary dataset/model | P0 |
+| [#24](https://github.com/juandelaf1/DataScope/issues/24) (closed) | P0.4 Salary Analytics | Role and seniority salary analysis | P1 |
+| [#25](https://github.com/juandelaf1/DataScope/issues/25) (closed) | P0.4 Salary Analytics | Geographic salary comparison when evidence permits | P2 |
+| [#26](https://github.com/juandelaf1/DataScope/issues/26) (closed) | P0.4 Salary Analytics | Sample quality and benchmark eligibility reporting | P1 |
+| [#27](https://github.com/juandelaf1/DataScope/issues/27) (closed) | P0.5 DataScope Platform | Market Overview dashboard | P1 |
+| [#28](https://github.com/juandelaf1/DataScope/issues/28) (closed) | P0.5 DataScope Platform | Salary Explorer | P1 |
+| [#29](https://github.com/juandelaf1/DataScope/issues/29) (closed) | P0.5 DataScope Platform | Role Comparison | P2 |
+| [#30](https://github.com/juandelaf1/DataScope/issues/30) (closed) | P0.5 DataScope Platform | Geographic Intelligence when data permits | P2 |
+| [#31](https://github.com/juandelaf1/DataScope/issues/31) (closed) | P0.5 DataScope Platform | Data & Methodology interface | P1 |
 
 ## Rules
 - No task is complete by documentation alone; verify implementation and tests.
