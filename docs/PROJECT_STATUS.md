@@ -26,11 +26,12 @@ dashboard/platform is a core part of the final product.
 
 - Remote: `juandelaf1/DataScope`
 - Default branch: `main`
-- Verified `origin/main` HEAD at this update: `890c68d79bf86e13f5bdb837fbc0288dcf2a7a16`
-  (merge of PR #39 from `p0-3-final-status`: status record refresh, branch head
-  `bfb94be621135cfc4bf7fbb9a0c5ea02995f8d24`; also merge of PR #38: connector
-  interface, privacy, lineage/validation, manual automation and RASPAL audits;
-  closes issues #16-#21).
+- Verified `origin/main` HEAD at this update: `7fec99b24a3d75217d1fe12d733cb9bf8c39406d`
+  (merge of PR #40 from `p0-3-final-status`: P0.4 eligibility-gated salary analytics,
+  P0.5 platform pages 07-11 and ADR-0004 hosting decision; closes issues #12 and
+  #22-#31). Previous HEAD was `890c68d` (merge of PR #39; also merge of PR #38:
+  connector interface, privacy, lineage/validation, manual automation and RASPAL
+  audits; closes issues #16-#21).
 - Previous mainline: PR #38 (`e99d073`, connector interface, privacy, lineage/validation,
   manual automation and RASPAL audits; closes issues #16-#21), PR #37 (`ca0ad44`,
   fail-closed source gate, legacy path guards and current-tree containment; closes
@@ -49,10 +50,9 @@ dashboard/platform is a core part of the final product.
 - RASPAL audits for `#17`/`#18` are recorded in `docs\ingestion\RASPAL_AUDIT.md`.
 - Published pages: index `https://juandelaf1.github.io/DataScope/`,
   map `https://juandelaf1.github.io/DataScope/map.html`.
-- P0.4/P0.5 implementation and the #12 hosting decision (ADR-0004) are committed
-  (`c0ad9dd`) and pushed on `p0-3-final-status`, pending PR/merge into `main`:
-  PR creation from this environment failed with GitHub 401 (invalid `GITHUB_TOKEN`
-  in `gh`); owner must open/merge the PR and close issues #12, #22-#31.
+- P0.4/P0.5 implementation and the #12 hosting decision (ADR-0004) are merged into
+  `main` via PR #40 (merge commit `7fec99b`); issues #12 and #22-#31 are closed.
+  All PR #40 checks passed (test (3.11), verify-claims, docker-build-smoke, CodeQL).
 - Push capability check (2026-12-18): push of `p0-3-final-status` was confirmed
   (remote at `95f391c`); push of local `p0-1-verified-claims-ci` (local `91dfef4`)
   was rejected as non-fast-forward against remote `63e37fe` and remains blocked
@@ -119,8 +119,8 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
 | P0.3.0 Engineering Operations | Implemented / Merged | PR #4 merge `982a92f`; hosting/deployment decision `#12` remains open. |
 | Public salary benchmarks | **Blocked / not approved** | No eligible approved observed evidence; synthetic, unknown and restricted evidence cannot be approved. |
 | P0.3 Ingestion, Source Governance & Privacy | **Foundation implemented / merged** | `#14`-`#21` are closed (PRs #33, #37, #38) and the status record is PR #39. RASPAL audits are recorded in `docs\ingestion\RASPAL_AUDIT.md`. No real source connector is authorized; legal/rights review and Git-history decisions remain open. |
-| P0.4 Salary Analytics | Implemented on branch `p0-3-final-status` (not yet in `main`) | Methodology v1, canonical analytical model, role/seniority analysis, threshold-gated geography, sample-quality/eligibility reporting (`scripts/analytics/`, `docs/analytics/`); no eligible dataset in repo yet, so no benchmark is produced. |
-| P0.5 DataScope Platform | Implemented on branch `p0-3-final-status` (not yet in `main`) | Streamlit pages 07-11 (Market Overview, Salary Explorer, Role Comparison, Geographic Intelligence, Data & Methodology) over the canonical dataset; explicit no-data state until eligible data exists. Hosting decision #12 recorded in ADR-0004 (GitHub Pages static home; no CD/image publication). |
+| P0.4 Salary Analytics | Implemented / merged (PR #40) | Methodology v1, canonical analytical model, role/seniority analysis, threshold-gated geography, sample-quality/eligibility reporting (`scripts/analytics/`, `docs/analytics/`); no eligible dataset in repo yet, so no benchmark is produced. |
+| P0.5 DataScope Platform | Implemented / merged (PR #40) | Streamlit pages 07-11 (Market Overview, Salary Explorer, Role Comparison, Geographic Intelligence, Data & Methodology) over the canonical dataset; explicit no-data state until eligible data exists. Hosting decision #12 recorded in ADR-0004 (GitHub Pages static home; no CD/image publication). |
 | CD / production deployment | **Blocked (decision required)** | No approved hosting target (#12); the image must not be published until the rights review is complete, even though restricted CSVs are now excluded from it. |
 
 ## 6) GitHub Issues, labels and milestones
@@ -225,12 +225,11 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   `#14`-`#21` are closed (PRs #33, #37, #38); the status record is PR #39. No
   real source is authorized for collection or redistribution; legal/rights
   review remains open.
-- **P0.4 Salary Analytics** - implemented on branch `p0-3-final-status`
-  (methodology, canonical model, gated analyses); pending merge and an eligible
-  approved dataset before any benchmark exists.
-- **P0.5 DataScope Platform** - implemented on branch `p0-3-final-status`
-  (pages 07-11, no-data state without eligible data); pending merge. Hosting
-  decision #12 recorded in ADR-0004.
+- **P0.4 Salary Analytics** - implemented and merged (PR #40): methodology,
+  canonical model, gated analyses. An eligible approved dataset is still required
+  before any benchmark exists.
+- **P0.5 DataScope Platform** - implemented and merged (PR #40): pages 07-11,
+  no-data state without eligible data. Hosting decision #12 recorded in ADR-0004.
 
 ## 11) Next recommended task
 
