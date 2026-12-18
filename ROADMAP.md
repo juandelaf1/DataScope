@@ -15,8 +15,8 @@ current state, open PRs, CI results and blockers, use `docs/PROJECT_STATUS.md`.
 | P0.2 | Spain Data Foundation | Contracts, evidence semantics, source governance and data quality for Spain | Completed and merged in `main` |
 | P0.3.0 | Engineering Operations | CI, GitHub workflow, Dependabot, auditability and delivery discipline | Merged in `main` (PR #4, `982a92f`); hosting decision `#12` open |
 | P0.3 | Ingestion, Source Governance & Privacy | Authorized, traceable, privacy-aware ingestion foundation | Foundation implemented/merged (#14-#21); no real source authorized |
-| P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Planned; not started |
-| P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Planned; not started |
+| P0.4 | Salary Analytics | Defensible salary metrics, canonical model and eligibility rules | Implemented on branch `p0-3-final-status` (code/tests/docs); no eligible dataset in repo yet |
+| P0.5 | DataScope Platform | Interactive dashboards and analytical experience on validated data | Implemented on branch `p0-3-final-status`; pages show no-data state until an eligible dataset exists |
 
 P0.3.0 is a cross-cutting engineering phase, not a functional data or product phase.
 It must not be presented as P0.3, P0.4 or P0.5.
@@ -70,22 +70,31 @@ Goal: authorized, traceable and privacy-aware ingestion. No bulk collection.
 - Manual, permission-gated ingestion automation only (`#21`, merged in PR #38 as a
   dry-run workflow; no schedule, secrets or publication).
 
-### P0.4 - Salary Analytics (planned)
+### P0.4 - Salary Analytics (implemented on branch; data-gated)
 Goal: defensible salary analytics from eligible evidence only.
-- Salary metrics and analytical methodology.
-- Canonical analytical salary dataset/model.
-- Role and seniority salary analysis.
-- Geographic comparison only when evidence is sufficient.
-- Sample quality and benchmark eligibility reporting.
+Implemented in `scripts/analytics/salary_analytics.py` with tests and
+`docs/analytics/SALARY_ANALYTICS_METHODOLOGY.md`:
+- Salary metrics and analytical methodology (`#22`).
+- Canonical analytical salary dataset/model (`#23`).
+- Role and seniority salary analysis (`#24`).
+- Geographic comparison only when evidence meets the minimum group threshold (`#25`).
+- Sample quality and benchmark eligibility reporting (`#26`).
+No eligible approved salary dataset exists in the repo yet, so no public benchmark
+is produced; ineligible/synthetic/unknown rows are excluded with recorded reasons.
 
-### P0.5 - DataScope Platform (planned)
+### P0.5 - DataScope Platform (implemented on branch; data-gated)
 Goal: interactive platform on validated analytics.
-- Market Overview dashboard.
-- Salary Explorer.
-- Role Comparison.
-- Geographic Intelligence when data permits.
-- Data & Methodology interface.
-- Interactive filters, drill-down and visualization.
+Implemented as Streamlit pages `07`-`11` backed by `dashboard/analytics_views.py`:
+- Market Overview dashboard (`#27`).
+- Salary Explorer (`#28`).
+- Role Comparison (`#29`).
+- Geographic Intelligence when data permits (`#30`).
+- Data & Methodology interface (`#31`).
+Pages read `data/analytics/canonical_salaries.csv` (or
+`DATASCOPE_ANALYTICAL_DATASET`) and render an explicit no-data state until an
+eligible dataset exists. Hosting/deployment decision recorded in
+`docs/decisions/ADR-0004-hosting-and-deployment.md` (#12): GitHub Pages static
+site as the single public home; no CD or image publication in this phase.
 
 ## Backlog
 
