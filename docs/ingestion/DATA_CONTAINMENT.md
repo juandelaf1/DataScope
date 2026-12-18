@@ -52,7 +52,13 @@ registry currently supports the operation.
 
 ## 3. Remaining exposure
 
-- The removed files remain reachable in Git history and in existing clones/forks/caches.
+- **2026-12-18 update:** the canonical branches were rewritten with
+  `git filter-repo` (see section 4). The purged paths are no longer reachable from
+  any branch on the remote, and the final tree is byte-identical to the
+  pre-rewrite tree.
+- Pre-rewrite objects remain reachable via GitHub `refs/pull/*` (server-side, until
+  garbage collection or a support purge request) and in existing clones/forks/caches
+  and any local backups. Those copies are outside the canonical history.
 - Public release packages already distributed outside this repository cannot be recalled
   by deleting files here.
 - Removing files does not revoke any third-party rights or cure past distribution.
@@ -61,8 +67,10 @@ registry currently supports the operation.
 
 ## 4. History-rewrite decision (owner approval required)
 
-A destructive history rewrite is **not** performed by this change. If the owner decides
-to purge historical blobs, the recommended procedure is:
+Executed on 2026-12-18 under the owner's explicit repeated instruction, following
+the procedure below (mirror backup first; protection temporarily removed via API
+and restored identically; all refs rewritten; stale merged branches deleted;
+CI re-verified green on the rewritten `main`). Original recommended procedure:
 
 1. Freeze merges and take a verified mirror/backup.
 2. Inventory affected paths and commit ranges with `git log --all -- <path>`.

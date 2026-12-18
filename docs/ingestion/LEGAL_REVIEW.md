@@ -64,12 +64,19 @@ the owner's intent.
 - **Not** executed, with reason:
   - No source was marked approved: categories B/D still lack the per-source evidence
     above; category C is blocked by third-party terms.
-  - Git history was **not** rewritten: force pushes to `main` are disabled by
-    verified branch protection (`allow_force_pushes.enabled=false`). A rewrite
-    additionally requires the owner to (1) explicitly confirm itemized history
-    rewriting, and (2) disable that protection in GitHub settings. Until then the
-    historical exposure remains unresolved and must not be claimed otherwise
-    (see `docs/ingestion/DATA_CONTAINMENT.md`).
+  - Git history **was rewritten on 2026-12-18** after the owner's explicit repeated
+    instruction. Procedure: verified mirror backup taken first (local, outside the
+    repo); branch protection temporarily removed via API and restored identically
+    afterwards (force pushes disabled, same required checks, admins enforced);
+    `git filter-repo` purged every containment-listed path plus `data/espana/`,
+    `data/tableau/` and `data/ds_salaries.csv` from all refs; stale merged remote
+    branches were deleted; rewritten `main` was force-pushed. The final tree is
+    byte-identical to the pre-rewrite tree (`ad14a829`), and CI (tests, verified
+    claims, Docker smoke, CodeQL, Pages deploy) passed on the rewritten `main`.
+    Caveat: GitHub retains pre-rewrite objects under `refs/pull/*` until garbage
+    collection/support purge, and existing clones/forks/caches retain copies; the
+    exposure is therefore purged from the canonical branches, not eliminated
+    everywhere (see `docs/ingestion/DATA_CONTAINMENT.md`).
   - The `p0-1-verified-claims-ci` push divergence is **resolved without force**:
     both local `91dfef4` and remote `63e37fe` are verified ancestors of `main`
     (2026-12-18). No force-push was needed or performed.
