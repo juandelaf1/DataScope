@@ -54,9 +54,19 @@ dashboard/platform is a core part of the final product.
   `main` via PR #40 (merge commit `7fec99b`); issues #12 and #22-#31 are closed.
   All PR #40 checks passed (test (3.11), verify-claims, docker-build-smoke, CodeQL).
 - Push capability check (2026-12-18): push of `p0-3-final-status` was confirmed
-  (remote at `95f391c`); push of local `p0-1-verified-claims-ci` (local `91dfef4`)
-  was rejected as non-fast-forward against remote `63e37fe` and remains blocked
-  pending explicit owner authorization (no force-push performed).
+  (remote at `95f391c`). The local `p0-1-verified-claims-ci` divergence
+  (`91dfef4` vs remote `63e37fe`) is resolved without force: both were verified
+  ancestors of `main` on 2026-12-18, so no force-push was needed or performed.
+- Legal/redistribution review record (2026-12-18): `docs/ingestion/LEGAL_REVIEW.md`.
+  No source permission changed: Eurostat remains aggregated-context only, official
+  statistics (INE/BLS/UK/DE/FR) still need per-source evidence, commercial sources
+  (InfoJobs/Glassdoor/LinkedIn Kaggle) remain restricted/blocked by their terms.
+- Git history rewrite: **blocked by verified branch protection** (force pushes to
+  `main` disabled). Requires owner disabling that protection plus itemized
+  confirmation; historical exposure remains unresolved (see LEGAL_REVIEW.md).
+- Docker: image built locally on 2026-12-18 (`datascope-smoke:local`, 1.45 GB) as
+  smoke verification only; **not published** (no registry credentials; ADR-0004
+  prerequisites unmet).
 
 ## 3) Completed phases (merged in `main`)
 
@@ -156,7 +166,9 @@ These items are now in `main`. Verify with `git rev-parse origin/main` and the P
   release aggregates were removed from the current tree in PR #37.
   `scripts/check_data_containment.py` runs in CI and `.gitignore` blocks re-addition.
 - **Historical exposure remains:** the removed files are still reachable in Git history,
-  existing clones, forks and caches. History rewriting requires explicit owner approval;
+  existing clones, forks and caches. History rewriting requires explicit owner approval
+  and is currently blocked by branch protection (force pushes to `main` disabled,
+  verified 2026-12-18);
   see `docs/ingestion/DATA_CONTAINMENT.md`. Do not claim the exposure is resolved.
 - The Dockerfile uses an explicit allowlist (Eurostat + source registry only) and copies
   only the data-free governance package. Do not publish the image until the hosting/rights
